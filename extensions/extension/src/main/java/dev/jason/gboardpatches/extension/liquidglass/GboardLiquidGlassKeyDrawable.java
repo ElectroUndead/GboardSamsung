@@ -53,6 +53,9 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private float dispersionFactor;
     private boolean lensEnabled;
     private boolean jellyEnabled;
+    private boolean hintsOn;
+    private float customCapLeft = Float.NaN;
+    private float customCapRight = Float.NaN;
 
     private Object runtimeShader;
     private float lastWidth = -1f;
@@ -129,6 +132,37 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
     }
 
+    void setHintsOn(boolean hintsOn) {
+        if (this.hintsOn == hintsOn) return;
+        this.hintsOn = hintsOn;
+        paintsDirty = true;
+        invalidateSelf();
+    }
+
+    void setHorizontalCapOverride(float left, float right) {
+        boolean sameLeft = Float.isNaN(left) ? Float.isNaN(this.customCapLeft) : Math.abs(left - this.customCapLeft) < 0.5f;
+        boolean sameRight = Float.isNaN(right) ? Float.isNaN(this.customCapRight) : Math.abs(right - this.customCapRight) < 0.5f;
+        if (sameLeft && sameRight) return;
+        this.customCapLeft = left;
+        this.customCapRight = right;
+        syncCapFromBounds(getBounds());
+        invalidateSelf();
+    }
+
+    RectF getCapRect() {
+        if (cap.isEmpty()) {
+            Rect b = getBounds();
+            if (b != null && !b.isEmpty()) {
+                syncCapFromBounds(b);
+            }
+        }
+        return cap.isEmpty() ? null : new RectF(cap);
+    }
+
+    float getCornerRadius() {
+        return resolveCornerRadius();
+    }
+
     boolean matches(boolean dark, boolean actionKey, boolean pillShape) {
         return this.dark == dark && this.actionKey == actionKey && this.pillShape == pillShape;
     }
@@ -165,7 +199,14 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         } else {
             float ix = Math.min(3.0f * dp, bounds.width() * 0.08f);
             float iy = Math.min(4.5f * dp, bounds.height() * 0.10f);
-            cap.set(bounds.left + ix, bounds.top + iy, bounds.right - ix, bounds.bottom - iy);
+            float left = bounds.left + ix;
+            float right = bounds.right - ix;
+            if (!Float.isNaN(customCapLeft) && !Float.isNaN(customCapRight)
+                    && customCapRight > customCapLeft + 4f * dp) {
+                left = Math.max(bounds.left, customCapLeft);
+                right = Math.min(bounds.right, customCapRight);
+            }
+            cap.set(left, bounds.top + iy, right, bounds.bottom - iy);
         }
         paintsDirty = true;
     }
@@ -175,7 +216,8 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         if (pillShape) {
             return Math.min(cap.width(), cap.height()) * 0.5f;
         }
-        return Math.min(11.5f * dp, Math.min(cap.width(), cap.height()) * 0.34f);
+        float cornerDp = hintsOn ? 9.0f : 11.5f;
+        return Math.min(cornerDp * dp, Math.min(cap.width(), cap.height()) * 0.34f);
     }
 
     @Override

@@ -2,6 +2,10 @@ package dev.jason.gboardpatches.extension.liquidglass;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableContainer;
 import android.graphics.drawable.DrawableWrapper;
@@ -10,6 +14,8 @@ import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.os.SystemClock;
+import android.text.Layout;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -22,13 +28,14 @@ import dev.jason.gboardpatches.extension.toolbarroundchips.GboardToolbarRoundChi
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Applies Liquid Glass keycaps directly on SoftKeyView and reconciles Gboard skin refreshes
- * before draw via a lightweight per-root ViewTreeObserver without stacking Window.Callback wrappers.
+ * Applies Liquid Glass keycaps directly on SoftKeyView, repositions secondary hint labels
+ * inside each glass cap, and reconciles Gboard skin refreshes before draw.
  */
 public final class GboardLiquidGlassRuntime {
     private static final String CANDIDATES_AREA_TAG = ".candidates-area";
@@ -50,8 +57,11 @@ public final class GboardLiquidGlassRuntime {
     private static final Map<View, Drawable> SAVED_ORIGINAL_BACKGROUNDS = new WeakHashMap<>();
     private static final Map<View, Drawable> SAVED_ORIGINAL_FOREGROUNDS = new WeakHashMap<>();
     private static final Map<ImageView, Drawable> SAVED_ORIGINAL_IMAGE_DRAWABLES = new WeakHashMap<>();
+    private static final Map<View, HintSig> SAVED_HINT_SIGS = new WeakHashMap<>();
     private static final Map<View, Boolean> TRACKED_SOFT_KEYS = new WeakHashMap<>();
     private static final Map<View, RootWatcher> WATCHED_ROOTS = new WeakHashMap<>();
+
+    private static Bitmap inkBitmap;
 
     private GboardLiquidGlassRuntime() {
     }
@@ -74,7 +84,9 @@ public final class GboardLiquidGlassRuntime {
                 restoreSoftKey(softKeyView);
                 return;
             }
-            reconcileSoftKey(softKeyView, context, cfg, isDarkTheme(context));
+            boolean hintsOn = watcher != null && watcher.hintsOn;
+            float stdKeyW = watcher != null ? watcher.stdKeyW : 0f;
+            reconcileSoftKey(softKeyView, context, cfg, isDarkTheme(context), hintsOn, stdKeyW);
         } catch (Throwable ignored) {
             // Visual key styling must never disrupt typing or key binding.
         }
@@ -84,7 +96,9 @@ public final class GboardLiquidGlassRuntime {
             View softKeyView,
             Context context,
             ConfigSnapshot cfg,
-            boolean dark) {
+            boolean dark,
+            boolean hintsOn,
+            float stdKeyW) {
         if (isExcludedContainer(softKeyView)) {
             restoreSoftKey(softKeyView);
             return;
@@ -100,6 +114,9 @@ public final class GboardLiquidGlassRuntime {
                 && !hasPaintedInnerFills(softKeyView, context)) {
             existing.updateConfig(
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
+            existing.setHintsOn(hintsOn);
+            applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
+            placeHintsIfNeeded(softKeyView, existing, target, hintsOn);
             GboardLiquidGlassShader.trackKey(softKeyView);
             return;
         }
@@ -113,20 +130,363 @@ public final class GboardLiquidGlassRuntime {
         stripKeyForeground(softKeyView);
         stripInnerFills(softKeyView, context);
 
+        GboardLiquidGlassKeyDrawable drawable;
         if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
                 && existing.matches(dark, target.actionKey, target.pillShape)) {
-            existing.updateConfig(
+            drawable = existing;
+            drawable.updateConfig(
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
         } else {
             if (currentBg instanceof GboardLiquidGlassKeyDrawable oldGlass) {
                 oldGlass.detach();
             }
-            GboardLiquidGlassKeyDrawable drawable = new GboardLiquidGlassKeyDrawable(
+            drawable = new GboardLiquidGlassKeyDrawable(
                     softKeyView, softKeyView, dark, target.actionKey, target.pillShape,
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
             softKeyView.setBackground(drawable);
         }
+        drawable.setHintsOn(hintsOn);
+        applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
+        placeHintsIfNeeded(softKeyView, drawable, target, hintsOn);
         GboardLiquidGlassShader.trackKey(softKeyView);
+    }
+
+    private static void applyEdgeKeyWidth(
+            View softKeyView,
+            GboardLiquidGlassKeyDrawable drawable,
+            Target target,
+            float stdKeyW) {
+        if (target.pillShape || target.actionKey || softKeyView.getWidth() <= 0) {
+            drawable.setHorizontalCapOverride(Float.NaN, Float.NaN);
+            return;
+        }
+        float w = softKeyView.getWidth();
+        float dp = softKeyView.getResources().getDisplayMetrics().density;
+        float ix = Math.min(3.0f * dp, w * 0.08f);
+        View host = findHostChild(softKeyView);
+        if (host != null && host != softKeyView && host.getWidth() > 0 && host.getWidth() < w * 0.92f) {
+            Rect hr = new Rect();
+            host.getDrawingRect(hr);
+            ((ViewGroup) softKeyView).offsetDescendantRectToMyCoords(host, hr);
+            drawable.setHorizontalCapOverride(Math.max(0f, hr.left + ix), Math.min(w, hr.right - ix));
+            return;
+        }
+        if (stdKeyW > 0f && w > stdKeyW * 1.3f && singleLetter(softKeyView)) {
+            float labelCx = mainLabelCenterX(softKeyView);
+            if (!Float.isNaN(labelCx) && Math.abs(labelCx - w * 0.5f) > w * 0.12f) {
+                float cw = stdKeyW - 2f * ix;
+                if (cw > 8f * dp) {
+                    float left = Math.max(0f, Math.min(w - cw, labelCx - cw * 0.5f));
+                    drawable.setHorizontalCapOverride(left, left + cw);
+                    return;
+                }
+            }
+        }
+        drawable.setHorizontalCapOverride(Float.NaN, Float.NaN);
+    }
+
+    private static void placeHintsIfNeeded(
+            View softKeyView,
+            GboardLiquidGlassKeyDrawable drawable,
+            Target target,
+            boolean hintsOn) {
+        if (target.pillShape || !(softKeyView instanceof ViewGroup group)) return;
+        RectF cap = drawable.getCapRect();
+        if (cap == null || cap.isEmpty()) return;
+        float radius = drawable.getCornerRadius();
+        if (hintCurrent(softKeyView, cap, radius, hintsOn)) {
+            return;
+        }
+        placeHints(group, cap, radius, hintsOn);
+    }
+
+    private static void placeHints(ViewGroup key, RectF cap, float radius, boolean hintsOn) {
+        float dp = key.getResources().getDisplayMetrics().density;
+        boolean pending = false;
+        try {
+            TextView main = mainText(key);
+            ArrayList<View> all = new ArrayList<>();
+            collectAll(key, all);
+            Rect vr = new Rect();
+            float e = 2.0f * dp;
+            float gap = 1.0f * dp;
+            RectF letter = null;
+            for (int i = 0; i < all.size(); i++) {
+                View v = all.get(i);
+                if (!(v instanceof TextView t) || v == main || v.getVisibility() != View.VISIBLE || v.getWidth() == 0) {
+                    continue;
+                }
+                CharSequence text = t.getText();
+                if (text == null || text.length() == 0) continue;
+                if (t.getLayout() == null) {
+                    pending = true;
+                    continue;
+                }
+                RectF ink = glyphBox(key, t, vr);
+                if (ink == null || ink.width() <= 0f || ink.height() <= 0f) continue;
+                if (letter == null && main != null) {
+                    letter = renderedInk(key, main);
+                    if (letter == null) {
+                        pending = true;
+                        break;
+                    }
+                    letter.inset(-gap, -gap);
+                }
+                float l0 = cap.left + e;
+                float t0 = cap.top + e;
+                float r0 = cap.right - e;
+                float rr = Math.max(0f, radius - e);
+                float ax = (r0 - rr) + rr * 0.7071f - 0.5f * dp;
+                float ay = (t0 + rr) - rr * 0.7071f + 0.5f * dp;
+                float bestDx = ax - ink.right;
+                float bestDy = ay - ink.top;
+                float scale = 0.75f;
+                float[] scales = {0.75f, 0.66f, 0.58f};
+                for (float sc : scales) {
+                    scale = sc;
+                    float bx0 = ax - (ink.right - ink.left) * sc;
+                    float by1 = ay + (ink.bottom - ink.top) * sc;
+                    boolean hit = letter != null
+                            && bx0 < letter.right && ax > letter.left
+                            && ay < letter.bottom && by1 > letter.top;
+                    if (!hit && bx0 >= l0) {
+                        break;
+                    }
+                }
+                t.setPivotX(ink.right - vr.left);
+                t.setPivotY(ink.top - vr.top);
+                if (Math.abs(t.getScaleX() - scale) > 0.01f) {
+                    t.setScaleX(scale);
+                    t.setScaleY(scale);
+                }
+                if (Math.abs(t.getTranslationX() - bestDx) > 0.5f) {
+                    t.setTranslationX(bestDx);
+                }
+                if (Math.abs(t.getTranslationY() - bestDy) > 0.5f) {
+                    t.setTranslationY(bestDy);
+                }
+            }
+        } catch (Throwable ignored) {
+            pending = true;
+        }
+        HintSig prev = SAVED_HINT_SIGS.get(key);
+        int tries = prev != null ? prev.tries : 0;
+        if (pending && tries + 1 < 6) {
+            HintSig retrySig = new HintSig(null, null, hintsOn, 0L, 0f, tries + 1);
+            SAVED_HINT_SIGS.put(key, retrySig);
+        } else {
+            TextView main = mainText(key);
+            CharSequence label = main != null ? main.getText() : null;
+            SAVED_HINT_SIGS.put(key, new HintSig(
+                    new RectF(cap),
+                    label != null ? label.toString() : null,
+                    hintsOn,
+                    hintGeometrySignature(key, main),
+                    radius,
+                    0));
+        }
+    }
+
+    private static boolean hintCurrent(View key, RectF cap, float radius, boolean hintsOn) {
+        HintSig sig = SAVED_HINT_SIGS.get(key);
+        if (sig == null || sig.cap == null) return false;
+        if (sig.hintsOn != hintsOn || Math.abs(sig.radius - radius) > 0.25f) return false;
+        if (!sig.cap.equals(cap)) return false;
+        TextView main = mainText(key);
+        CharSequence label = main != null ? main.getText() : null;
+        return TextUtils.equals(sig.mainLabel, label)
+                && sig.geometrySig == hintGeometrySignature(key, main);
+    }
+
+    private static long hintGeometrySignature(View v, TextView main) {
+        long sig = v.getVisibility();
+        if (v.getVisibility() != View.VISIBLE) return sig;
+        sig = 31 * sig + v.getLeft();
+        sig = 31 * sig + v.getTop();
+        sig = 31 * sig + v.getWidth();
+        sig = 31 * sig + v.getHeight();
+        if (v instanceof TextView text) {
+            sig = 31 * sig + (text == main ? 1 : 0);
+            sig = 31 * sig + Float.floatToIntBits(text.getTextSize());
+            sig = 31 * sig + text.getTotalPaddingLeft();
+            sig = 31 * sig + text.getTotalPaddingTop();
+            sig = 31 * sig + text.getTotalPaddingBottom();
+            sig = 31 * sig + text.getScrollX();
+            sig = 31 * sig + text.getScrollY();
+            CharSequence value = text.getText();
+            if (text != main && value != null) {
+                sig = 31 * sig + System.identityHashCode(text);
+                for (int i = 0; i < value.length(); i++) {
+                    sig = 31 * sig + value.charAt(i);
+                }
+            }
+            Layout layout = text.getLayout();
+            if (text != main && value != null && value.length() > 0 && layout != null && layout.getLineCount() > 0) {
+                sig = 31 * sig + Float.floatToIntBits(layout.getLineLeft(0));
+                sig = 31 * sig + Float.floatToIntBits(layout.getLineRight(0));
+                sig = 31 * sig + layout.getLineBaseline(0);
+            }
+        } else if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                sig = 31 * sig + hintGeometrySignature(group.getChildAt(i), main);
+            }
+        }
+        return sig;
+    }
+
+    private static RectF glyphBox(ViewGroup key, TextView t, Rect tmp) {
+        if (t == null || t.getLayout() == null || t.getText() == null || t.getText().length() == 0) {
+            return null;
+        }
+        Layout lay = t.getLayout();
+        if (lay.getLineCount() <= 0) return null;
+        t.getDrawingRect(tmp);
+        key.offsetDescendantRectToMyCoords(t, tmp);
+        float ox = tmp.left + t.getTotalPaddingLeft() + lay.getLineLeft(0) - t.getScrollX();
+        float base = tmp.top + t.getTotalPaddingTop() + lay.getLineBaseline(0) - t.getScrollY();
+        CharSequence s = t.getText();
+        int end = lay.getLineEnd(0);
+        Rect ink = new Rect();
+        t.getPaint().getTextBounds(s.toString(), 0, Math.max(1, Math.min(end, s.length())), ink);
+        return new RectF(ox + ink.left, base + ink.top, ox + ink.right, base + ink.bottom);
+    }
+
+    private static RectF renderedInk(ViewGroup key, View label) {
+        int w = label.getWidth();
+        int h = label.getHeight();
+        if (w <= 0 || h <= 0 || w > 2000 || h > 2000) return null;
+        if (inkBitmap == null || inkBitmap.getWidth() < w || inkBitmap.getHeight() < h) {
+            inkBitmap = Bitmap.createBitmap(Math.max(w, 160), Math.max(h, 200), Bitmap.Config.ARGB_8888);
+        }
+        inkBitmap.eraseColor(0);
+        Canvas cv = new Canvas(inkBitmap);
+        Drawable bg = label.getBackground();
+        if (bg != null) label.setBackground(null);
+        try {
+            label.draw(cv);
+        } finally {
+            if (bg != null) label.setBackground(bg);
+        }
+        int minX = w;
+        int minY = h;
+        int maxX = -1;
+        int maxY = -1;
+        int[] row = new int[w];
+        for (int y = 0; y < h; y++) {
+            inkBitmap.getPixels(row, 0, w, 0, y, w, 1);
+            for (int x = 0; x < w; x++) {
+                if ((row[x] >>> 24) > 60) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+        }
+        if (maxX < 0) return null;
+        Rect pos = new Rect();
+        label.getDrawingRect(pos);
+        key.offsetDescendantRectToMyCoords(label, pos);
+        return new RectF(pos.left + minX, pos.top + minY, pos.left + maxX + 1, pos.top + maxY + 1);
+    }
+
+    private static boolean detectHints(List<View> keys) {
+        int seen = 0;
+        for (int i = 0; i < keys.size(); i++) {
+            View k = keys.get(i);
+            if (!(k instanceof ViewGroup group) || !k.isShown() || isExcludedContainer(k)) continue;
+            int texts = 0;
+            ArrayList<View> all = new ArrayList<>();
+            collectAll(group, all);
+            for (int j = 0; j < all.size(); j++) {
+                View v = all.get(j);
+                if (v instanceof TextView t && v.getVisibility() == View.VISIBLE
+                        && t.getText() != null && t.getText().length() > 0) {
+                    texts++;
+                }
+            }
+            if (texts >= 2) return true;
+            if (++seen > 30) break;
+        }
+        return false;
+    }
+
+    private static float measureStdKeyWidth(List<View> keys) {
+        ArrayList<Integer> widths = new ArrayList<>();
+        for (int i = 0; i < keys.size(); i++) {
+            View k = keys.get(i);
+            if (!k.isShown() || k.getWidth() <= 0 || isExcludedContainer(k)) continue;
+            if (singleLetter(k)) {
+                widths.add(k.getWidth());
+            }
+        }
+        if (widths.size() < 5) return 0f;
+        Collections.sort(widths);
+        return widths.get(widths.size() / 2);
+    }
+
+    private static boolean singleLetter(View k) {
+        TextView t = mainText(k);
+        CharSequence s = t != null ? t.getText() : null;
+        return s != null && s.length() > 0 && Character.codePointCount(s, 0, s.length()) == 1;
+    }
+
+    private static float mainLabelCenterX(View k) {
+        if (!(k instanceof ViewGroup group)) return Float.NaN;
+        TextView main = mainText(k);
+        if (main == null || main.getWidth() <= 0) return Float.NaN;
+        Rect r = new Rect();
+        main.getDrawingRect(r);
+        group.offsetDescendantRectToMyCoords(main, r);
+        return r.exactCenterX();
+    }
+
+    private static View findHostChild(View k) {
+        if (!(k instanceof ViewGroup group)) return null;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            int id = child.getId();
+            if (id != View.NO_ID) {
+                try {
+                    String name = child.getResources().getResourceEntryName(id);
+                    if ("host".equals(name)) {
+                        return child;
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            if (child instanceof ViewGroup) {
+                View nested = findHostChild(child);
+                if (nested != null) return nested;
+            }
+        }
+        return null;
+    }
+
+    private static TextView mainText(View v) {
+        if (v instanceof TextView t) return t;
+        if (!(v instanceof ViewGroup group)) return null;
+        TextView best = null;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View ch = group.getChildAt(i);
+            if (ch.getVisibility() != View.VISIBLE) continue;
+            TextView t = mainText(ch);
+            if (t != null && t.getText() != null && t.getText().length() > 0
+                    && (best == null || t.getTextSize() > best.getTextSize())) {
+                best = t;
+            }
+        }
+        return best;
+    }
+
+    private static void collectAll(ViewGroup group, ArrayList<View> out) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View ch = group.getChildAt(i);
+            out.add(ch);
+            if (ch instanceof ViewGroup sub) {
+                collectAll(sub, out);
+            }
+        }
     }
 
     private static RootWatcher ensureRootWatcher(View softKeyView) {
@@ -159,6 +519,7 @@ public final class GboardLiquidGlassRuntime {
 
     private static void restoreSoftKey(View view) {
         if (view == null) return;
+        SAVED_HINT_SIGS.remove(view);
         if (view.getBackground() instanceof GboardLiquidGlassKeyDrawable glass) {
             glass.detach();
             if (SAVED_ORIGINAL_BACKGROUNDS.containsKey(view)) {
@@ -174,6 +535,16 @@ public final class GboardLiquidGlassRuntime {
         }
         if (SAVED_ORIGINAL_FOREGROUNDS.containsKey(view)) {
             view.setForeground(SAVED_ORIGINAL_FOREGROUNDS.remove(view));
+        }
+        if (view instanceof TextView tv) {
+            if (tv.getTranslationX() != 0f || tv.getTranslationY() != 0f) {
+                tv.setTranslationX(0f);
+                tv.setTranslationY(0f);
+            }
+            if (tv.getScaleX() != 1f || tv.getScaleY() != 1f) {
+                tv.setScaleX(1f);
+                tv.setScaleY(1f);
+            }
         }
         if (view instanceof ImageView img && SAVED_ORIGINAL_IMAGE_DRAWABLES.containsKey(img)) {
             img.setImageDrawable(SAVED_ORIGINAL_IMAGE_DRAWABLES.remove(img));
@@ -483,6 +854,24 @@ public final class GboardLiquidGlassRuntime {
                 ConfigSnapshot.DISABLED);
     }
 
+    private static final class HintSig {
+        final RectF cap;
+        final String mainLabel;
+        final boolean hintsOn;
+        final long geometrySig;
+        final float radius;
+        final int tries;
+
+        HintSig(RectF cap, String mainLabel, boolean hintsOn, long geometrySig, float radius, int tries) {
+            this.cap = cap;
+            this.mainLabel = mainLabel;
+            this.hintsOn = hintsOn;
+            this.geometrySig = geometrySig;
+            this.radius = radius;
+            this.tries = tries;
+        }
+    }
+
     private static final class RootWatcher implements View.OnAttachStateChangeListener {
         private final WeakReference<View> rootRef;
         private ViewTreeObserver registeredObserver;
@@ -491,6 +880,8 @@ public final class GboardLiquidGlassRuntime {
         private int cachedVersion = -1;
         private boolean wasEnabled;
         private int lastTreeSig;
+        volatile boolean hintsOn;
+        volatile float stdKeyW;
 
         private final ViewTreeObserver.OnPreDrawListener preDrawListener = new ViewTreeObserver.OnPreDrawListener() {
             @Override
@@ -582,10 +973,13 @@ public final class GboardLiquidGlassRuntime {
                     lastTreeSig = sig;
                     List<View> found = new ArrayList<>();
                     sweepSoftKeys(root, found);
+                    hintsOn = detectHints(found);
+                    stdKeyW = measureStdKeyWidth(found);
                     boolean dark = isDarkTheme(context);
-                    for (View key : found) {
+                    for (int i = 0; i < found.size(); i++) {
+                        View key = found.get(i);
                         TRACKED_SOFT_KEYS.put(key, Boolean.TRUE);
-                        reconcileSoftKey(key, context, cfg, dark);
+                        reconcileSoftKey(key, context, cfg, dark, hintsOn, stdKeyW);
                     }
                 }
             } catch (Throwable ignored) {
@@ -610,15 +1004,20 @@ public final class GboardLiquidGlassRuntime {
                 wasEnabled = true;
                 updateTiltSensor(root, cfg);
                 boolean dark = isDarkTheme(context);
-                List<View> keys = new ArrayList<>(TRACKED_SOFT_KEYS.keySet());
-                for (View key : keys) {
+                List<View> keys = new ArrayList<>();
+                for (View key : TRACKED_SOFT_KEYS.keySet()) {
                     if (key != null
                             && key.getRootView() == root
                             && key.isShown()
                             && key.getWidth() > 0
                             && key.getHeight() > 0) {
-                        reconcileSoftKey(key, context, cfg, dark);
+                        keys.add(key);
                     }
+                }
+                hintsOn = detectHints(keys);
+                stdKeyW = measureStdKeyWidth(keys);
+                for (int i = 0; i < keys.size(); i++) {
+                    reconcileSoftKey(keys.get(i), context, cfg, dark, hintsOn, stdKeyW);
                 }
             } catch (Throwable ignored) {
             }
