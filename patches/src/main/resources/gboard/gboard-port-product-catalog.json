@@ -1561,8 +1561,7 @@
             "soft_key_metadata_type"
           ],
           "runtime_calls": [
-            "LIQUID_GLASS_RUNTIME_AFTER_SOFT_KEY_BIND",
-            "LIQUID_GLASS_RUNTIME_ON_POPUP_ATTACHED"
+            "LIQUID_GLASS_RUNTIME_AFTER_SOFT_KEY_BIND"
           ]
         }
       ]
