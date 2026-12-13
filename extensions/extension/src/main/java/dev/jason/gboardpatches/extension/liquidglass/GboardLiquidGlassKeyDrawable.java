@@ -35,6 +35,8 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private final float dp;
 
     private final RectF cap = new RectF();
+    private final RectF explicitCap = new RectF();
+    private boolean hasExplicitCap;
     private final RectF innerEdge = new RectF();
     private final RectF outerEdge = new RectF();
 
@@ -103,9 +105,17 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             int dispersionPct,
             boolean lensEnabled,
             boolean jellyEnabled) {
-        this.edgeFactor = edgePct / 100f;
-        this.tintFactor = tintPct / 100f;
-        this.dispersionFactor = dispersionPct / 100f;
+        float nextEdge = edgePct / 100f;
+        float nextTint = tintPct / 100f;
+        float nextDisp = dispersionPct / 100f;
+        boolean changed = this.edgeFactor != nextEdge
+                || this.tintFactor != nextTint
+                || this.dispersionFactor != nextDisp
+                || this.lensEnabled != lensEnabled
+                || this.jellyEnabled != jellyEnabled;
+        this.edgeFactor = nextEdge;
+        this.tintFactor = nextTint;
+        this.dispersionFactor = nextDisp;
         this.lensEnabled = lensEnabled;
         this.jellyEnabled = jellyEnabled;
         if (!jellyEnabled && softKeyView != null) {
@@ -115,6 +125,26 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         if (!lensEnabled && softKeyView != null) {
             GboardLiquidGlassShader.clearPressLens(softKeyView);
         }
+        if (changed) {
+            paintsDirty = true;
+            invalidateSelf();
+        }
+    }
+
+    void setCapBounds(RectF bounds) {
+        if (bounds == null || bounds.isEmpty()) {
+            if (hasExplicitCap) {
+                hasExplicitCap = false;
+                syncCapFromBounds(getBounds());
+            }
+            return;
+        }
+        if (hasExplicitCap && explicitCap.equals(bounds)) {
+            return;
+        }
+        explicitCap.set(bounds);
+        hasExplicitCap = true;
+        cap.set(bounds);
         paintsDirty = true;
         invalidateSelf();
     }
@@ -139,13 +169,17 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
 
     @Override
     protected void onBoundsChange(@NonNull Rect bounds) {
-        if (bounds.isEmpty()) {
+        syncCapFromBounds(bounds);
+    }
+
+    private void syncCapFromBounds(Rect bounds) {
+        if (bounds == null || bounds.isEmpty()) {
             cap.setEmpty();
             return;
         }
-        // When attached directly to SoftKeyView, inset slightly so adjacent keys keep clean gaps.
-        // When attached to an inner keytop view, Gboard already inset the bounds.
-        if (host == softKeyView) {
+        if (hasExplicitCap && !explicitCap.isEmpty()) {
+            cap.set(explicitCap);
+        } else if (host == softKeyView) {
             float ix = 2.5f * dp;
             float iy = 4.0f * dp;
             cap.set(bounds.left + ix, bounds.top + iy, bounds.right - ix, bounds.bottom - iy);
@@ -160,7 +194,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         if (pillShape) {
             return Math.min(cap.width(), cap.height()) * 0.5f;
         }
-        return Math.min(8f * dp, Math.min(cap.width(), cap.height()) * 0.25f);
+        return Math.min(8.5f * dp, Math.min(cap.width(), cap.height()) * 0.28f);
     }
 
     @Override

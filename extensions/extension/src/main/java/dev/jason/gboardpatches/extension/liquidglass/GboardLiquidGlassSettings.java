@@ -3,6 +3,8 @@ package dev.jason.gboardpatches.extension.liquidglass;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 import dev.jason.gboardpatches.extension.keyeffects.GboardKeyEffectsSettings;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 
@@ -31,7 +33,13 @@ public final class GboardLiquidGlassSettings {
     public static final int MIN_DISPERSION = 0;
     public static final int MAX_DISPERSION = 200;
 
+    private static final AtomicInteger CONFIG_VERSION = new AtomicInteger(1);
+
     private GboardLiquidGlassSettings() {
+    }
+
+    public static int getConfigVersion() {
+        return CONFIG_VERSION.get();
     }
 
     public static boolean isEnabled(Context context) {
@@ -50,11 +58,14 @@ public final class GboardLiquidGlassSettings {
         SharedPreferences prefs = GboardPatchesSettings.preferences(context);
         if (prefs == null) return false;
         boolean ok = prefs.edit().putBoolean(PREF_KEY_ENABLED, enabled).commit();
-        if (ok && enabled) {
-            // Mutually exclusive with visual Key Press Effects to avoid scale/background conflicts.
-            // Custom Key Sounds remain untouched and keep working.
-            if (GboardKeyEffectsSettings.isEffectsMasterEnabled(context)) {
-                GboardKeyEffectsSettings.writeEffectsMasterEnabled(context, false);
+        if (ok) {
+            CONFIG_VERSION.incrementAndGet();
+            if (enabled) {
+                // Mutually exclusive with visual Key Press Effects to avoid scale/background conflicts.
+                // Custom Key Sounds remain untouched and keep working.
+                if (GboardKeyEffectsSettings.isEffectsMasterEnabled(context)) {
+                    GboardKeyEffectsSettings.writeEffectsMasterEnabled(context, false);
+                }
             }
         }
         return ok;
@@ -63,7 +74,11 @@ public final class GboardLiquidGlassSettings {
     public static boolean writeEnabledInternal(Context context, boolean enabled) {
         if (context == null) return false;
         SharedPreferences prefs = GboardPatchesSettings.preferences(context);
-        return prefs != null && prefs.edit().putBoolean(PREF_KEY_ENABLED, enabled).commit();
+        boolean ok = prefs != null && prefs.edit().putBoolean(PREF_KEY_ENABLED, enabled).commit();
+        if (ok) {
+            CONFIG_VERSION.incrementAndGet();
+        }
+        return ok;
     }
 
     public static int readEdgeIntensity(SharedPreferences preferences) {
@@ -171,7 +186,11 @@ public final class GboardLiquidGlassSettings {
     private static boolean writeBoolean(Context context, String key, boolean value) {
         if (context == null) return false;
         SharedPreferences prefs = GboardPatchesSettings.preferences(context);
-        return prefs != null && prefs.edit().putBoolean(key, value).commit();
+        boolean ok = prefs != null && prefs.edit().putBoolean(key, value).commit();
+        if (ok) {
+            CONFIG_VERSION.incrementAndGet();
+        }
+        return ok;
     }
 
     private static int readInt(SharedPreferences preferences, String key, int fallback) {
@@ -188,7 +207,11 @@ public final class GboardLiquidGlassSettings {
     private static boolean writeInt(Context context, String key, int value) {
         if (context == null) return false;
         SharedPreferences prefs = GboardPatchesSettings.preferences(context);
-        return prefs != null && prefs.edit().putInt(key, value).commit();
+        boolean ok = prefs != null && prefs.edit().putInt(key, value).commit();
+        if (ok) {
+            CONFIG_VERSION.incrementAndGet();
+        }
+        return ok;
     }
 
     private static int clamp(int value, int min, int max) {
