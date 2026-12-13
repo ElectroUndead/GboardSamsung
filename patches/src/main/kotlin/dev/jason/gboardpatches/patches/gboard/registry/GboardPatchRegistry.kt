@@ -65,6 +65,7 @@ import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFroste
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassPopupPatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardFeatureMarkerPatch
@@ -310,6 +311,7 @@ val gboardLiquidGlassPatch = gboardPublicResourcePatch(
         gboardPatchesSettingsPatch,
         gboardLiquidGlassFeatureMarkerPatch,
         gboardLiquidGlassSoftKeyPatch,
+        gboardLiquidGlassPopupPatch,
     )
 }
 

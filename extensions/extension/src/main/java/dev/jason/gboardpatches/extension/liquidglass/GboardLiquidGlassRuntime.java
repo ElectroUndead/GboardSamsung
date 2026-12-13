@@ -26,7 +26,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
-import dev.jason.gboardpatches.extension.toolbarroundchips.GboardToolbarRoundChipsSettings;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -177,7 +176,7 @@ public final class GboardLiquidGlassRuntime {
         for (View k : TRACKED_SOFT_KEYS.keySet()) {
             if (k == null || k.getRootView() != root || !k.isShown()
                     || k.getWidth() <= 0 || k.getHeight() <= 0
-                    || isExcludedContainer(k)
+                    || isExcludedContainer(k) || isCandidateKey(k)
                     || !(k.getBackground() instanceof GboardLiquidGlassKeyDrawable)) {
                 continue;
             }
@@ -187,6 +186,10 @@ public final class GboardLiquidGlassRuntime {
             }
         }
         return null;
+    }
+
+    public static void onPopupAttached(View popupView) {
+        GboardLiquidGlassPopup.onPopupAttached(popupView);
     }
 
     public static void afterSoftKeyBind(View softKeyView) {
@@ -226,7 +229,10 @@ public final class GboardLiquidGlassRuntime {
             restoreSoftKey(softKeyView);
             return;
         }
-        Target target = resolveKeycapTarget(softKeyView, context);
+        boolean candidateKey = isCandidateKey(softKeyView);
+        Target target = candidateKey
+                ? new Target(softKeyView, false, true)
+                : resolveKeycapTarget(softKeyView, context);
         if (target == null) {
             return;
         }
@@ -238,9 +244,13 @@ public final class GboardLiquidGlassRuntime {
             existing.updateConfig(
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
             existing.setHintsOn(hintsOn);
-            applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
-            placeHintsIfNeeded(softKeyView, existing, target, hintsOn);
-            GboardLiquidGlassShader.trackKey(softKeyView);
+            if (candidateKey) {
+                reconcileCandidatePill(softKeyView, existing);
+            } else {
+                applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
+                placeHintsIfNeeded(softKeyView, existing, target, hintsOn);
+                GboardLiquidGlassShader.trackKey(softKeyView);
+            }
             return;
         }
 
@@ -269,9 +279,13 @@ public final class GboardLiquidGlassRuntime {
             softKeyView.setBackground(drawable);
         }
         drawable.setHintsOn(hintsOn);
-        applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
-        placeHintsIfNeeded(softKeyView, drawable, target, hintsOn);
-        GboardLiquidGlassShader.trackKey(softKeyView);
+        if (candidateKey) {
+            reconcileCandidatePill(softKeyView, drawable);
+        } else {
+            applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
+            placeHintsIfNeeded(softKeyView, drawable, target, hintsOn);
+            GboardLiquidGlassShader.trackKey(softKeyView);
+        }
     }
 
     private static void applyEdgeKeyWidth(
@@ -331,7 +345,7 @@ public final class GboardLiquidGlassRuntime {
             ArrayList<View> all = new ArrayList<>();
             collectAll(key, all);
             Rect vr = new Rect();
-            float e = 2.0f * dp;
+            float e = 3.2f * dp;
             float gap = 1.0f * dp;
             RectF letter = null;
             for (int i = 0; i < all.size(); i++) {
@@ -360,7 +374,7 @@ public final class GboardLiquidGlassRuntime {
                 float r0 = cap.right - e;
                 float rr = Math.max(0f, radius - e);
                 float ax = (r0 - rr) + rr * 0.7071f - 0.5f * dp;
-                float ay = (t0 + rr) - rr * 0.7071f + 0.5f * dp;
+                float ay = (t0 + rr) - rr * 0.7071f + 1.2f * dp;
                 float bestDx = ax - ink.right;
                 float bestDy = ay - ink.top;
                 float scale = 0.75f;
@@ -517,7 +531,7 @@ public final class GboardLiquidGlassRuntime {
         int seen = 0;
         for (int i = 0; i < keys.size(); i++) {
             View k = keys.get(i);
-            if (!(k instanceof ViewGroup group) || !k.isShown() || isExcludedContainer(k)) continue;
+            if (!(k instanceof ViewGroup group) || !k.isShown() || isExcludedContainer(k) || isCandidateKey(k)) continue;
             int texts = 0;
             ArrayList<View> all = new ArrayList<>();
             collectAll(group, all);
@@ -538,7 +552,7 @@ public final class GboardLiquidGlassRuntime {
         ArrayList<Integer> widths = new ArrayList<>();
         for (int i = 0; i < keys.size(); i++) {
             View k = keys.get(i);
-            if (!k.isShown() || k.getWidth() <= 0 || isExcludedContainer(k)) continue;
+            if (!k.isShown() || k.getWidth() <= 0 || isExcludedContainer(k) || isCandidateKey(k)) continue;
             if (singleLetter(k)) {
                 widths.add(k.getWidth());
             }
@@ -690,20 +704,50 @@ public final class GboardLiquidGlassRuntime {
     }
 
     private static boolean isExcludedContainer(View softKeyView) {
-        if (hasSemanticToken(softKeyView, CANDIDATE_KEY_TAG)
-                || hasSemanticToken(softKeyView, CLIPBOARD_ITEM_TAG)) {
+        return hasSemanticToken(softKeyView, CLIPBOARD_ITEM_TAG);
+    }
+
+    private static boolean isCandidateKey(View softKeyView) {
+        if (hasSemanticToken(softKeyView, CANDIDATE_KEY_TAG)) {
             return true;
         }
         ViewParent parent = softKeyView.getParent();
         int depth = 0;
         while (parent instanceof View view && depth < 8) {
-            if (hasSemanticToken(view, CANDIDATES_AREA_TAG)) {
+            String cls = view.getClass().getName();
+            if (cls.contains("ReadingText")) {
+                return false;
+            }
+            if (hasSemanticToken(view, CANDIDATES_AREA_TAG) || cls.contains("CandidatesHolder")) {
                 return true;
             }
             parent = view.getParent();
             depth++;
         }
         return false;
+    }
+
+    private static void reconcileCandidatePill(View softKeyView, GboardLiquidGlassKeyDrawable drawable) {
+        TextView label = mainText(softKeyView);
+        String word = label == null || label.getText() == null ? "" : label.getText().toString();
+        if (word.trim().isEmpty()) {
+            drawable.setCustomPillRect(null);
+            return;
+        }
+        float w = softKeyView.getWidth();
+        float h = softKeyView.getHeight();
+        if (w <= 0f || h <= 0f) return;
+        float dp = softKeyView.getResources().getDisplayMetrics().density;
+        float pillW = Math.max(0f, Math.min(w - 8f * dp,
+                Math.max(label.getPaint().measureText(word) + 32f * dp, 56f * dp)));
+        float pillH = Math.max(8f * dp, Math.min(h - 14f * dp, 38f * dp));
+        float cx = w * 0.5f;
+        float cy = h * 0.5f;
+        drawable.setCustomPillRect(new RectF(
+                cx - pillW * 0.5f,
+                cy - pillH * 0.5f,
+                cx + pillW * 0.5f,
+                cy + pillH * 0.5f));
     }
 
     private static Target resolveKeycapTarget(View softKeyView, Context context) {
@@ -729,9 +773,6 @@ public final class GboardLiquidGlassRuntime {
             menuHost = findTaggedChild(softKeyView, MENU_ENTRY_ICON_TAG, 4);
         }
         if (menuHost != null) {
-            if (GboardToolbarRoundChipsSettings.isMenuGridEnabled(context)) {
-                return null;
-            }
             return new Target(menuHost, false, true);
         }
         View sideHost = findTaggedChild(softKeyView, SIDE_FRAME_TAG, 4);
@@ -740,9 +781,6 @@ public final class GboardLiquidGlassRuntime {
         }
         View apBarBg = findTaggedChild(softKeyView, ACCESS_POINT_BAR_BG_TAG, 4);
         if (apBarBg != null) {
-            if (GboardToolbarRoundChipsSettings.isEnabled(context)) {
-                return null;
-            }
             return new Target(apBarBg, false, true);
         }
         View apBg = findTaggedChild(softKeyView, ACCESS_POINT_ITEM_BG_TAG, 4);
@@ -845,12 +883,7 @@ public final class GboardLiquidGlassRuntime {
     }
 
     private static boolean isToolbarChipProtected(View child, Context context) {
-        if (hasSemanticToken(child, ACCESS_POINT_BAR_BG_TAG)
-                && GboardToolbarRoundChipsSettings.isEnabled(context)) {
-            return true;
-        }
-        return (hasSemanticToken(child, MENU_ICON_TAG) || hasSemanticToken(child, MENU_ENTRY_ICON_TAG))
-                && GboardToolbarRoundChipsSettings.isMenuGridEnabled(context);
+        return false;
     }
 
     private static boolean isBackgroundIconImage(View view) {
@@ -958,12 +991,12 @@ public final class GboardLiquidGlassRuntime {
         return tag instanceof String s && s.contains("action-key");
     }
 
-    private static boolean isDarkTheme(Context context) {
+    static boolean isDarkTheme(Context context) {
         int night = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         return night == Configuration.UI_MODE_NIGHT_YES;
     }
 
-    private static ConfigSnapshot readConfigSnapshot(Context context) {
+    static ConfigSnapshot readConfigSnapshot(Context context) {
         return GboardPatchesSettings.readRuntimeSetting(
                 context,
                 prefs -> new ConfigSnapshot(
@@ -1172,7 +1205,7 @@ public final class GboardLiquidGlassRuntime {
         }
     }
 
-    private static final class ConfigSnapshot {
+    static final class ConfigSnapshot {
         static final ConfigSnapshot DISABLED = new ConfigSnapshot(
                 false,
                 GboardLiquidGlassSettings.DEFAULT_EDGE_INTENSITY,

@@ -118,6 +118,7 @@ internal enum class RuntimeCallId(internal val encodedAbi: String) {
     SPACEBAR_LOGO_RUNTIME_BEFORE_SOFT_KEY_BOUND("Ldev/jason/gboardpatches/extension/spacebarlogo/GboardSpacebarLogoAdapter;->beforeSoftKeyBound(Ljava/lang/Object;Ljava/lang/Object;)V"),
     TOOLBAR_ROUND_CHIPS_RUNTIME_AFTER_SOFT_KEY_BIND("Ldev/jason/gboardpatches/extension/toolbarroundchips/GboardToolbarRoundChipsRuntime;->afterSoftKeyBind(Landroid/view/View;)V"),
     LIQUID_GLASS_RUNTIME_AFTER_SOFT_KEY_BIND("Ldev/jason/gboardpatches/extension/liquidglass/GboardLiquidGlassRuntime;->afterSoftKeyBind(Landroid/view/View;)V"),
+    LIQUID_GLASS_RUNTIME_ON_POPUP_ATTACHED("Ldev/jason/gboardpatches/extension/liquidglass/GboardLiquidGlassRuntime;->onPopupAttached(Landroid/view/View;)V"),
     SWIPE_DISMISS_RUNTIME_ON_HEADER_TOUCH("Ldev/jason/gboardpatches/extension/swipedismiss/GboardSwipeDismissRuntime;->onHeaderTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z"),
     SYMBOL_FOOTER_ORDER_RUNTIME_REORDER_EXPRESSION_CORPUS_LIST("Ldev/jason/gboardpatches/extension/symbolfooter/GboardSymbolFooterOrderRuntime;->reorderExpressionCorpusList(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
     AI_WRITING_TOOLS_RUNTIME_APPLY_OVERRIDDEN_FLAG_VALUE("Ldev/jason/gboardpatches/extension/writingtools/GboardAiWritingToolsRuntime;->applyOverriddenFlagValue(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),

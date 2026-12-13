@@ -55,6 +55,11 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private boolean lensEnabled;
     private boolean jellyEnabled;
     private boolean hintsOn;
+    boolean panel;
+    float panelRadius = -1f;
+    boolean round;
+    private boolean hasCustomPill;
+    private final RectF customPill = new RectF();
     private float customCapLeft = Float.NaN;
     private float customCapRight = Float.NaN;
 
@@ -136,6 +141,39 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             paintsDirty = true;
             invalidateSelf();
         }
+    }
+
+    void setPanelMode(float panelRadius) {
+        this.panel = true;
+        this.panelRadius = panelRadius;
+        syncCapFromBounds(getBounds());
+        paintsDirty = true;
+        invalidateSelf();
+    }
+
+    void setRoundAccentMode(int accentArgb) {
+        this.round = true;
+        this.accentColor = accentArgb;
+        syncCapFromBounds(getBounds());
+        paintsDirty = true;
+        invalidateSelf();
+    }
+
+    void setCustomPillRect(RectF rect) {
+        if (rect == null || rect.isEmpty()) {
+            if (hasCustomPill && customPill.isEmpty()) return;
+            hasCustomPill = true;
+            customPill.setEmpty();
+            cap.setEmpty();
+            invalidateSelf();
+            return;
+        }
+        if (hasCustomPill && customPill.equals(rect)) return;
+        hasCustomPill = true;
+        customPill.set(rect);
+        cap.set(rect);
+        paintsDirty = true;
+        invalidateSelf();
     }
 
     void setHintsOn(boolean hintsOn) {
@@ -223,7 +261,19 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             cap.setEmpty();
             return;
         }
-        if (pillShape) {
+        if (hasCustomPill) {
+            cap.set(customPill);
+            paintsDirty = true;
+            return;
+        }
+        if (round) {
+            float d = Math.min(bounds.width(), bounds.height());
+            float cx = bounds.exactCenterX();
+            float cy = bounds.exactCenterY();
+            cap.set(cx - d * 0.5f, cy - d * 0.5f, cx + d * 0.5f, cy + d * 0.5f);
+        } else if (panel) {
+            cap.set(bounds);
+        } else if (pillShape) {
             float d = Math.max(4f * dp, Math.min(bounds.width(), bounds.height()) - 8f * dp);
             float cx = bounds.exactCenterX();
             float cy = bounds.exactCenterY();
@@ -245,8 +295,14 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
 
     private float resolveCornerRadius() {
         if (cap.isEmpty()) return 0f;
-        if (pillShape) {
+        if (hasCustomPill) {
+            return cap.height() * 0.5f;
+        }
+        if (round || pillShape) {
             return Math.min(cap.width(), cap.height()) * 0.5f;
+        }
+        if (panel && panelRadius > 0f) {
+            return panelRadius;
         }
         float cornerDp = hintsOn ? 9.0f : 11.5f;
         return Math.min(cornerDp * dp, Math.min(cap.width(), cap.height()) * 0.34f);
@@ -268,6 +324,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     public void draw(@NonNull Canvas canvas) {
         if (hidden) return;
         if (cap.isEmpty()) {
+            if (hasCustomPill) return;
             Rect b = getBounds();
             if (b != null && !b.isEmpty()) {
                 syncCapFromBounds(b);
@@ -301,6 +358,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
                 glassPaint.setShader(shader);
                 shader.setFloatUniform("dark", dark ? 1f : 0f);
                 shader.setFloatUniform("dp", dp);
+                shader.setFloatUniform("density", panel ? 2.2f : 1.0f);
                 mergeDirty = true;
             }
             float w = cap.width();
@@ -513,25 +571,25 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         return PixelFormat.TRANSLUCENT;
     }
 
-    private static int resolveAccentTint(Context context, boolean dark) {
-        if (context == null) return 0x683b82f6;
+    static int resolveAccentTint(Context context, boolean dark) {
+        if (context == null) return 0x483b82f6;
         try {
             if (Build.VERSION.SDK_INT >= 31) {
                 int colorRes = dark
                         ? android.R.color.system_accent1_300
                         : android.R.color.system_accent1_400;
                 int c = context.getColor(colorRes);
-                return (0x68 << 24) | (c & 0x00ffffff);
+                return (0x48 << 24) | (c & 0x00ffffff);
             }
             TypedArray a = context.obtainStyledAttributes(new int[]{android.R.attr.colorAccent});
             try {
                 int c = a.getColor(0, 0x3b82f6);
-                return (0x68 << 24) | (c & 0x00ffffff);
+                return (0x48 << 24) | (c & 0x00ffffff);
             } finally {
                 a.recycle();
             }
         } catch (Throwable ignored) {
-            return 0x683b82f6;
+            return 0x483b82f6;
         }
     }
 }

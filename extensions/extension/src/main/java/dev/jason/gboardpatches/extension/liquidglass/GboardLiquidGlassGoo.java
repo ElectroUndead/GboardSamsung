@@ -117,7 +117,7 @@ final class GboardLiquidGlassGoo {
         g.downLy = p[1];
         g.maxMoved = 0f;
         g.press.target = 1f;
-        g.press.velocity += 5f;
+        g.press.velocity += 6.5f;
         g.setOffsetTarget();
         unclip(key, root);
         g.start();
@@ -324,7 +324,7 @@ final class GboardLiquidGlassGoo {
         }
         float ax = Math.abs(ox.value);
         float ay = Math.abs(oy.value);
-        float swell = 1f + 0.10f * p;
+        float swell = 1f + 0.13f * p;
         float sx = swell * (1f + 0.16f * ax - 0.07f * ay);
         float sy = swell * (1f + 0.16f * ay - 0.07f * ax);
         key.setPivotX(w * 0.5f);
@@ -333,7 +333,7 @@ final class GboardLiquidGlassGoo {
         key.setScaleY(sy);
         key.setTranslationX(ox.value * w * 0.16f);
         key.setTranslationY(oy.value * h * 0.12f - p * h * 0.04f);
-        key.setTranslationZ(4f * key.getResources().getDisplayMetrics().density * Math.max(0f, Math.min(1.2f, p)));
+        key.setTranslationZ(5f * key.getResources().getDisplayMetrics().density * Math.max(0f, Math.min(1.2f, p)));
     }
 
     private void updateBridge() {
@@ -372,9 +372,9 @@ final class GboardLiquidGlassGoo {
                     dy = oy.value > 0f ? 1 : -1;
                 }
             }
-            boolean dragging = maxMoved > 10f * dp
-                    && (SystemClock.uptimeMillis() - downAt) > 90L
-                    && Math.max(mx, my) > 0.30f;
+            boolean dragging = maxMoved > 7f * dp
+                    && (SystemClock.uptimeMillis() - downAt) > 60L
+                    && Math.max(mx, my) > 0.25f;
             if (!connected && dragging) {
                 View n = (dx != 0 || dy != 0) ? neighbour(dx, dy) : null;
                 if (n != null) {

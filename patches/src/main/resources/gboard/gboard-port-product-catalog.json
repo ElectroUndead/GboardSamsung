@@ -1544,6 +1544,7 @@
       "migration_scope": "version-sensitive",
       "consumer_files": [
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/liquidglass/GboardLiquidGlassFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/liquidglass/GboardLiquidGlassPopupPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/liquidglass/GboardLiquidGlassSoftKeyPatch.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt",
         "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/shared/GboardSoftKeyFamilyComposer.kt",
@@ -1560,7 +1561,8 @@
             "soft_key_metadata_type"
           ],
           "runtime_calls": [
-            "LIQUID_GLASS_RUNTIME_AFTER_SOFT_KEY_BIND"
+            "LIQUID_GLASS_RUNTIME_AFTER_SOFT_KEY_BIND",
+            "LIQUID_GLASS_RUNTIME_ON_POPUP_ATTACHED"
           ]
         }
       ]
