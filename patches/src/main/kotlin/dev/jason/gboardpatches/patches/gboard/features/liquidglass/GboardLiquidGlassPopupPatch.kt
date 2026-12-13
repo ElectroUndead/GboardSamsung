@@ -37,8 +37,10 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
     dependsOn(gboardPatchesExtensionCarrierPatch)
 
     execute {
-        val classByType = HashMap<String, ClassDef>(classes.size)
-        classes.forEach { classByType[it.type] = it }
+        val allClasses = mutableListOf<ClassDef>()
+        classDefForEach { allClasses.add(it) }
+        val classByType = HashMap<String, ClassDef>(allClasses.size)
+        allClasses.forEach { classByType[it.type] = it }
 
         fun isViewHierarchy(startType: String?): Boolean {
             var cur = startType
@@ -72,7 +74,7 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
             return out
         }
 
-        val popupPackageViewClasses = classes.filter { classDef ->
+        val popupPackageViewClasses = allClasses.filter { classDef ->
             val flags = classDef.accessFlags
             (flags and (AccessFlags.ABSTRACT.value or AccessFlags.INTERFACE.value)) == 0 &&
                 (classDef.type in EXPLICIT_POPUP_CLASSES ||
@@ -87,7 +89,7 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
 
         val interfaceImplCounts = HashMap<String, Int>()
         if (candidateInterfaces.isNotEmpty()) {
-            classes.forEach { cls ->
+            allClasses.forEach { cls ->
                 if ((cls.accessFlags and AccessFlags.INTERFACE.value) == 0) {
                     cls.interfaces.forEach { iface ->
                         if (iface in candidateInterfaces) {
@@ -107,7 +109,7 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
 
         // LiquidGboard exact popup fingerprint: LinearLayout/FrameLayout subclass with a method
         // taking >= 5 params where param[0] is SoftKeyboardView and param[4] is ActionDef.
-        classes.forEach { classDef ->
+        allClasses.forEach { classDef ->
             val flags = classDef.accessFlags
             if ((flags and (AccessFlags.ABSTRACT.value or AccessFlags.INTERFACE.value)) != 0) {
                 return@forEach
@@ -129,7 +131,7 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
         }
 
         if (popupInterfaces.isNotEmpty()) {
-            classes.forEach { classDef ->
+            allClasses.forEach { classDef ->
                 val flags = classDef.accessFlags
                 if ((flags and (AccessFlags.ABSTRACT.value or AccessFlags.INTERFACE.value)) != 0) {
                     return@forEach
@@ -176,7 +178,7 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
         // Also intercept WindowManager.addView(View, LayoutParams) and PopupWindow.setContentView(View)
         // in Gboard classes so obfuscated or XML-inflated popup views are always captured.
         var windowHooks = 0
-        classes.forEach { classDef ->
+        allClasses.forEach { classDef ->
             val type = classDef.type
             if (type.startsWith("Landroid/") ||
                 type.startsWith("Landroidx/") ||
