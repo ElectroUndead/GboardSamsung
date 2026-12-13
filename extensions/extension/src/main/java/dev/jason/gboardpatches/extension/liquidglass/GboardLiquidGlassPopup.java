@@ -17,6 +17,8 @@ import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.RequiresApi;
+
 import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -382,13 +384,37 @@ final class GboardLiquidGlassPopup {
         }
     }
 
+    @RequiresApi(34)
+    private static final class WindowVisibilityBridge implements ViewTreeObserver.OnWindowVisibilityChangeListener {
+        private final PopupState owner;
+
+        WindowVisibilityBridge(PopupState owner) {
+            this.owner = owner;
+        }
+
+        void attach(ViewTreeObserver tree) {
+            tree.addOnWindowVisibilityChangeListener(this);
+        }
+
+        void detach(ViewTreeObserver tree) {
+            tree.removeOnWindowVisibilityChangeListener(this);
+        }
+
+        @Override
+        public void onWindowVisibilityChanged(int visibility) {
+            if (visibility != View.VISIBLE) {
+                owner.exit();
+            }
+        }
+    }
+
     private static final class PopupState implements
             ViewTreeObserver.OnPreDrawListener,
-            ViewTreeObserver.OnWindowVisibilityChangeListener,
             View.OnAttachStateChangeListener {
         final View view;
         final PopupLabels labels = new PopupLabels();
         ViewTreeObserver tree;
+        Object visibilityBridge;
         boolean showing;
         View target;
         Drawable origBg;
@@ -417,7 +443,11 @@ final class GboardLiquidGlassPopup {
             tree = v.getViewTreeObserver();
             if (tree != null && tree.isAlive()) {
                 tree.addOnPreDrawListener(this);
-                tree.addOnWindowVisibilityChangeListener(this);
+                if (Build.VERSION.SDK_INT >= 34) {
+                    WindowVisibilityBridge bridge = new WindowVisibilityBridge(this);
+                    visibilityBridge = bridge;
+                    bridge.attach(tree);
+                }
             }
         }
 
@@ -425,17 +455,13 @@ final class GboardLiquidGlassPopup {
         public void onViewDetachedFromWindow(View v) {
             if (tree != null && tree.isAlive()) {
                 tree.removeOnPreDrawListener(this);
-                tree.removeOnWindowVisibilityChangeListener(this);
+                if (Build.VERSION.SDK_INT >= 34 && visibilityBridge instanceof WindowVisibilityBridge bridge) {
+                    bridge.detach(tree);
+                }
             }
+            visibilityBridge = null;
             tree = null;
             exit();
-        }
-
-        @Override
-        public void onWindowVisibilityChanged(int visibility) {
-            if (visibility != View.VISIBLE) {
-                exit();
-            }
         }
 
         private void exit() {
