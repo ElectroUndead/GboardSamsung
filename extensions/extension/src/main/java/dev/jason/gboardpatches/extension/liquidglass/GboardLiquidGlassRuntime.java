@@ -1037,8 +1037,7 @@ public final class GboardLiquidGlassRuntime {
             if (root == null) return;
             ViewTreeObserver vto = root.getViewTreeObserver();
             if (vto != null && vto.isAlive() && vto != registeredObserver) {
-                GboardLiquidGlassGoo.cancel(v);
-            detachObservers();
+                detachObservers();
                 vto.addOnPreDrawListener(preDrawListener);
                 vto.addOnGlobalLayoutListener(globalLayoutListener);
                 registeredObserver = vto;
