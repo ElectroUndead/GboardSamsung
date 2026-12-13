@@ -2,7 +2,6 @@ package dev.jason.gboardpatches.extension.liquidglass;
 
 import android.content.Context;
 import android.content.res.Configuration;
-import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableContainer;
 import android.graphics.drawable.DrawableWrapper;
@@ -37,6 +36,7 @@ public final class GboardLiquidGlassRuntime {
     private static final String CLIPBOARD_ITEM_TAG = ".keyboard-clipboard-item";
     private static final String ACCESS_POINT_BAR_BG_TAG = ".access-point-bar-item-ripple-background";
     private static final String ACCESS_POINT_ITEM_BG_TAG = ".access-point-item-background";
+    private static final String BACKGROUND_ICON_TAG = ".background-icon";
     private static final String ACTION_KEY_BG_TAG = ".background-icon.for-action-key";
     private static final String SPACE_BAR_TAG = ".space_bar";
     private static final String KEYTOP_TAG = ".keytop";
@@ -93,7 +93,6 @@ public final class GboardLiquidGlassRuntime {
         if (target == null) {
             return;
         }
-        RectF capBounds = resolveCapBounds(softKeyView, target.host);
         Drawable currentBg = softKeyView.getBackground();
         if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
                 && existing.matches(dark, target.actionKey, target.pillShape)
@@ -101,9 +100,6 @@ public final class GboardLiquidGlassRuntime {
                 && !hasPaintedInnerFills(softKeyView, context)) {
             existing.updateConfig(
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
-            if (capBounds != null) {
-                existing.setCapBounds(capBounds);
-            }
             GboardLiquidGlassShader.trackKey(softKeyView);
             return;
         }
@@ -117,23 +113,18 @@ public final class GboardLiquidGlassRuntime {
         stripKeyForeground(softKeyView);
         stripInnerFills(softKeyView, context);
 
-        GboardLiquidGlassKeyDrawable drawable;
         if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
                 && existing.matches(dark, target.actionKey, target.pillShape)) {
-            drawable = existing;
-            drawable.updateConfig(
+            existing.updateConfig(
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
         } else {
             if (currentBg instanceof GboardLiquidGlassKeyDrawable oldGlass) {
                 oldGlass.detach();
             }
-            drawable = new GboardLiquidGlassKeyDrawable(
+            GboardLiquidGlassKeyDrawable drawable = new GboardLiquidGlassKeyDrawable(
                     softKeyView, softKeyView, dark, target.actionKey, target.pillShape,
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
             softKeyView.setBackground(drawable);
-        }
-        if (capBounds != null) {
-            drawable.setCapBounds(capBounds);
         }
         GboardLiquidGlassShader.trackKey(softKeyView);
     }
@@ -222,9 +213,10 @@ public final class GboardLiquidGlassRuntime {
     }
 
     private static Target resolveKeycapTarget(View softKeyView, Context context) {
+        boolean isImeAction = isImeActionId(softKeyView) || isActionTag(softKeyView);
         View actionHost = findTaggedChild(softKeyView, ACTION_KEY_BG_TAG, 4);
         if (actionHost != null) {
-            return new Target(actionHost, true, false);
+            return new Target(actionHost, true, isInHeader(softKeyView));
         }
         View spaceHost = findTaggedChild(softKeyView, SPACE_BAR_TAG, 4);
         if (spaceHost != null) {
@@ -232,7 +224,7 @@ public final class GboardLiquidGlassRuntime {
         }
         View keytopHost = findTaggedChild(softKeyView, KEYTOP_TAG, 4);
         if (keytopHost != null) {
-            return new Target(keytopHost, false, false);
+            return new Target(keytopHost, isImeAction, false);
         }
         View micHost = findTaggedChild(softKeyView, MIC_BG_TAG, 4);
         if (micHost != null) {
@@ -265,14 +257,39 @@ public final class GboardLiquidGlassRuntime {
         }
         View innerBgChild = findVisibleBgChild(softKeyView);
         if (innerBgChild != null) {
-            return new Target(innerBgChild, isActionTag(softKeyView), false);
+            return new Target(innerBgChild, isImeAction, false);
         }
         if (softKeyView.getBackground() != null
                 || softKeyView.getForeground() != null
                 || (softKeyView.getWidth() > 0 && softKeyView.getHeight() > 0)) {
-            return new Target(softKeyView, isActionTag(softKeyView), false);
+            return new Target(softKeyView, isImeAction, false);
         }
         return null;
+    }
+
+    private static boolean isInHeader(View softKeyView) {
+        ViewParent parent = softKeyView.getParent();
+        int depth = 0;
+        while (parent instanceof View view && depth < 6) {
+            Object tag = view.getTag();
+            if (tag instanceof String s && s.contains("keyboard-header-area")) {
+                return true;
+            }
+            parent = view.getParent();
+            depth++;
+        }
+        return false;
+    }
+
+    private static boolean isImeActionId(View view) {
+        int id = view.getId();
+        if (id == View.NO_ID) return false;
+        try {
+            String name = view.getResources().getResourceEntryName(id);
+            return name != null && name.endsWith("ime_action");
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     private static View findVisibleBgChild(View root) {
@@ -289,26 +306,6 @@ public final class GboardLiquidGlassRuntime {
         return null;
     }
 
-    private static RectF resolveCapBounds(View softKeyView, View host) {
-        if (host == null || host == softKeyView
-                || host.getWidth() <= 0 || host.getHeight() <= 0) {
-            return null;
-        }
-        float left = 0f;
-        float top = 0f;
-        View current = host;
-        while (current != softKeyView) {
-            left += current.getLeft();
-            top += current.getTop();
-            ViewParent parent = current.getParent();
-            if (!(parent instanceof View parentView)) {
-                return null;
-            }
-            current = parentView;
-        }
-        return new RectF(left, top, left + host.getWidth(), top + host.getHeight());
-    }
-
     private static boolean hasPaintedInnerFills(View view, Context context) {
         if (!(view instanceof ViewGroup group)) return false;
         for (int i = 0; i < group.getChildCount(); i++) {
@@ -319,7 +316,7 @@ public final class GboardLiquidGlassRuntime {
                     return true;
                 }
             }
-            if (child instanceof ImageView img && isActionOrMicBgImage(child) && img.getDrawable() != null) {
+            if (child instanceof ImageView img && isBackgroundIconImage(child) && img.getDrawable() != null) {
                 return true;
             }
             if (child instanceof ViewGroup && !(child instanceof TextView)) {
@@ -340,7 +337,7 @@ public final class GboardLiquidGlassRuntime {
                 SAVED_ORIGINAL_BACKGROUNDS.putIfAbsent(child, bg);
                 child.setBackground(null);
             }
-            if (child instanceof ImageView img && isActionOrMicBgImage(child)) {
+            if (child instanceof ImageView img && isBackgroundIconImage(child)) {
                 Drawable d = img.getDrawable();
                 if (d != null) {
                     SAVED_ORIGINAL_IMAGE_DRAWABLES.putIfAbsent(img, d);
@@ -362,8 +359,10 @@ public final class GboardLiquidGlassRuntime {
                 && GboardToolbarRoundChipsSettings.isMenuGridEnabled(context);
     }
 
-    private static boolean isActionOrMicBgImage(View view) {
-        return hasSemanticToken(view, ACTION_KEY_BG_TAG) || hasSemanticToken(view, MIC_BG_TAG);
+    private static boolean isBackgroundIconImage(View view) {
+        return hasSemanticToken(view, BACKGROUND_ICON_TAG)
+                || hasSemanticToken(view, ACTION_KEY_BG_TAG)
+                || hasSemanticToken(view, MIC_BG_TAG);
     }
 
     private static boolean hasPaintedForeground(View softKeyView) {
