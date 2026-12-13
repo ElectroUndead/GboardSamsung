@@ -18,6 +18,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassRuntime;
 import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettings;
 
 import java.lang.ref.WeakReference;
@@ -364,6 +365,9 @@ public final class GboardKeyEffectsRuntime {
                 }
             }
             boolean handled = delegate.dispatchTouchEvent(event);
+            if (event != null) {
+                GboardLiquidGlassRuntime.onWindowTouch(imsRef.get(), event);
+            }
             if (isDown) {
                 InputMethodService ims = imsRef.get();
                 onTouchDown(ims, event);

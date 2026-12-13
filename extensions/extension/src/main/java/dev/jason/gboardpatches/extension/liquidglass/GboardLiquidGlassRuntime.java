@@ -16,6 +16,8 @@ import android.graphics.drawable.ShapeDrawable;
 import android.os.SystemClock;
 import android.text.Layout;
 import android.text.TextUtils;
+import android.util.SparseArray;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -64,6 +66,127 @@ public final class GboardLiquidGlassRuntime {
     private static Bitmap inkBitmap;
 
     private GboardLiquidGlassRuntime() {
+    }
+
+    private static final SparseArray<View> DOWN_KEYS = new SparseArray<>();
+    private static View activeTouchRoot;
+
+    public static void onWindowTouch(Object imsObj, MotionEvent ev) {
+        if (ev == null) return;
+        try {
+            View root = resolveActiveTouchRoot(ev);
+            if (root == null) return;
+            Context context = root.getContext();
+            if (context == null) return;
+            RootWatcher watcher = WATCHED_ROOTS.get(root);
+            ConfigSnapshot cfg = watcher != null
+                    ? watcher.getConfig(context)
+                    : readConfigSnapshot(context);
+            if (!cfg.enabled || !cfg.jellyEnabled) {
+                if (DOWN_KEYS.size() > 0) {
+                    DOWN_KEYS.clear();
+                    GboardLiquidGlassGoo.cancel(root);
+                }
+                return;
+            }
+            float dispFactor = cfg.dispPct / 100f;
+            int[] rootLoc = new int[2];
+            root.getLocationOnScreen(rootLoc);
+            float rawDeltaX = ev.getRawX() - ev.getX();
+            float rawDeltaY = ev.getRawY() - ev.getY();
+            int action = ev.getActionMasked();
+            int idx = ev.getActionIndex();
+            int id = ev.getPointerId(idx);
+
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                float rx = (ev.getX(idx) + rawDeltaX) - rootLoc[0];
+                float ry = (ev.getY(idx) + rawDeltaY) - rootLoc[1];
+                View k = findSoftKeyAt(root, rx, ry);
+                if (action == MotionEvent.ACTION_DOWN) {
+                    for (int i = 0; i < DOWN_KEYS.size(); i++) {
+                        View old = DOWN_KEYS.valueAt(i);
+                        if (old != null && old != k) {
+                            GboardLiquidGlassGoo.up(old);
+                        }
+                    }
+                    DOWN_KEYS.clear();
+                    activeTouchRoot = root;
+                }
+                View prev = DOWN_KEYS.get(id);
+                if (prev != null && prev != k) {
+                    GboardLiquidGlassGoo.up(prev);
+                }
+                DOWN_KEYS.put(id, k);
+                if (k != null) {
+                    GboardLiquidGlassGoo.down(root, k, rx, ry, cfg.lensEnabled, dispFactor);
+                }
+            } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
+                View k = DOWN_KEYS.get(id);
+                if (k != null) {
+                    GboardLiquidGlassGoo.up(k);
+                }
+                DOWN_KEYS.remove(id);
+            } else if (action == MotionEvent.ACTION_MOVE) {
+                View touchRoot = activeTouchRoot != null && activeTouchRoot.isAttachedToWindow()
+                        ? activeTouchRoot : root;
+                int[] tLoc = new int[2];
+                touchRoot.getLocationOnScreen(tLoc);
+                for (int i = 0; i < ev.getPointerCount(); i++) {
+                    View k = DOWN_KEYS.get(ev.getPointerId(i));
+                    if (k != null) {
+                        float rx = (ev.getX(i) + rawDeltaX) - tLoc[0];
+                        float ry = (ev.getY(i) + rawDeltaY) - tLoc[1];
+                        GboardLiquidGlassGoo.move(touchRoot, k, rx, ry, cfg.lensEnabled, dispFactor);
+                    }
+                }
+            } else if (action == MotionEvent.ACTION_CANCEL) {
+                for (int i = 0; i < DOWN_KEYS.size(); i++) {
+                    View k = DOWN_KEYS.valueAt(i);
+                    if (k != null) {
+                        GboardLiquidGlassGoo.up(k);
+                    }
+                }
+                DOWN_KEYS.clear();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static View resolveActiveTouchRoot(MotionEvent ev) {
+        float rawX = ev.getRawX();
+        float rawY = ev.getRawY();
+        View fallback = null;
+        int[] loc = new int[2];
+        for (View root : WATCHED_ROOTS.keySet()) {
+            if (root == null || !root.isAttachedToWindow() || !root.isShown()
+                    || root.getWidth() <= 0 || root.getHeight() <= 0) {
+                continue;
+            }
+            if (fallback == null) fallback = root;
+            root.getLocationOnScreen(loc);
+            if (rawX >= loc[0] && rawY >= loc[1]
+                    && rawX <= loc[0] + root.getWidth()
+                    && rawY <= loc[1] + root.getHeight()) {
+                return root;
+            }
+        }
+        return activeTouchRoot != null && activeTouchRoot.isAttachedToWindow() ? activeTouchRoot : fallback;
+    }
+
+    private static View findSoftKeyAt(View root, float xInRoot, float yInRoot) {
+        for (View k : TRACKED_SOFT_KEYS.keySet()) {
+            if (k == null || k.getRootView() != root || !k.isShown()
+                    || k.getWidth() <= 0 || k.getHeight() <= 0
+                    || isExcludedContainer(k)
+                    || !(k.getBackground() instanceof GboardLiquidGlassKeyDrawable)) {
+                continue;
+            }
+            float[] p = GboardLiquidGlassGoo.local(root, k, xInRoot, yInRoot);
+            if (p[0] >= 0f && p[0] <= k.getWidth() && p[1] >= 0f && p[1] <= k.getHeight()) {
+                return k;
+            }
+        }
+        return null;
     }
 
     public static void afterSoftKeyBind(View softKeyView) {
@@ -914,7 +1037,8 @@ public final class GboardLiquidGlassRuntime {
             if (root == null) return;
             ViewTreeObserver vto = root.getViewTreeObserver();
             if (vto != null && vto.isAlive() && vto != registeredObserver) {
-                detachObservers();
+                GboardLiquidGlassGoo.cancel(v);
+            detachObservers();
                 vto.addOnPreDrawListener(preDrawListener);
                 vto.addOnGlobalLayoutListener(globalLayoutListener);
                 registeredObserver = vto;
@@ -932,6 +1056,7 @@ public final class GboardLiquidGlassRuntime {
 
         @Override
         public void onViewDetachedFromWindow(View v) {
+            GboardLiquidGlassGoo.cancel(v);
             detachObservers();
             GboardLiquidGlassShader.setTiltLightActive(v.getContext(), false);
         }
@@ -976,6 +1101,7 @@ public final class GboardLiquidGlassRuntime {
                     hintsOn = detectHints(found);
                     stdKeyW = measureStdKeyWidth(found);
                     boolean dark = isDarkTheme(context);
+                    GboardLiquidGlassGoo.setKeys(found);
                     for (int i = 0; i < found.size(); i++) {
                         View key = found.get(i);
                         TRACKED_SOFT_KEYS.put(key, Boolean.TRUE);
@@ -996,6 +1122,7 @@ public final class GboardLiquidGlassRuntime {
                 if (!cfg.enabled) {
                     if (wasEnabled) {
                         wasEnabled = false;
+                        GboardLiquidGlassGoo.cancel(root);
                         restoreAllInRoot(root);
                         GboardLiquidGlassShader.setTiltLightActive(context, false);
                     }
@@ -1014,6 +1141,7 @@ public final class GboardLiquidGlassRuntime {
                         keys.add(key);
                     }
                 }
+                GboardLiquidGlassGoo.setKeys(keys);
                 hintsOn = detectHints(keys);
                 stdKeyW = measureStdKeyWidth(keys);
                 for (int i = 0; i < keys.size(); i++) {

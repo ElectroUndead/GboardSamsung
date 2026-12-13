@@ -24,7 +24,7 @@ import androidx.annotation.RequiresApi;
 
 /**
  * Glass keycap drawable using AGSL RuntimeShader on Android 13+ with gradient fallback on Android 12.
- * Supports action key accent tint, jelly press spring, and optional RenderEffect press lens.
+ * Supports action key accent tint, SDF liquid-bridge merging, and Goo spring/lens integration.
  */
 final class GboardLiquidGlassKeyDrawable extends Drawable {
     private final View host;
@@ -37,6 +37,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private final RectF cap = new RectF();
     private final RectF innerEdge = new RectF();
     private final RectF outerEdge = new RectF();
+    private final RectF mergeRect = new RectF();
 
     private final Paint glassPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint accentPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -56,6 +57,12 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private boolean hintsOn;
     private float customCapLeft = Float.NaN;
     private float customCapRight = Float.NaN;
+
+    private boolean hidden;
+    private boolean merged;
+    private float mergeRadius;
+    private float mergeK;
+    private boolean mergeDirty = true;
 
     private Object runtimeShader;
     private float lastWidth = -1f;
@@ -120,8 +127,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         this.lensEnabled = lensEnabled;
         this.jellyEnabled = jellyEnabled;
         if (!jellyEnabled && softKeyView != null) {
-            softKeyView.setScaleX(1f);
-            softKeyView.setScaleY(1f);
+            GboardLiquidGlassGoo.restoreTransform(softKeyView);
         }
         if (!lensEnabled && softKeyView != null) {
             GboardLiquidGlassShader.clearPressLens(softKeyView);
@@ -136,6 +142,30 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         if (this.hintsOn == hintsOn) return;
         this.hintsOn = hintsOn;
         paintsDirty = true;
+        invalidateSelf();
+    }
+
+    void hide(boolean hide) {
+        if (this.hidden == hide) return;
+        this.hidden = hide;
+        invalidateSelf();
+    }
+
+    void merge(RectF neighbour, float dx, float dy, float k, float radiusB) {
+        if (neighbour == null || k <= 0.5f) {
+            if (!merged) return;
+            merged = false;
+            mergeK = 0f;
+            mergeDirty = true;
+            invalidateSelf();
+            return;
+        }
+        mergeRect.set(neighbour);
+        mergeRect.offset(dx, dy);
+        mergeRadius = radiusB;
+        mergeK = k;
+        merged = true;
+        mergeDirty = true;
         invalidateSelf();
     }
 
@@ -174,9 +204,11 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
         pressAmount = 0f;
         pressed = false;
+        hidden = false;
+        merged = false;
+        mergeDirty = true;
         if (softKeyView != null) {
-            softKeyView.setScaleX(1f);
-            softKeyView.setScaleY(1f);
+            GboardLiquidGlassGoo.restoreTransform(softKeyView);
             GboardLiquidGlassShader.clearPressLens(softKeyView);
         }
     }
@@ -229,12 +261,12 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         outline.setRoundRect(
                 (int) cap.left, (int) cap.top, (int) cap.right, (int) cap.bottom,
                 resolveCornerRadius());
-        // Prevent Android elevation shadows from rendering a dark rectangle under translucent glass.
         outline.setAlpha(0f);
     }
 
     @Override
     public void draw(@NonNull Canvas canvas) {
+        if (hidden) return;
         if (cap.isEmpty()) {
             Rect b = getBounds();
             if (b != null && !b.isEmpty()) {
@@ -269,6 +301,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
                 glassPaint.setShader(shader);
                 shader.setFloatUniform("dark", dark ? 1f : 0f);
                 shader.setFloatUniform("dp", dp);
+                mergeDirty = true;
             }
             float w = cap.width();
             float h = cap.height();
@@ -288,9 +321,10 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
                 lastLightX = lx;
                 lastLightY = ly;
             }
-            if (lastPress != pressAmount) {
-                shader.setFloatUniform("press", pressAmount);
-                lastPress = pressAmount;
+            float effectivePress = Math.min(1f, Math.max(pressAmount, GboardLiquidGlassGoo.pressOf(softKeyView)));
+            if (lastPress != effectivePress) {
+                shader.setFloatUniform("press", effectivePress);
+                lastPress = effectivePress;
             }
             if (lastTint != tintFactor) {
                 shader.setFloatUniform("tintK", tintFactor);
@@ -304,9 +338,30 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
                 shader.setFloatUniform("dispK", dispersionFactor);
                 lastDisp = dispersionFactor;
             }
+            if (mergeDirty) {
+                shader.setFloatUniform("merge", merged ? 1f : 0f);
+                if (merged) {
+                    shader.setFloatUniform("rectB", mergeRect.left, mergeRect.top, mergeRect.right, mergeRect.bottom);
+                } else {
+                    shader.setFloatUniform("rectB", 0f, 0f, 0f, 0f);
+                }
+                shader.setFloatUniform("radiusB", mergeRadius);
+                shader.setFloatUniform("k", mergeK);
+                mergeDirty = false;
+            }
             saved = canvas.save();
             canvas.translate(cap.left, cap.top);
-            canvas.drawRect(0f, 0f, w, h, glassPaint);
+            if (merged) {
+                float pad = mergeK;
+                canvas.drawRect(
+                        Math.min(0f, mergeRect.left) - pad,
+                        Math.min(0f, mergeRect.top) - pad,
+                        Math.max(w, mergeRect.right) + pad,
+                        Math.max(h, mergeRect.bottom) + pad,
+                        glassPaint);
+            } else {
+                canvas.drawRect(0f, 0f, w, h, glassPaint);
+            }
             canvas.restore();
             return true;
         } catch (Throwable ignored) {
@@ -328,10 +383,11 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             updateFallbackPaints();
             paintsDirty = false;
         }
+        float effectivePress = Math.min(1f, Math.max(pressAmount, GboardLiquidGlassGoo.pressOf(softKeyView)));
         canvas.drawRoundRect(cap, radius, radius, fillPaint);
         canvas.drawRoundRect(cap, radius, radius, specPaint);
-        if (pressAmount > 0.01f) {
-            glowPaint.setAlpha((int) (255 * Math.min(1f, pressAmount)));
+        if (effectivePress > 0.01f) {
+            glowPaint.setAlpha((int) (255 * Math.min(1f, effectivePress)));
             canvas.drawRoundRect(cap, radius, radius, glowPaint);
         }
         float innerRadius = Math.max(0f, radius - 1.5f * dp);
@@ -402,6 +458,9 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
         if (nextPressed == pressed) return false;
         pressed = nextPressed;
+        if (GboardLiquidGlassGoo.owns(softKeyView)) {
+            return true;
+        }
         animatePress(nextPressed);
         return true;
     }
@@ -411,19 +470,29 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             animator.cancel();
         }
         animator = ValueAnimator.ofFloat(pressAmount, down ? 1f : 0f);
-        animator.setDuration(down ? 85L : 360L);
+        animator.setDuration(down ? 90L : 460L);
         animator.setInterpolator(down
                 ? new PathInterpolator(0.2f, 0f, 0f, 1f)
-                : new PathInterpolator(0.34f, 1.48f, 0.64f, 1f));
+                : new PathInterpolator(0.3f, 1.35f, 0.6f, 1f));
         animator.addUpdateListener(anim -> {
+            if (GboardLiquidGlassGoo.recentlyTouched(softKeyView)) {
+                anim.cancel();
+                return;
+            }
             pressAmount = (Float) anim.getAnimatedValue();
             if (softKeyView != null) {
                 if (jellyEnabled) {
-                    softKeyView.setScaleX(1f + 0.055f * pressAmount);
-                    softKeyView.setScaleY(1f - 0.07f * pressAmount);
+                    float swell = 1f + 0.10f * pressAmount;
+                    softKeyView.setScaleX(swell);
+                    softKeyView.setScaleY(swell);
                 }
                 if (lensEnabled) {
-                    GboardLiquidGlassShader.applyPressLens(softKeyView, pressAmount, dispersionFactor);
+                    GboardLiquidGlassShader.applyPressLens(
+                            softKeyView,
+                            pressAmount,
+                            softKeyView.getWidth() * 0.5f,
+                            softKeyView.getHeight() * 0.5f,
+                            dispersionFactor);
                 }
             }
             invalidateSelf();

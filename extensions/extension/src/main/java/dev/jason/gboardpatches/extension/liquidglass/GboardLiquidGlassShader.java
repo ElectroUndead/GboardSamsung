@@ -45,6 +45,10 @@ final class GboardLiquidGlassShader {
             + "uniform float2 light;\n"
             + "uniform float press;\n"
             + "uniform float dp;\n"
+            + "uniform float merge;\n"
+            + "uniform float4 rectB;\n"
+            + "uniform float radiusB;\n"
+            + "uniform float k;\n"
             + "uniform float tintK;\n"
             + "uniform float edgeK;\n"
             + "uniform float dispK;\n"
@@ -52,16 +56,28 @@ final class GboardLiquidGlassShader {
             + "  float2 q = abs(p) - b + r;\n"
             + "  return length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - r;\n"
             + "}\n"
+            + "float sminf(float a, float b, float kk) {\n"
+            + "  if (kk <= 0.0001) return min(a, b);\n"
+            + "  float h = clamp(0.5 + 0.5 * (b - a) / kk, 0.0, 1.0);\n"
+            + "  return mix(b, a, h) - kk * h * (1.0 - h);\n"
+            + "}\n"
+            + "float field(float2 xy) {\n"
+            + "  float dA = sdRound(xy - size * 0.5, size * 0.5, radius);\n"
+            + "  if (merge < 0.5) return dA;\n"
+            + "  float2 cb = (rectB.xy + rectB.zw) * 0.5;\n"
+            + "  float dB = sdRound(xy - cb, (rectB.zw - rectB.xy) * 0.5, radiusB);\n"
+            + "  return sminf(dA, dB, k);\n"
+            + "}\n"
             + "half4 main(float2 xy) {\n"
-            + "  float d = sdRound(xy - size * 0.5, size * 0.5, radius);\n"
+            + "  float d = field(xy);\n"
             + "  float aa = 1.0 - smoothstep(-0.75, 0.75, d);\n"
             + "  if (aa <= 0.0) return half4(0);\n"
             + "  float e = 0.5;\n"
-            + "  float2 c = size * 0.5;\n"
             + "  float2 g = float2(\n"
-            + "    sdRound(xy + float2(e, 0.0) - c, c, radius) - sdRound(xy - float2(e, 0.0) - c, c, radius),\n"
-            + "    sdRound(xy + float2(0.0, e) - c, c, radius) - sdRound(xy - float2(0.0, e) - c, c, radius));\n"
+            + "    field(xy + float2(e, 0.0)) - field(xy - float2(e, 0.0)),\n"
+            + "    field(xy + float2(0.0, e)) - field(xy - float2(0.0, e)));\n"
             + "  float2 n = normalize(g + 1e-5);\n"
+            + "  float2 c = size * 0.5;\n"
             + "  float2 p = xy - c;\n"
             + "  float v = clamp(xy.y / max(1.0, size.y), 0.0, 1.0);\n"
             + "  float depth = max(-d, 0.0);\n"
@@ -100,9 +116,9 @@ final class GboardLiquidGlassShader {
             + "half4 main(float2 xy) {\n"
             + "  float2 d = xy - at;\n"
             + "  float r = length(d) / max(1.0, min(size.x, size.y) * 0.55);\n"
-            + "  float bulge = k * 0.18 * exp(-r * r * 1.8);\n"
+            + "  float bulge = k * 0.20 * exp(-r * r * 1.8);\n"
             + "  float2 base = at + d * (1.0 - bulge);\n"
-            + "  float2 disp = d * k * 0.011 * dispersion * smoothstep(0.2, 0.9, r);\n"
+            + "  float2 disp = d * k * 0.012 * dispersion * smoothstep(0.2, 0.9, r);\n"
             + "  half4 m = content.eval(base);\n"
             + "  half4 sr = content.eval(base + disp);\n"
             + "  half4 sb = content.eval(base - disp);\n"
@@ -128,13 +144,13 @@ final class GboardLiquidGlassShader {
         int height;
     }
 
-    static void applyPressLens(View key, float strength, float dispersion) {
+    static void applyPressLens(View key, float strength, float fx, float fy, float dispersion) {
         if (key == null) return;
         if (Build.VERSION.SDK_INT < 33 || strength < 0.02f || !isShaderAvailable() || lensBroken) {
             clearPressLens(key);
             return;
         }
-        applyPressLensApi33(key, strength, dispersion);
+        applyPressLensApi33(key, strength, fx, fy, dispersion);
     }
 
     static void clearPressLens(View key) {
@@ -149,13 +165,16 @@ final class GboardLiquidGlassShader {
     }
 
     @RequiresApi(33)
-    private static void applyPressLensApi33(View key, float strength, float dispersion) {
+    private static void applyPressLensApi33(
+            View key,
+            float strength,
+            float fx,
+            float fy,
+            float dispersion) {
         try {
             float k = Math.min(1f, strength);
             int width = Math.max(1, key.getWidth());
             int height = Math.max(1, key.getHeight());
-            float fx = width * 0.5f;
-            float fy = height * 0.5f;
             LensState state = (LensState) key.getTag(TAG_LENS_STATE);
             if (state == null) {
                 state = new LensState();
@@ -164,7 +183,9 @@ final class GboardLiquidGlassShader {
             boolean sameSize = state.width == width && state.height == height;
             if (key.getTag(TAG_LENS_ACTIVE) != null && sameSize
                     && state.dispersion == dispersion
-                    && Math.abs(state.strength - k) < 0.03f) {
+                    && Math.abs(state.x - fx) < 1f
+                    && Math.abs(state.y - fy) < 1f
+                    && Math.abs(state.strength - k) < 0.02f) {
                 return;
             }
             if (!sameSize) state.shader.setFloatUniform("size", width, height);
