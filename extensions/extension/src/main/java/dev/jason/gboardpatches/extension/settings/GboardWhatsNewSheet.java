@@ -58,7 +58,7 @@ import dev.jason.gboardpatches.extension.R;
  * previous versions block with per-release rows, and a purple "From the author" card.
  */
 final class GboardWhatsNewSheet {
-    static final String CURRENT_PATCHES_VERSION = "4.24.0";
+    static final String CURRENT_PATCHES_VERSION = "4.25.0-dev";
 
     static final class ReleaseEntry {
         final String version;

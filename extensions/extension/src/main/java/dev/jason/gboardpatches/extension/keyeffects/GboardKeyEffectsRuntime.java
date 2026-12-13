@@ -18,6 +18,8 @@ import android.view.accessibility.AccessibilityEvent;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettings;
+
 import java.lang.ref.WeakReference;
 import java.util.Locale;
 
@@ -62,7 +64,8 @@ public final class GboardKeyEffectsRuntime {
     private static void onTouchDown(InputMethodService ims, MotionEvent event) {
         if (ims == null || event == null) return;
         try {
-            boolean effectsOn = GboardKeyEffectsSettings.isEffectsMasterEnabled(ims);
+            boolean effectsOn = GboardKeyEffectsSettings.isEffectsMasterEnabled(ims)
+                    && !GboardLiquidGlassSettings.isEnabled(ims);
             boolean soundOn = GboardKeyEffectsSettings.isCustomSoundEnabled(ims);
             if (!effectsOn && !soundOn) {
                 return;

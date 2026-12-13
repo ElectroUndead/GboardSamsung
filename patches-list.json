@@ -350,6 +350,18 @@
       "options": []
     },
     {
+      "name": "Liquid Glass Keys",
+      "description": "Render keyboard keys with a real-time AGSL liquid glass shader (Fresnel rim, angled glare, chromatic dispersion, pressed-key lens, and spring squish) that pairs cleanly with Frosted Glass.\nОтрисовывает клавиши в стиле жидкого стекла с помощью AGSL-шейдера (Френелевский обод, блики, хроматическая дисперсия, эффект линзы при нажатии и пружинный отклик).",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Long-Press Editing Shortcuts",
       "description": "Add Select all, Undo, Copy, Cut, Paste, and Redo long-press shortcuts to English QWERTY and Zhuyin.\nДобавляет быстрые действия по долгому нажатию (Выбрать всё, Отменить, Копировать, Вырезать, Вставить, Повторить) на английской QWERTY и Zhuyin.",
       "use": true,

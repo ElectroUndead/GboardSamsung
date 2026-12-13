@@ -63,6 +63,8 @@ import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecon
 import dev.jason.gboardpatches.patches.gboard.features.secondtoolbar.gboardSecondToolbarLifecyclePatch
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.frostedglass.gboardFrostedGlassLifecyclePatch
+import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.settingshomepage.gboardSettingsHomepageFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardFeatureMarkerPatch
@@ -291,6 +293,23 @@ val gboardCustomAppIconPatch = gboardPublicResourcePatch(
 
     dependsOn(
         gboardCustomAppIconResourcePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardLiquidGlassPatch = gboardPublicResourcePatch(
+    featureId = "liquid_glass",
+    name = "Liquid Glass Keys",
+    description = "Render keyboard keys with a real-time AGSL liquid glass shader (Fresnel rim, angled glare, chromatic dispersion, pressed-key lens, and spring squish) that pairs cleanly with Frosted Glass.\n" +
+        "Отрисовывает клавиши в стиле жидкого стекла с помощью AGSL-шейдера (Френелевский обод, блики, хроматическая дисперсия, эффект линзы при нажатии и пружинный отклик).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardLiquidGlassFeatureMarkerPatch,
+        gboardLiquidGlassSoftKeyPatch,
     )
 }
 
@@ -939,6 +958,7 @@ object GboardPublishedPatchCatalog {
         gboardSplitKeyboardPatch,
         gboardRoundedKeyboardPanelPatch,
         gboardFrostedGlassPatch,
+        gboardLiquidGlassPatch,
         gboardSecondToolbarRowPatch,
         gboardAccessPointCountPatch,
         gboardCloseProactiveSuggestionsPatch,

@@ -44,6 +44,7 @@ public final class GboardNewSettingsHighlight {
     public static final String ITEM_RAMBLER_AUTO_STOP = "rambler_auto_stop_v424";
     public static final String ITEM_TEXT_SHORTCUTS_FIX = "text_shortcuts_fix_v424";
     public static final String ITEM_FROSTED_GLASS_FIX = "frosted_glass_fix_v424";
+    public static final String ITEM_LIQUID_GLASS = "liquid_glass_v425";
 
     public static final class Item {
         public final String id;
@@ -144,6 +145,11 @@ public final class GboardNewSettingsHighlight {
                     ITEM_TELEGRAM_BADGE,
                     "",
                     "4.22.0",
+                    0),
+            new Item(
+                    ITEM_LIQUID_GLASS,
+                    "dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettingsFeature",
+                    "4.25.0",
                     0),
             new Item(
                     ITEM_DISABLE_GIFS_STICKERS,

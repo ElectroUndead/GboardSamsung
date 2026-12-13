@@ -19,6 +19,7 @@ import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gbo
 import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.shared.GboardFlagFamilyFeature
@@ -595,6 +596,7 @@ class GboardPortProductCatalogContractTest {
             "enable_split_keyboard" to "version-sensitive",
             "floating_web_search" to "version-sensitive",
             "frosted_glass" to "version-sensitive",
+            "liquid_glass" to "version-sensitive",
             "g_logo_on_spacebar" to "version-sensitive",
             "grammar_checker" to "version-sensitive",
             "incognito_mode_toggle" to "version-sensitive",
@@ -767,6 +769,14 @@ class GboardPortProductCatalogContractTest {
                 "gboardSpacebarGestureSoftKeyPatch",
                 FEATURE_ROOT +
                     "spacebargesture/GboardSpacebarGestureSoftKeyPatch.kt",
+            ),
+            SoftKeyFeatureContract(
+                "liquid_glass",
+                GboardSoftKeyFamilyFeature.LIQUID_GLASS,
+                gboardLiquidGlassSoftKeyPatch,
+                "gboardLiquidGlassSoftKeyPatch",
+                FEATURE_ROOT +
+                    "liquidglass/GboardLiquidGlassSoftKeyPatch.kt",
             ),
             SoftKeyFeatureContract(
                 "toolbar_round_chips",

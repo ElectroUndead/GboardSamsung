@@ -1,0 +1,211 @@
+package dev.jason.gboardpatches.extension.liquidglass;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.util.Log;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import dev.jason.gboardpatches.extension.R;
+import dev.jason.gboardpatches.extension.settings.GboardNewSettingsHighlight;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesFeatureAvailability;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
+import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
+
+/** Settings screen for Liquid Glass Keys. */
+public final class GboardLiquidGlassSettingsFeature
+        implements GboardPatchesSettingsContract.Feature {
+    private static final String TAG = "GboardPatches";
+
+    private final String entryTitle;
+    private final String entrySummary;
+    private final String headerBadge;
+    private final String errorTitle;
+    private final String errorSummary;
+    private final String sectionTitle;
+    private final String enabledTitle;
+    private final String enabledSummary;
+    private final String compatibilityTitle;
+    private final String compatibilitySummary;
+    private final String lensTitle;
+    private final String lensSummary;
+    private final String jellyTitle;
+    private final String jellySummary;
+    private final String tiltTitle;
+    private final String tiltSummary;
+    private final String edgeTitle;
+    private final String edgeSummary;
+    private final String edgeHint;
+    private final String tintTitle;
+    private final String tintSummary;
+    private final String tintHint;
+    private final String dispersionTitle;
+    private final String dispersionSummary;
+    private final String dispersionHint;
+
+    public GboardLiquidGlassSettingsFeature(Context context) {
+        entryTitle = text(context, R.string.gboard_patches_liquid_glass_title);
+        entrySummary = text(context, R.string.gboard_patches_liquid_glass_summary);
+        headerBadge = text(context, R.string.gboard_patches_header_badge);
+        errorTitle = text(context, R.string.gboard_patches_liquid_glass_error_title);
+        errorSummary = text(context, R.string.gboard_patches_liquid_glass_error_summary);
+        sectionTitle = text(context, R.string.gboard_patches_liquid_glass_section);
+        enabledTitle = text(context, R.string.gboard_patches_liquid_glass_enabled_title);
+        enabledSummary = text(context, R.string.gboard_patches_liquid_glass_enabled_summary);
+        compatibilityTitle = text(context, R.string.gboard_patches_liquid_glass_compatibility_title);
+        compatibilitySummary = text(context, R.string.gboard_patches_liquid_glass_compatibility_summary);
+        lensTitle = text(context, R.string.gboard_patches_liquid_glass_lens_title);
+        lensSummary = text(context, R.string.gboard_patches_liquid_glass_lens_summary);
+        jellyTitle = text(context, R.string.gboard_patches_liquid_glass_jelly_title);
+        jellySummary = text(context, R.string.gboard_patches_liquid_glass_jelly_summary);
+        tiltTitle = text(context, R.string.gboard_patches_liquid_glass_tilt_title);
+        tiltSummary = text(context, R.string.gboard_patches_liquid_glass_tilt_summary);
+        edgeTitle = text(context, R.string.gboard_patches_liquid_glass_edge_title);
+        edgeSummary = text(context, R.string.gboard_patches_liquid_glass_edge_summary);
+        edgeHint = text(context, R.string.gboard_patches_liquid_glass_edge_hint);
+        tintTitle = text(context, R.string.gboard_patches_liquid_glass_tint_title);
+        tintSummary = text(context, R.string.gboard_patches_liquid_glass_tint_summary);
+        tintHint = text(context, R.string.gboard_patches_liquid_glass_tint_hint);
+        dispersionTitle = text(context, R.string.gboard_patches_liquid_glass_dispersion_title);
+        dispersionSummary = text(context, R.string.gboard_patches_liquid_glass_dispersion_summary);
+        dispersionHint = text(context, R.string.gboard_patches_liquid_glass_dispersion_hint);
+    }
+
+    private static String text(Context context, int resourceId) {
+        return GboardSettingsText.get(context, resourceId);
+    }
+
+    @Override
+    public String getEntryTitle() {
+        return entryTitle;
+    }
+
+    @Override
+    public String getEntrySummary() {
+        return entrySummary;
+    }
+
+    @Override
+    public boolean isAvailable(Context context) {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                && GboardPatchesFeatureAvailability.hasFeature(
+                        context, GboardPatchesFeatureAvailability.FEATURE_LIQUID_GLASS);
+    }
+
+    @Override
+    public GboardPatchesSettingsContract.Screen buildScreen(
+            GboardPatchesSettingsContract.FeatureHost host) {
+        try {
+            if (host == null || host.getContext() == null) {
+                return errorScreen();
+            }
+            Context context = host.getContext();
+            SharedPreferences preferences = GboardPatchesSettings.preferences(context);
+            GboardLiquidGlassSettings.ensureDefaults(preferences);
+            boolean enabled = GboardLiquidGlassSettings.readEnabled(preferences);
+            boolean lensEnabled = GboardLiquidGlassSettings.readLensEnabled(preferences);
+            boolean jellyEnabled = GboardLiquidGlassSettings.readJellyEnabled(preferences);
+            boolean tiltEnabled = GboardLiquidGlassSettings.readTiltLightEnabled(preferences);
+            int edgePct = GboardLiquidGlassSettings.readEdgeIntensity(preferences);
+            int tintPct = GboardLiquidGlassSettings.readTintIntensity(preferences);
+            int dispPct = GboardLiquidGlassSettings.readDispersion(preferences);
+
+            List<GboardPatchesSettingsContract.Row> rows = new ArrayList<>();
+            GboardPatchesSettingsContract.ToggleRow enableRow =
+                    new GboardPatchesSettingsContract.ToggleRow(
+                            enabledTitle, enabledSummary, true, enabled, value -> {
+                                GboardNewSettingsHighlight.markItemViewed(
+                                        context, GboardNewSettingsHighlight.ITEM_LIQUID_GLASS);
+                                if (!GboardLiquidGlassSettings.writeEnabled(context, value)) {
+                                    Log.w(TAG, "Failed to persist liquid glass state");
+                                }
+                                GboardPatchesSettingsContract.refresh(host);
+                                requestRestart(host);
+                            });
+            if (GboardNewSettingsHighlight.isItemHighlighted(
+                    context, GboardNewSettingsHighlight.ITEM_LIQUID_GLASS)) {
+                enableRow.setDecoration(new GboardPatchesSettingsContract.RowDecoration().highlightDot(true));
+            }
+            rows.add(enableRow);
+            rows.add(new GboardPatchesSettingsContract.InfoRow(
+                    compatibilityTitle, compatibilitySummary, true));
+            rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                    lensTitle, lensSummary, enabled && Build.VERSION.SDK_INT >= 33, lensEnabled, value -> {
+                        GboardLiquidGlassSettings.writeLensEnabled(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                    jellyTitle, jellySummary, enabled, jellyEnabled, value -> {
+                        GboardLiquidGlassSettings.writeJellyEnabled(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                    tiltTitle, tiltSummary, enabled && Build.VERSION.SDK_INT >= 33, tiltEnabled, value -> {
+                        GboardLiquidGlassSettings.writeTiltLightEnabled(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SelectorRow(
+                    edgeTitle, edgeSummary, edgePct + "%", enabled,
+                    () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
+                            host, edgeTitle, edgeHint, edgePct, value -> {
+                                GboardLiquidGlassSettings.writeEdgeIntensity(context, value);
+                                GboardPatchesSettingsContract.refresh(host);
+                            })));
+            rows.add(new GboardPatchesSettingsContract.SelectorRow(
+                    tintTitle, tintSummary, tintPct + "%", enabled,
+                    () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
+                            host, tintTitle, tintHint, tintPct, value -> {
+                                GboardLiquidGlassSettings.writeTintIntensity(context, value);
+                                GboardPatchesSettingsContract.refresh(host);
+                            })));
+            rows.add(new GboardPatchesSettingsContract.SelectorRow(
+                    dispersionTitle, dispersionSummary, dispPct + "%", enabled,
+                    () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
+                            host, dispersionTitle, dispersionHint, dispPct, value -> {
+                                GboardLiquidGlassSettings.writeDispersion(context, value);
+                                GboardPatchesSettingsContract.refresh(host);
+                            })));
+
+            return new GboardPatchesSettingsContract.Screen(
+                    entryTitle,
+                    headerBadge,
+                    entryTitle,
+                    "",
+                    Collections.emptyList(),
+                    Collections.singletonList(
+                            new GboardPatchesSettingsContract.Section(sectionTitle, rows)),
+                    GboardPatchesSettingsContract.RefreshPolicy.none(),
+                    GboardPatchesSettingsContract.PanelStyle.FLAT);
+        } catch (Throwable throwable) {
+            Log.w(TAG, "Failed to render liquid glass settings", throwable);
+            return errorScreen();
+        }
+    }
+
+    private GboardPatchesSettingsContract.Screen errorScreen() {
+        return new GboardPatchesSettingsContract.Screen(
+                entryTitle,
+                headerBadge,
+                entryTitle,
+                "",
+                Collections.singletonList(new GboardPatchesSettingsContract.StatusBlock(
+                        errorTitle,
+                        errorSummary,
+                        GboardPatchesSettingsContract.StatusTone.WARNING)),
+                Collections.emptyList());
+    }
+
+    private static void requestRestart(GboardPatchesSettingsContract.FeatureHost host) {
+        if (host instanceof GboardPatchesSettingsContract.Host) {
+            try {
+                ((GboardPatchesSettingsContract.Host) host).requestTargetRestart();
+            } catch (Throwable ignored) {
+                // The next keyboard lifecycle still picks up the persisted value.
+            }
+        }
+    }
+}

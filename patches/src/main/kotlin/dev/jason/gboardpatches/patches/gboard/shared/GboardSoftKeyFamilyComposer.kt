@@ -64,6 +64,13 @@ internal enum class GboardSoftKeyFamilyFeature(
             RuntimeCallId.TOOLBAR_ROUND_CHIPS_RUNTIME_AFTER_SOFT_KEY_BIND,
         ),
     ),
+    LIQUID_GLASS(
+        beforeOrder = null,
+        afterOrder = 920,
+        afterRuntimeCalls = listOf(
+            RuntimeCallId.LIQUID_GLASS_RUNTIME_AFTER_SOFT_KEY_BIND,
+        ),
+    ),
     ;
 
     val runtimeCalls: List<RuntimeCallId>

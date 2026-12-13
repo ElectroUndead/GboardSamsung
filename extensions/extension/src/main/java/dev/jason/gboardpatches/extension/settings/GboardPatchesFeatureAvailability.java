@@ -59,6 +59,8 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.custom_theme";
     public static final String FEATURE_FROSTED_GLASS =
             "dev.jason.gboardpatches.feature.frosted_glass";
+    public static final String FEATURE_LIQUID_GLASS =
+            "dev.jason.gboardpatches.feature.liquid_glass";
     public static final String FEATURE_SWIPE_DISMISS =
             "dev.jason.gboardpatches.feature.swipe_dismiss";
     public static final String FEATURE_SAMSUNG_SPACEBAR_GESTURES =
