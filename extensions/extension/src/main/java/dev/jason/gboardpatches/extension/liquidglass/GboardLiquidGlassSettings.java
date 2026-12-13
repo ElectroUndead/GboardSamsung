@@ -35,8 +35,10 @@ public final class GboardLiquidGlassSettings {
     }
 
     public static boolean isEnabled(Context context) {
-        if (context == null) return DEFAULT_ENABLED;
-        return readBoolean(GboardPatchesSettings.preferences(context), PREF_KEY_ENABLED, DEFAULT_ENABLED);
+        return GboardPatchesSettings.readRuntimeSetting(
+                context,
+                prefs -> readBoolean(prefs, PREF_KEY_ENABLED, DEFAULT_ENABLED),
+                DEFAULT_ENABLED);
     }
 
     public static boolean readEnabled(SharedPreferences preferences) {

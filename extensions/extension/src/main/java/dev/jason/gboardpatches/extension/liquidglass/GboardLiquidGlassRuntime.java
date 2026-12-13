@@ -1,7 +1,6 @@
 package dev.jason.gboardpatches.extension.liquidglass;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
 import android.view.View;
@@ -68,13 +67,28 @@ public final class GboardLiquidGlassRuntime {
             Context context,
             boolean actionKey,
             boolean pillShape) {
-        SharedPreferences prefs = GboardPatchesSettings.preferences(context);
         boolean dark = isDarkTheme(context);
-        int edgePct = GboardLiquidGlassSettings.readEdgeIntensity(prefs);
-        int tintPct = GboardLiquidGlassSettings.readTintIntensity(prefs);
-        int dispPct = GboardLiquidGlassSettings.readDispersion(prefs);
-        boolean lensEnabled = GboardLiquidGlassSettings.readLensEnabled(prefs);
-        boolean jellyEnabled = GboardLiquidGlassSettings.readJellyEnabled(prefs);
+        int[] cfg = GboardPatchesSettings.readRuntimeSetting(
+                context,
+                prefs -> new int[]{
+                        GboardLiquidGlassSettings.readEdgeIntensity(prefs),
+                        GboardLiquidGlassSettings.readTintIntensity(prefs),
+                        GboardLiquidGlassSettings.readDispersion(prefs),
+                        GboardLiquidGlassSettings.readLensEnabled(prefs) ? 1 : 0,
+                        GboardLiquidGlassSettings.readJellyEnabled(prefs) ? 1 : 0
+                },
+                new int[]{
+                        GboardLiquidGlassSettings.DEFAULT_EDGE_INTENSITY,
+                        GboardLiquidGlassSettings.DEFAULT_TINT_INTENSITY,
+                        GboardLiquidGlassSettings.DEFAULT_DISPERSION,
+                        GboardLiquidGlassSettings.DEFAULT_LENS_ENABLED ? 1 : 0,
+                        GboardLiquidGlassSettings.DEFAULT_JELLY_ENABLED ? 1 : 0
+                });
+        int edgePct = cfg[0];
+        int tintPct = cfg[1];
+        int dispPct = cfg[2];
+        boolean lensEnabled = cfg[3] != 0;
+        boolean jellyEnabled = cfg[4] != 0;
 
         Drawable current = host.getBackground();
         if (current instanceof GboardLiquidGlassKeyDrawable existing
@@ -139,10 +153,11 @@ public final class GboardLiquidGlassRuntime {
         try {
             Context ctx = root.getContext();
             if (ctx == null) return;
-            SharedPreferences prefs = GboardPatchesSettings.preferences(ctx);
-            boolean active = attached
-                    && GboardLiquidGlassSettings.readEnabled(prefs)
-                    && GboardLiquidGlassSettings.readTiltLightEnabled(prefs);
+            boolean active = attached && GboardPatchesSettings.readRuntimeSetting(
+                    ctx,
+                    prefs -> GboardLiquidGlassSettings.readEnabled(prefs)
+                            && GboardLiquidGlassSettings.readTiltLightEnabled(prefs),
+                    false);
             GboardLiquidGlassShader.setTiltLightActive(ctx, active);
         } catch (Throwable ignored) {
         }

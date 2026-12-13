@@ -334,7 +334,8 @@ internal fun GboardSoftKeyFamilyFeature.beforeDelegate(): String = when (this) {
     GboardSoftKeyFamilyFeature.SPACEBAR_LOGO ->
         emitSoftKeyRuntimeCall(beforeRuntimeCalls.single(), "p0, p1")
     GboardSoftKeyFamilyFeature.SAMSUNG_SPACEBAR_GESTURES,
-    GboardSoftKeyFamilyFeature.TOOLBAR_ROUND_CHIPS ->
+    GboardSoftKeyFamilyFeature.TOOLBAR_ROUND_CHIPS,
+    GboardSoftKeyFamilyFeature.LIQUID_GLASS ->
         error("$this has no before-stock contribution")
 }
 
@@ -342,7 +343,8 @@ internal fun GboardSoftKeyFamilyFeature.afterDelegate(): String = when (this) {
     GboardSoftKeyFamilyFeature.SPACEBAR_LOGO ->
         emitSoftKeyRuntimeCall(afterRuntimeCalls.single(), "p0, p1")
     GboardSoftKeyFamilyFeature.SAMSUNG_SPACEBAR_GESTURES,
-    GboardSoftKeyFamilyFeature.TOOLBAR_ROUND_CHIPS ->
+    GboardSoftKeyFamilyFeature.TOOLBAR_ROUND_CHIPS,
+    GboardSoftKeyFamilyFeature.LIQUID_GLASS ->
         afterRuntimeCalls.joinToString("\n") { call ->
             emitSoftKeyRuntimeCall(call, "p0")
         }

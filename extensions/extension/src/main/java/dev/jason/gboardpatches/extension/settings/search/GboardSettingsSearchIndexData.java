@@ -210,7 +210,6 @@ final class GboardSettingsSearchIndexData {
             {29, R.string.gboard_patches_frosted_glass_faq_flickering_title, 0, 0},
             {30, R.string.gboard_patches_liquid_glass_title, R.string.gboard_patches_liquid_glass_summary, 1},
             {30, R.string.gboard_patches_liquid_glass_enabled_title, R.string.gboard_patches_liquid_glass_enabled_summary, 0},
-            {30, R.string.gboard_patches_liquid_glass_compatibility_title, R.string.gboard_patches_liquid_glass_compatibility_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_lens_title, R.string.gboard_patches_liquid_glass_lens_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_jelly_title, R.string.gboard_patches_liquid_glass_jelly_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_tilt_title, R.string.gboard_patches_liquid_glass_tilt_summary, 0},
