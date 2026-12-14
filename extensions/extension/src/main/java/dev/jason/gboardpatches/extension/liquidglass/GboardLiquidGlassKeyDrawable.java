@@ -338,6 +338,9 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         } else if (accentColor != 0) {
             accentPaint.setColor(accentColor);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
+        } else if (dark) {
+            accentPaint.setColor(0x440E1118);
+            canvas.drawRoundRect(cap, radius, radius, accentPaint);
         }
         if (Build.VERSION.SDK_INT >= 33
                 && GboardLiquidGlassShader.isShaderAvailable()

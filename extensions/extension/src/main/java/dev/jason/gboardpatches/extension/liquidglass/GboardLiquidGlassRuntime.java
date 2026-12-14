@@ -991,9 +991,30 @@ public final class GboardLiquidGlassRuntime {
         return tag instanceof String s && s.contains("action-key");
     }
 
+    private static volatile boolean lastKnownDark = true;
+
     static boolean isDarkTheme(Context context) {
         int night = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        return night == Configuration.UI_MODE_NIGHT_YES;
+        return (night == Configuration.UI_MODE_NIGHT_YES) || lastKnownDark;
+    }
+
+    static boolean isDarkTheme(Context context, View softKeyView) {
+        int night = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        if (night == Configuration.UI_MODE_NIGHT_YES) {
+            lastKnownDark = true;
+            return true;
+        }
+        TextView tv = mainText(softKeyView);
+        if (tv != null) {
+            int color = tv.getCurrentTextColor();
+            float r = android.graphics.Color.red(color) / 255f;
+            float g = android.graphics.Color.green(color) / 255f;
+            float b = android.graphics.Color.blue(color) / 255f;
+            float lum = 0.2126f * r + 0.7152f * g + 0.0722f * b;
+            lastKnownDark = lum > 0.55f;
+            return lastKnownDark;
+        }
+        return lastKnownDark;
     }
 
     static ConfigSnapshot readConfigSnapshot(Context context) {
@@ -1132,7 +1153,7 @@ public final class GboardLiquidGlassRuntime {
                     sweepSoftKeys(root, found);
                     hintsOn = detectHints(found);
                     stdKeyW = measureStdKeyWidth(found);
-                    boolean dark = isDarkTheme(context);
+                    boolean dark = isDarkTheme(context, softKeyView);
                     GboardLiquidGlassGoo.setKeys(found);
                     for (int i = 0; i < found.size(); i++) {
                         View key = found.get(i);

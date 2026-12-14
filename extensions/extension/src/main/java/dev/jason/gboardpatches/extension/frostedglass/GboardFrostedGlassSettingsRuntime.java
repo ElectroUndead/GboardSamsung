@@ -5,7 +5,7 @@ import dev.jason.gboardpatches.extension.flagsettings.GboardFlagRuntimeContext;
 import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettings;
 
 public final class GboardFrostedGlassSettingsRuntime {
-    private static final int LIQUID_GLASS_FALLBACK_OPACITY_ALPHA = 128;
+    private static final int LIQUID_GLASS_FALLBACK_OPACITY_ALPHA = 54;
 
     private GboardFrostedGlassSettingsRuntime() {}
 
