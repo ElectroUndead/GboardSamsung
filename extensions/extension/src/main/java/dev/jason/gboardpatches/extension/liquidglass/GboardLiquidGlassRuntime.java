@@ -249,8 +249,8 @@ public final class GboardLiquidGlassRuntime {
             } else {
                 applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
                 placeHintsIfNeeded(softKeyView, existing, target, hintsOn);
-                GboardLiquidGlassShader.trackKey(softKeyView);
             }
+            GboardLiquidGlassShader.trackKey(softKeyView);
             return;
         }
 
@@ -284,8 +284,8 @@ public final class GboardLiquidGlassRuntime {
         } else {
             applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
             placeHintsIfNeeded(softKeyView, drawable, target, hintsOn);
-            GboardLiquidGlassShader.trackKey(softKeyView);
         }
+        GboardLiquidGlassShader.trackKey(softKeyView);
     }
 
     private static void applyEdgeKeyWidth(

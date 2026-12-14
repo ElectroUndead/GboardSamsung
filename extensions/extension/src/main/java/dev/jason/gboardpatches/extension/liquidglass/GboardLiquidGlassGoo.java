@@ -117,7 +117,7 @@ final class GboardLiquidGlassGoo {
         g.downLy = p[1];
         g.maxMoved = 0f;
         g.press.target = 1f;
-        g.press.velocity += 5f;
+        g.press.velocity += 7.5f;
         g.setOffsetTarget();
         unclip(key, root);
         g.start();
@@ -141,6 +141,13 @@ final class GboardLiquidGlassGoo {
         GboardLiquidGlassGoo g = peek(key);
         if (g == null || !g.down) return;
         g.down = false;
+        float dp = key.getResources().getDisplayMetrics().density;
+        if ((SystemClock.uptimeMillis() - g.downAt) < 120L
+                && g.maxMoved < 6f * dp
+                && g.press.value < 0.72f) {
+            g.press.value = Math.max(g.press.value, 0.58f);
+            g.press.velocity = Math.max(g.press.velocity, 3.2f);
+        }
         g.press.target = 0f;
         g.ox.target = 0f;
         g.oy.target = 0f;
@@ -326,7 +333,7 @@ final class GboardLiquidGlassGoo {
         }
         float ax = Math.abs(ox.value);
         float ay = Math.abs(oy.value);
-        float swell = 1f + 0.10f * p;
+        float swell = 1f + 0.14f * p;
         float sx = swell * (1f + 0.16f * ax - 0.07f * ay);
         float sy = swell * (1f + 0.16f * ay - 0.07f * ax);
         float tx = ox.value * w * 0.16f;
@@ -387,9 +394,9 @@ final class GboardLiquidGlassGoo {
             }
             boolean wideKey = key.getWidth() > key.getHeight() * 2.2f;
             boolean dragging = !wideKey
-                    && maxMoved > 7f * dp
-                    && (SystemClock.uptimeMillis() - downAt) > 60L
-                    && Math.max(mx, my) > 0.25f;
+                    && maxMoved > 8.5f * dp
+                    && (SystemClock.uptimeMillis() - downAt) > 85L
+                    && Math.max(mx, my) > 0.28f;
             if (!connected && dragging) {
                 View n = (dx != 0 || dy != 0) ? neighbour(dx, dy) : null;
                 if (n != null) {

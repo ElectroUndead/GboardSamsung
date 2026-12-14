@@ -333,7 +333,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
         float radius = resolveCornerRadius();
         if (panel && accentColor == 0) {
-            accentPaint.setColor(dark ? 0x6014171F : 0x58F3F4F6);
+            accentPaint.setColor(dark ? 0x8C14171F : 0x82F3F4F6);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (accentColor != 0) {
             accentPaint.setColor(accentColor);

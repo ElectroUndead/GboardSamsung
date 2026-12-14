@@ -97,7 +97,7 @@ final class GboardLiquidGlassShader {
             + "  float ang = atan(n.y, n.x);\n"
             + "  float3 spectrum = 0.5 + 0.5 * cos(ang * 2.0 + float3(0.0, 2.094, 4.188));\n"
             + "  float fringe = fres * facing * 0.08 * dispK;\n"
-            + "  float pool = press * exp(-dot(p / max(c, float2(1.0)), p / max(c, float2(1.0))) * 1.6) * 0.16;\n"
+            + "  float pool = press * exp(-dot(p / max(c, float2(1.0)), p / max(c, float2(1.0))) * 1.45) * 0.24;\n"
             + "  float glow = clamp(body + rimLit + glare + bevel + pool, 0.0, 1.0);\n"
             + "  float bandIn = smoothstep(0.8 * dp, 1.8 * dp, depth);\n"
             + "  float bandOut = 1.0 - smoothstep(2.8 * dp, 5.2 * dp, depth);\n"
