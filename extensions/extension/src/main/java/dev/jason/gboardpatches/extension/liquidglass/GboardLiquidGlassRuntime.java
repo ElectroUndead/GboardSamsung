@@ -212,7 +212,7 @@ public final class GboardLiquidGlassRuntime {
             }
             boolean hintsOn = watcher != null && watcher.hintsOn;
             float stdKeyW = watcher != null ? watcher.stdKeyW : 0f;
-            reconcileSoftKey(softKeyView, context, cfg, isDarkTheme(context), hintsOn, stdKeyW);
+            reconcileSoftKey(softKeyView, context, cfg, isDarkTheme(context, softKeyView), hintsOn, stdKeyW);
         } catch (Throwable ignored) {
             // Visual key styling must never disrupt typing or key binding.
         }
@@ -1004,7 +1004,7 @@ public final class GboardLiquidGlassRuntime {
             lastKnownDark = true;
             return true;
         }
-        TextView tv = mainText(softKeyView);
+        TextView tv = softKeyView != null ? mainText(softKeyView) : null;
         if (tv != null) {
             int color = tv.getCurrentTextColor();
             float r = android.graphics.Color.red(color) / 255f;
@@ -1153,7 +1153,7 @@ public final class GboardLiquidGlassRuntime {
                     sweepSoftKeys(root, found);
                     hintsOn = detectHints(found);
                     stdKeyW = measureStdKeyWidth(found);
-                    boolean dark = isDarkTheme(context, softKeyView);
+                    boolean dark = isDarkTheme(context, found.isEmpty() ? null : found.get(0));
                     GboardLiquidGlassGoo.setKeys(found);
                     for (int i = 0; i < found.size(); i++) {
                         View key = found.get(i);
