@@ -117,7 +117,7 @@ final class GboardLiquidGlassGoo {
         g.downLy = p[1];
         g.maxMoved = 0f;
         g.press.target = 1f;
-        g.press.velocity += 6.5f;
+        g.press.velocity += 5f;
         g.setOffsetTarget();
         unclip(key, root);
         g.start();
@@ -315,7 +315,9 @@ final class GboardLiquidGlassGoo {
         if (key.getBackground() instanceof GboardLiquidGlassKeyDrawable kd) {
             kd.invalidateSelf();
         }
-        if (lensEnabled && !bridgeShown && !connected) {
+        float dp = key.getResources().getDisplayMetrics().density;
+        boolean wideKey = w > h * 2.2f;
+        if (lensEnabled && !bridgeShown && !connected && !wideKey) {
             float fx = Math.max(0f, Math.min(w, lx));
             float fy = Math.max(0f, Math.min(h, ly));
             GboardLiquidGlassShader.applyPressLens(key, Math.max(0f, Math.min(1f, p)), fx, fy, dispersionFactor);
@@ -324,16 +326,27 @@ final class GboardLiquidGlassGoo {
         }
         float ax = Math.abs(ox.value);
         float ay = Math.abs(oy.value);
-        float swell = 1f + 0.13f * p;
+        float swell = 1f + 0.10f * p;
         float sx = swell * (1f + 0.16f * ax - 0.07f * ay);
         float sy = swell * (1f + 0.16f * ay - 0.07f * ax);
+        float tx = ox.value * w * 0.16f;
+        float ty = oy.value * h * 0.12f - p * h * 0.04f;
+        if (wideKey) {
+            float maxScaleX = 1f + Math.min(0.06f, (8f * dp) / Math.max(1f, w));
+            float maxScaleY = 1f + Math.min(0.08f, (6f * dp) / Math.max(1f, h));
+            sx = Math.min(sx, maxScaleX);
+            sy = Math.min(sy, maxScaleY);
+            float maxTx = 8f * dp;
+            tx = Math.max(-maxTx, Math.min(maxTx, tx));
+            ty = Math.max(-4f * dp, Math.min(4f * dp, ty));
+        }
         key.setPivotX(w * 0.5f);
         key.setPivotY(h * 0.5f);
         key.setScaleX(sx);
         key.setScaleY(sy);
-        key.setTranslationX(ox.value * w * 0.16f);
-        key.setTranslationY(oy.value * h * 0.12f - p * h * 0.04f);
-        key.setTranslationZ(5f * key.getResources().getDisplayMetrics().density * Math.max(0f, Math.min(1.2f, p)));
+        key.setTranslationX(tx);
+        key.setTranslationY(ty);
+        key.setTranslationZ((wideKey ? 2f : 4f) * dp * Math.max(0f, Math.min(1.2f, p)));
     }
 
     private void updateBridge() {
@@ -372,7 +385,9 @@ final class GboardLiquidGlassGoo {
                     dy = oy.value > 0f ? 1 : -1;
                 }
             }
-            boolean dragging = maxMoved > 7f * dp
+            boolean wideKey = key.getWidth() > key.getHeight() * 2.2f;
+            boolean dragging = !wideKey
+                    && maxMoved > 7f * dp
                     && (SystemClock.uptimeMillis() - downAt) > 60L
                     && Math.max(mx, my) > 0.25f;
             if (!connected && dragging) {
@@ -493,7 +508,7 @@ final class GboardLiquidGlassGoo {
         float dp0 = key.getResources().getDisplayMetrics().density;
         for (int i = 0; i < KEYS.size(); i++) {
             View k = KEYS.get(i).get();
-            if (k == null || k == key || k.getVisibility() != View.VISIBLE || !k.isAttachedToWindow()) {
+            if (k == null || k == key || k.getVisibility() != View.VISIBLE || !k.isAttachedToWindow() || k.getWidth() > k.getHeight() * 2.2f) {
                 continue;
             }
             RectF r = layoutCap(k);

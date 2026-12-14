@@ -42,7 +42,11 @@ final class GboardLiquidGlassPopup {
             Context ctx = v.getContext();
             if (ctx == null) return;
             String clsName = v.getClass().getName();
-            if (clsName.contains("InputView") || clsName.contains("KeyboardViewHolder")) {
+            if (clsName.contains("InputView")
+                    || clsName.contains("KeyboardViewHolder")
+                    || clsName.contains("KeyboardHolder")
+                    || clsName.contains("DecorView")
+                    || clsName.contains("SoftInputWindow")) {
                 return;
             }
             PopupState existing = STATES.get(v);
@@ -143,16 +147,27 @@ final class GboardLiquidGlassPopup {
         }
         int screenArea = c.getResources().getDisplayMetrics().widthPixels
                 * c.getResources().getDisplayMetrics().heightPixels;
-        if (bubble == null && v.getWidth() * v.getHeight() > screenArea * 0.4f) {
-            bubble = smallestKey(v);
+        boolean largeContainer = v.getWidth() * v.getHeight() > screenArea * 0.35f;
+        if (largeContainer) {
+            if (!v.getClass().getName().contains("DragPopupView")) {
+                return;
+            }
             if (bubble == null) {
-                bubble = smallestWithBackground(v, screenArea);
+                bubble = smallestKey(v);
+                if (bubble == null) {
+                    bubble = smallestWithBackground(v, screenArea);
+                }
             }
             if (bubble == null) return;
         }
 
         View root = v.getRootView();
-        if (root != null && root != v && root.getBackground() != null) {
+        if (!largeContainer
+                && root != null
+                && root != v
+                && root.getBackground() != null
+                && !root.getClass().getName().contains("DecorView")
+                && root.getWidth() * root.getHeight() <= screenArea * 0.35f) {
             root.setBackground(null);
         }
 
