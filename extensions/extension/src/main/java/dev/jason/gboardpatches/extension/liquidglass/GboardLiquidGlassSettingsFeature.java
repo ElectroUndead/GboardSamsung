@@ -37,6 +37,18 @@ public final class GboardLiquidGlassSettingsFeature
     private final String jellySummary;
     private final String tiltTitle;
     private final String tiltSummary;
+    private final String releaseClickTitle;
+    private final String releaseClickSummary;
+    private final String frostTitle;
+    private final String frostSummary;
+    private final String thicknessTitle;
+    private final String thicknessSummary;
+    private final String depthTitle;
+    private final String depthSummary;
+    private final String refractionTitle;
+    private final String refractionSummary;
+    private final String squishTitle;
+    private final String squishSummary;
     private final String edgeTitle;
     private final String edgeSummary;
     private final String edgeHint;
@@ -64,6 +76,18 @@ public final class GboardLiquidGlassSettingsFeature
         jellySummary = text(context, R.string.gboard_patches_liquid_glass_jelly_summary);
         tiltTitle = text(context, R.string.gboard_patches_liquid_glass_tilt_title);
         tiltSummary = text(context, R.string.gboard_patches_liquid_glass_tilt_summary);
+        releaseClickTitle = text(context, R.string.gboard_patches_liquid_glass_release_click_title);
+        releaseClickSummary = text(context, R.string.gboard_patches_liquid_glass_release_click_summary);
+        frostTitle = text(context, R.string.gboard_patches_liquid_glass_frost_title);
+        frostSummary = text(context, R.string.gboard_patches_liquid_glass_frost_summary);
+        thicknessTitle = text(context, R.string.gboard_patches_liquid_glass_thickness_title);
+        thicknessSummary = text(context, R.string.gboard_patches_liquid_glass_thickness_summary);
+        depthTitle = text(context, R.string.gboard_patches_liquid_glass_depth_title);
+        depthSummary = text(context, R.string.gboard_patches_liquid_glass_depth_summary);
+        refractionTitle = text(context, R.string.gboard_patches_liquid_glass_refraction_title);
+        refractionSummary = text(context, R.string.gboard_patches_liquid_glass_refraction_summary);
+        squishTitle = text(context, R.string.gboard_patches_liquid_glass_squish_title);
+        squishSummary = text(context, R.string.gboard_patches_liquid_glass_squish_summary);
         edgeTitle = text(context, R.string.gboard_patches_liquid_glass_edge_title);
         edgeSummary = text(context, R.string.gboard_patches_liquid_glass_edge_summary);
         edgeHint = text(context, R.string.gboard_patches_liquid_glass_edge_hint);
@@ -110,6 +134,12 @@ public final class GboardLiquidGlassSettingsFeature
             boolean lensEnabled = GboardLiquidGlassSettings.readLensEnabled(preferences);
             boolean jellyEnabled = GboardLiquidGlassSettings.readJellyEnabled(preferences);
             boolean tiltEnabled = GboardLiquidGlassSettings.readTiltLightEnabled(preferences);
+            boolean releaseClick = GboardLiquidGlassSettings.readReleaseClick(preferences);
+            int frostPct = GboardLiquidGlassSettings.readFrost(preferences);
+            int thicknessPct = GboardLiquidGlassSettings.readThickness(preferences);
+            int depthPct = GboardLiquidGlassSettings.readDepth(preferences);
+            int refractionPct = GboardLiquidGlassSettings.readRefraction(preferences);
+            int squishPct = GboardLiquidGlassSettings.readPressSquish(preferences);
             int edgePct = GboardLiquidGlassSettings.readEdgeIntensity(preferences);
             int tintPct = GboardLiquidGlassSettings.readTintIntensity(preferences);
             int dispPct = GboardLiquidGlassSettings.readDispersion(preferences);
@@ -146,6 +176,46 @@ public final class GboardLiquidGlassSettingsFeature
             rows.add(new GboardPatchesSettingsContract.ToggleRow(
                     tiltTitle, tiltSummary, enabled && Build.VERSION.SDK_INT >= 33, tiltEnabled, value -> {
                         GboardLiquidGlassSettings.writeTiltLightEnabled(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                    releaseClickTitle, releaseClickSummary, enabled, releaseClick, value -> {
+                        GboardLiquidGlassSettings.writeReleaseClick(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    frostTitle, frostSummary,
+                    GboardLiquidGlassSettings.MIN_PERCENT, GboardLiquidGlassSettings.MAX_PERCENT, 1,
+                    frostPct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeFrost(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    thicknessTitle, thicknessSummary,
+                    GboardLiquidGlassSettings.MIN_PERCENT, GboardLiquidGlassSettings.MAX_PERCENT, 1,
+                    thicknessPct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeThickness(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    depthTitle, depthSummary,
+                    GboardLiquidGlassSettings.MIN_PERCENT, GboardLiquidGlassSettings.MAX_PERCENT, 1,
+                    depthPct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeDepth(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    refractionTitle, refractionSummary,
+                    GboardLiquidGlassSettings.MIN_PERCENT, GboardLiquidGlassSettings.MAX_PERCENT, 1,
+                    refractionPct, enabled && Build.VERSION.SDK_INT >= 33, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeRefraction(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    squishTitle, squishSummary,
+                    GboardLiquidGlassSettings.MIN_PERCENT, GboardLiquidGlassSettings.MAX_PERCENT, 1,
+                    squishPct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writePressSquish(context, value);
                         GboardPatchesSettingsContract.refresh(host);
                     }));
             rows.add(new GboardPatchesSettingsContract.SelectorRow(

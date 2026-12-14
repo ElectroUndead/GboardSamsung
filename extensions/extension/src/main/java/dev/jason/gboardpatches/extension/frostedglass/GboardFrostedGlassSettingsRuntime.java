@@ -5,7 +5,7 @@ import dev.jason.gboardpatches.extension.flagsettings.GboardFlagRuntimeContext;
 import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettings;
 
 public final class GboardFrostedGlassSettingsRuntime {
-    private static final int LIQUID_GLASS_FALLBACK_OPACITY_ALPHA = 54;
+    private static final int LIQUID_GLASS_FALLBACK_OPACITY_ALPHA = 124;
 
     private GboardFrostedGlassSettingsRuntime() {}
 
@@ -39,7 +39,9 @@ public final class GboardFrostedGlassSettingsRuntime {
             SharedPreferences p = prefs();
             int strength = isFrostedExplicitlyEnabled(p)
                     ? GboardFrostedGlassSettings.readBlurStrength(p)
-                    : GboardFrostedGlassSettings.DEFAULT_BLUR_STRENGTH;
+                    : (isLiquidGlassEnabled(p)
+                            ? GboardLiquidGlassSettings.readFrost(p)
+                            : GboardFrostedGlassSettings.DEFAULT_BLUR_STRENGTH);
             return GboardFrostedGlassSettings.blurStrengthToRadiusPx(strength);
         } catch (Throwable ignored) {
             return GboardFrostedGlassSettings.blurStrengthToRadiusPx(

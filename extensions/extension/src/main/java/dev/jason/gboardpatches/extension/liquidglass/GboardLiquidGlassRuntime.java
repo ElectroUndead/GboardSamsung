@@ -17,6 +17,7 @@ import android.os.SystemClock;
 import android.text.Layout;
 import android.text.TextUtils;
 import android.util.SparseArray;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -81,14 +82,19 @@ public final class GboardLiquidGlassRuntime {
             ConfigSnapshot cfg = watcher != null
                     ? watcher.getConfig(context)
                     : readConfigSnapshot(context);
-            if (!cfg.enabled || !cfg.jellyEnabled) {
+            if (!cfg.enabled || (!cfg.jellyEnabled && !cfg.releaseClick)) {
                 if (DOWN_KEYS.size() > 0) {
                     DOWN_KEYS.clear();
                     GboardLiquidGlassGoo.cancel(root);
                 }
                 return;
             }
+            if (!cfg.jellyEnabled && GboardLiquidGlassGoo.owns(activeTouchRoot)) {
+                GboardLiquidGlassGoo.cancel(root);
+            }
             float dispFactor = cfg.dispPct / 100f;
+            float refractionFactor = Math.max(0f, cfg.refractionPct / 30f);
+            float squishFactor = Math.max(0f, cfg.squishPct / 60f);
             int[] rootLoc = new int[2];
             root.getLocationOnScreen(rootLoc);
             float rawDeltaX = ev.getRawX() - ev.getX();
@@ -116,26 +122,35 @@ public final class GboardLiquidGlassRuntime {
                     GboardLiquidGlassGoo.up(prev);
                 }
                 DOWN_KEYS.put(id, k);
-                if (k != null) {
-                    GboardLiquidGlassGoo.down(root, k, rx, ry, cfg.lensEnabled, dispFactor);
+                if (k != null && cfg.jellyEnabled) {
+                    GboardLiquidGlassGoo.down(root, k, rx, ry, cfg.lensEnabled, dispFactor,
+                            refractionFactor, squishFactor);
                 }
             } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
                 View k = DOWN_KEYS.get(id);
                 if (k != null) {
-                    GboardLiquidGlassGoo.up(k);
+                    if (cfg.jellyEnabled) {
+                        GboardLiquidGlassGoo.up(k);
+                    }
+                    if (cfg.releaseClick) {
+                        performReleaseClick(k);
+                    }
                 }
                 DOWN_KEYS.remove(id);
             } else if (action == MotionEvent.ACTION_MOVE) {
-                View touchRoot = activeTouchRoot != null && activeTouchRoot.isAttachedToWindow()
-                        ? activeTouchRoot : root;
-                int[] tLoc = new int[2];
-                touchRoot.getLocationOnScreen(tLoc);
-                for (int i = 0; i < ev.getPointerCount(); i++) {
-                    View k = DOWN_KEYS.get(ev.getPointerId(i));
-                    if (k != null) {
-                        float rx = (ev.getX(i) + rawDeltaX) - tLoc[0];
-                        float ry = (ev.getY(i) + rawDeltaY) - tLoc[1];
-                        GboardLiquidGlassGoo.move(touchRoot, k, rx, ry, cfg.lensEnabled, dispFactor);
+                if (cfg.jellyEnabled) {
+                    View touchRoot = activeTouchRoot != null && activeTouchRoot.isAttachedToWindow()
+                            ? activeTouchRoot : root;
+                    int[] tLoc = new int[2];
+                    touchRoot.getLocationOnScreen(tLoc);
+                    for (int i = 0; i < ev.getPointerCount(); i++) {
+                        View k = DOWN_KEYS.get(ev.getPointerId(i));
+                        if (k != null) {
+                            float rx = (ev.getX(i) + rawDeltaX) - tLoc[0];
+                            float ry = (ev.getY(i) + rawDeltaY) - tLoc[1];
+                            GboardLiquidGlassGoo.move(touchRoot, k, rx, ry, cfg.lensEnabled, dispFactor,
+                                    refractionFactor, squishFactor);
+                        }
                     }
                 }
             } else if (action == MotionEvent.ACTION_CANCEL) {
@@ -147,6 +162,15 @@ public final class GboardLiquidGlassRuntime {
                 }
                 DOWN_KEYS.clear();
             }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void performReleaseClick(View key) {
+        try {
+            key.performHapticFeedback(
+                    HapticFeedbackConstants.CLOCK_TICK,
+                    HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
         } catch (Throwable ignored) {
         }
     }
@@ -278,6 +302,7 @@ public final class GboardLiquidGlassRuntime {
                     cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
             softKeyView.setBackground(drawable);
         }
+        drawable.updateFineTune(cfg.thicknessPct, cfg.depthPct);
         drawable.setHintsOn(hintsOn);
         if (candidateKey) {
             reconcileCandidatePill(softKeyView, drawable);
@@ -1027,7 +1052,13 @@ public final class GboardLiquidGlassRuntime {
                         GboardLiquidGlassSettings.readDispersion(prefs),
                         GboardLiquidGlassSettings.readLensEnabled(prefs),
                         GboardLiquidGlassSettings.readJellyEnabled(prefs),
-                        GboardLiquidGlassSettings.readTiltLightEnabled(prefs)),
+                        GboardLiquidGlassSettings.readTiltLightEnabled(prefs),
+                        GboardLiquidGlassSettings.readReleaseClick(prefs),
+                        GboardLiquidGlassSettings.readFrost(prefs),
+                        GboardLiquidGlassSettings.readThickness(prefs),
+                        GboardLiquidGlassSettings.readDepth(prefs),
+                        GboardLiquidGlassSettings.readRefraction(prefs),
+                        GboardLiquidGlassSettings.readPressSquish(prefs)),
                 ConfigSnapshot.DISABLED);
     }
 
@@ -1234,7 +1265,13 @@ public final class GboardLiquidGlassRuntime {
                 GboardLiquidGlassSettings.DEFAULT_DISPERSION,
                 GboardLiquidGlassSettings.DEFAULT_LENS_ENABLED,
                 GboardLiquidGlassSettings.DEFAULT_JELLY_ENABLED,
-                GboardLiquidGlassSettings.DEFAULT_TILT_LIGHT_ENABLED);
+                GboardLiquidGlassSettings.DEFAULT_TILT_LIGHT_ENABLED,
+                GboardLiquidGlassSettings.DEFAULT_RELEASE_CLICK,
+                GboardLiquidGlassSettings.DEFAULT_FROST,
+                GboardLiquidGlassSettings.DEFAULT_THICKNESS,
+                GboardLiquidGlassSettings.DEFAULT_DEPTH,
+                GboardLiquidGlassSettings.DEFAULT_REFRACTION,
+                GboardLiquidGlassSettings.DEFAULT_PRESS_SQUISH);
 
         final boolean enabled;
         final int edgePct;
@@ -1243,6 +1280,12 @@ public final class GboardLiquidGlassRuntime {
         final boolean lensEnabled;
         final boolean jellyEnabled;
         final boolean tiltLightEnabled;
+        final boolean releaseClick;
+        final int frostPct;
+        final int thicknessPct;
+        final int depthPct;
+        final int refractionPct;
+        final int squishPct;
 
         ConfigSnapshot(
                 boolean enabled,
@@ -1251,7 +1294,13 @@ public final class GboardLiquidGlassRuntime {
                 int dispPct,
                 boolean lensEnabled,
                 boolean jellyEnabled,
-                boolean tiltLightEnabled) {
+                boolean tiltLightEnabled,
+                boolean releaseClick,
+                int frostPct,
+                int thicknessPct,
+                int depthPct,
+                int refractionPct,
+                int squishPct) {
             this.enabled = enabled;
             this.edgePct = edgePct;
             this.tintPct = tintPct;
@@ -1259,6 +1308,12 @@ public final class GboardLiquidGlassRuntime {
             this.lensEnabled = lensEnabled;
             this.jellyEnabled = jellyEnabled;
             this.tiltLightEnabled = tiltLightEnabled;
+            this.releaseClick = releaseClick;
+            this.frostPct = frostPct;
+            this.thicknessPct = thicknessPct;
+            this.depthPct = depthPct;
+            this.refractionPct = refractionPct;
+            this.squishPct = squishPct;
         }
     }
 

@@ -130,6 +130,7 @@ final class GboardLiquidGlassPopup {
         if (sig.equals(state.sig) && curTarget != null
                 && curTarget.getBackground() instanceof GboardLiquidGlassKeyDrawable kd) {
             kd.updateConfig(cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
+            kd.updateFineTune(cfg.thicknessPct, cfg.depthPct);
             if (isPicker) {
                 updateMarkers(curTarget, dark, cfg);
             }
@@ -195,6 +196,7 @@ final class GboardLiquidGlassPopup {
                 target, null, dark, false, false,
                 cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
         float panelRadius = Math.min(18f * dp, Math.min(target.getWidth(), target.getHeight()) / 2.4f);
+        kd.updateFineTune(cfg.thicknessPct, cfg.depthPct);
         kd.setPanelMode(panelRadius);
         target.setBackground(kd);
 

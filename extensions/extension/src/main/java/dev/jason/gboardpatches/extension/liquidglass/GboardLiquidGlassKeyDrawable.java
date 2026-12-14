@@ -52,6 +52,8 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private float edgeFactor;
     private float tintFactor;
     private float dispersionFactor;
+    private float thicknessFactor = 1f;
+    private float depthFactor = 1f;
     private boolean lensEnabled;
     private boolean jellyEnabled;
     private boolean hintsOn;
@@ -79,6 +81,8 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private float lastTint = -1f;
     private float lastEdge = -1f;
     private float lastDisp = -1f;
+    private float lastThickness = -1f;
+    private float lastDepth = -1f;
     private boolean paintsDirty = true;
 
     private boolean pressed;
@@ -110,6 +114,16 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         this.fringePaint.setStrokeWidth(dp);
         this.accentColor = actionKey ? resolveAccentTint(host.getContext(), dark) : 0;
         updateConfig(edgePct, tintPct, dispersionPct, lensEnabled, jellyEnabled);
+    }
+
+    void updateFineTune(int thicknessPct, int depthPct) {
+        float nextThickness = Math.max(0.25f, thicknessPct / 58f);
+        float nextDepth = Math.max(0f, depthPct / 53f);
+        if (this.thicknessFactor != nextThickness || this.depthFactor != nextDepth) {
+            this.thicknessFactor = nextThickness;
+            this.depthFactor = nextDepth;
+            invalidateSelf();
+        }
     }
 
     void updateConfig(
@@ -333,13 +347,13 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
         float radius = resolveCornerRadius();
         if (panel && accentColor == 0) {
-            accentPaint.setColor(dark ? 0x8C14171F : 0x82F3F4F6);
+            accentPaint.setColor(dark ? 0xD414171F : 0xDCF3F4F6);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (accentColor != 0) {
             accentPaint.setColor(accentColor);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (dark) {
-            accentPaint.setColor(0x440E1118);
+            accentPaint.setColor(0x6E0E1118);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         }
         if (Build.VERSION.SDK_INT >= 33
@@ -401,6 +415,14 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             if (lastDisp != dispersionFactor) {
                 shader.setFloatUniform("dispK", dispersionFactor);
                 lastDisp = dispersionFactor;
+            }
+            if (lastThickness != thicknessFactor) {
+                shader.setFloatUniform("thicknessK", thicknessFactor);
+                lastThickness = thicknessFactor;
+            }
+            if (lastDepth != depthFactor) {
+                shader.setFloatUniform("depthK", depthFactor);
+                lastDepth = depthFactor;
             }
             if (mergeDirty) {
                 shader.setFloatUniform("merge", merged ? 1f : 0f);

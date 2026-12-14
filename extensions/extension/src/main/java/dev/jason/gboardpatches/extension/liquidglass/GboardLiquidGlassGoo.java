@@ -53,6 +53,8 @@ final class GboardLiquidGlassGoo {
 
     private boolean lensEnabled = true;
     private float dispersionFactor = 1f;
+    private float refractionFactor = 1f;
+    private float squishFactor = 1f;
 
     private RectF lastN;
     private float lastK;
@@ -101,10 +103,17 @@ final class GboardLiquidGlassGoo {
     }
 
     static void down(View root, View key, float rx, float ry, boolean lensEnabled, float dispersionFactor) {
+        down(root, key, rx, ry, lensEnabled, dispersionFactor, 1f, 1f);
+    }
+
+    static void down(View root, View key, float rx, float ry, boolean lensEnabled,
+            float dispersionFactor, float refractionFactor, float squishFactor) {
         if (root == null || key == null) return;
         GboardLiquidGlassGoo g = of(key);
         g.lensEnabled = lensEnabled;
         g.dispersionFactor = dispersionFactor;
+        g.refractionFactor = refractionFactor;
+        g.squishFactor = squishFactor;
         float[] p = local(root, key, rx, ry);
         long now = SystemClock.uptimeMillis();
         g.downAt = now;
@@ -124,10 +133,17 @@ final class GboardLiquidGlassGoo {
     }
 
     static void move(View root, View key, float rx, float ry, boolean lensEnabled, float dispersionFactor) {
+        move(root, key, rx, ry, lensEnabled, dispersionFactor, 1f, 1f);
+    }
+
+    static void move(View root, View key, float rx, float ry, boolean lensEnabled,
+            float dispersionFactor, float refractionFactor, float squishFactor) {
         GboardLiquidGlassGoo g = peek(key);
         if (g == null || !g.down || root == null) return;
         g.lensEnabled = lensEnabled;
         g.dispersionFactor = dispersionFactor;
+        g.refractionFactor = refractionFactor;
+        g.squishFactor = squishFactor;
         float[] p = local(root, key, rx, ry);
         g.lx = p[0];
         g.ly = p[1];
@@ -327,17 +343,17 @@ final class GboardLiquidGlassGoo {
         if (lensEnabled && !bridgeShown && !connected && !wideKey) {
             float fx = Math.max(0f, Math.min(w, lx));
             float fy = Math.max(0f, Math.min(h, ly));
-            GboardLiquidGlassShader.applyPressLens(key, Math.max(0f, Math.min(1f, p)), fx, fy, dispersionFactor);
+            GboardLiquidGlassShader.applyPressLens(key, Math.max(0f, Math.min(1f, p)) * refractionFactor, fx, fy, dispersionFactor);
         } else {
             GboardLiquidGlassShader.clearPressLens(key);
         }
         float ax = Math.abs(ox.value);
         float ay = Math.abs(oy.value);
-        float swell = 1f + 0.14f * p;
-        float sx = swell * (1f + 0.16f * ax - 0.07f * ay);
-        float sy = swell * (1f + 0.16f * ay - 0.07f * ax);
-        float tx = ox.value * w * 0.16f;
-        float ty = oy.value * h * 0.12f - p * h * 0.04f;
+        float swell = 1f + 0.14f * p * squishFactor;
+        float sx = swell * (1f + (0.16f * ax - 0.07f * ay) * squishFactor);
+        float sy = swell * (1f + (0.16f * ay - 0.07f * ax) * squishFactor);
+        float tx = ox.value * w * 0.16f * squishFactor;
+        float ty = (oy.value * h * 0.12f - p * h * 0.04f) * squishFactor;
         if (wideKey) {
             float maxScaleX = 1f + Math.min(0.06f, (8f * dp) / Math.max(1f, w));
             float maxScaleY = 1f + Math.min(0.08f, (6f * dp) / Math.max(1f, h));

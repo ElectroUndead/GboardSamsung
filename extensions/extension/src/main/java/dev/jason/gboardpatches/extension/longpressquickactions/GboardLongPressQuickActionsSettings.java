@@ -24,6 +24,9 @@ public final class GboardLongPressQuickActionsSettings {
     public static final boolean DEFAULT_GLOBE_DRAG_ENABLED = false;
     public static final boolean DEFAULT_SELECT_ALL_WHEN_UNSELECTED = false;
     public static final boolean DEFAULT_DISABLE_ENTER_ONE_HANDED = false;
+    public static final String PREF_KEY_ALL_LAYOUTS =
+            "pref_long_press_quick_actions_all_layouts";
+    public static final boolean DEFAULT_ALL_LAYOUTS = true;
 
     private GboardLongPressQuickActionsSettings() {
     }
@@ -52,6 +55,14 @@ public final class GboardLongPressQuickActionsSettings {
     public static boolean readSelectAllWhenUnselected(SharedPreferences preferences) {
         return readBoolean(preferences, PREF_KEY_SELECT_ALL_WHEN_UNSELECTED,
                 DEFAULT_SELECT_ALL_WHEN_UNSELECTED);
+    }
+
+    public static boolean readAllLayouts(SharedPreferences preferences) {
+        return readBoolean(preferences, PREF_KEY_ALL_LAYOUTS, DEFAULT_ALL_LAYOUTS);
+    }
+
+    public static boolean writeAllLayouts(Context context, boolean enabled) {
+        return writeBoolean(context, PREF_KEY_ALL_LAYOUTS, enabled);
     }
 
     public static boolean readDisableEnterOneHanded(SharedPreferences preferences) {
