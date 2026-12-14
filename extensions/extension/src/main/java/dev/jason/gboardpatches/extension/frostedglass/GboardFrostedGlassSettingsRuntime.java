@@ -89,8 +89,7 @@ public final class GboardFrostedGlassSettingsRuntime {
     public static boolean isSeamlessNavBarEnabled() {
         try {
             SharedPreferences p = prefs();
-            return p != null && isFrostedExplicitlyEnabled(p)
-                    && GboardFrostedGlassSettings.readSeamlessNavBarEnabled(p);
+            return p != null && GboardFrostedGlassSettings.readSeamlessNavBarEnabled(p);
         } catch (Throwable ignored) {
             return false;
         }
