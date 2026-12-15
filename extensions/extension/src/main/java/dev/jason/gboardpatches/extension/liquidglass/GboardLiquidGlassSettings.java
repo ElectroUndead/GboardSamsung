@@ -175,6 +175,11 @@ public final class GboardLiquidGlassSettings {
         return readBoolean(preferences, PREF_KEY_WARNING_DISMISSED, false);
     }
 
+    public static boolean isWarningDismissed(Context context) {
+        return GboardPatchesSettings.readRuntimeSetting(
+                context, GboardLiquidGlassSettings::readWarningDismissed, false);
+    }
+
     public static boolean writeWarningDismissed(Context context, boolean dismissed) {
         return writeBoolean(context, PREF_KEY_WARNING_DISMISSED, dismissed);
     }

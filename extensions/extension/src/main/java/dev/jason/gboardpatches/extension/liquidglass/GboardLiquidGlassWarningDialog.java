@@ -31,7 +31,6 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import dev.jason.gboardpatches.extension.R;
-import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 
 /**
@@ -47,8 +46,7 @@ final class GboardLiquidGlassWarningDialog {
             return;
         }
         try {
-            if (GboardLiquidGlassSettings.readWarningDismissed(
-                    GboardPatchesSettings.preferences(activity))) {
+            if (GboardLiquidGlassSettings.isWarningDismissed(activity)) {
                 return;
             }
         } catch (Throwable ignored) {
