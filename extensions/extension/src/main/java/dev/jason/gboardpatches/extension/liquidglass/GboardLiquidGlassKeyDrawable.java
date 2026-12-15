@@ -120,8 +120,8 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     void updateFineTune(int thicknessPct, int depthPct) {
         int t = Math.max(0, Math.min(100, thicknessPct));
         int d = Math.max(0, Math.min(100, depthPct));
-        float nextThickness = t <= 58 ? 0.35f + (t / 58f) * 0.65f : 1.0f + ((t - 58) / 42f) * 0.85f;
-        float nextDepth = d <= 53 ? (d / 53f) : 1.0f + ((d - 53) / 47f) * 0.9f;
+        float nextThickness = t <= 46 ? 0.30f + (t / 46f) * 0.48f : 0.78f + ((t - 46) / 54f) * 1.07f;
+        float nextDepth = d <= 40 ? (d / 40f) * 0.68f : 0.68f + ((d - 40) / 60f) * 1.22f;
         if (Math.abs(this.thicknessFactor - nextThickness) > 0.001f
                 || Math.abs(this.depthFactor - nextDepth) > 0.001f) {
             this.thicknessFactor = nextThickness;

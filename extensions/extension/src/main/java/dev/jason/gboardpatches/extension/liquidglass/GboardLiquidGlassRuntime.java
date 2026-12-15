@@ -435,7 +435,7 @@ public final class GboardLiquidGlassRuntime {
             ArrayList<View> all = new ArrayList<>();
             collectAll(key, all);
             Rect vr = new Rect();
-            float e = 1.9f * dp;
+            float e = 1.5f * dp;
             float gap = 0.8f * dp;
             RectF letter = null;
             for (int i = 0; i < all.size(); i++) {
@@ -468,7 +468,7 @@ public final class GboardLiquidGlassRuntime {
                 float bestDx = ax - ink.right;
                 float bestDy = ay - ink.top;
                 float scale = 1.0f;
-                float[] scales = {0.85f, 0.78f, 0.72f};
+                float[] scales = {0.75f, 0.68f, 0.62f};
                 for (float sc : scales) {
                     scale = sc;
                     float bx0 = ax - (ink.right - ink.left) * sc;
@@ -1355,12 +1355,51 @@ public final class GboardLiquidGlassRuntime {
         }
     }
 
+    private static boolean isSuggestionPillContainer(View v) {
+        if (!(v instanceof ViewGroup group) || !v.isClickable()) return false;
+        String cls = v.getClass().getName();
+        if (cls.contains("SoftKeyView")) return false;
+        float dp = v.getResources().getDisplayMetrics().density;
+        int w = v.getWidth();
+        int h = v.getHeight();
+        if (h < Math.round(28f * dp) || h > Math.round(54f * dp)) return false;
+        if (w < Math.round(h * 1.4f) || w > Math.round(320f * dp)) return false;
+        ViewParent p = v.getParent();
+        boolean inHeader = false;
+        int depth = 0;
+        while (p instanceof View pv && depth < 6) {
+            String pCls = pv.getClass().getName();
+            if (hasSemanticToken(pv, CANDIDATES_AREA_TAG)
+                    || pCls.contains("Candidates")
+                    || pCls.contains("Suggestion")
+                    || pCls.contains("Proactive")
+                    || pCls.contains("AccessPoints")) {
+                inHeader = true;
+                break;
+            }
+            p = pv.getParent();
+            depth++;
+        }
+        if (!inHeader) return false;
+        boolean hasText = false;
+        boolean hasImage = false;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View c = group.getChildAt(i);
+            if (!c.isShown()) continue;
+            if (c instanceof TextView) hasText = true;
+            else if (c instanceof android.widget.ImageView) hasImage = true;
+        }
+        return hasText && hasImage;
+    }
+
     private static void reconcileExtraGlassViews(View v, ConfigSnapshot cfg, boolean dark) {
         if (v == null || !v.isShown() || v.getWidth() <= 0 || v.getHeight() <= 0) return;
         boolean clip = hasSemanticToken(v, CLIPBOARD_ITEM_TAG);
-        boolean chip = !clip && (hasSemanticToken(v, ".bg-chip-item-suggestion")
-                || hasSemanticToken(v, ".bg-chip-item-suggestion-widget"));
-        if (clip || chip) {
+        boolean trashBtn = !clip && "gboard_patches_clipboard_clear_all_btn".equals(v.getTag());
+        boolean chip = !clip && !trashBtn && (hasSemanticToken(v, ".bg-chip-item-suggestion")
+                || hasSemanticToken(v, ".bg-chip-item-suggestion-widget")
+                || isSuggestionPillContainer(v));
+        if (clip || chip || trashBtn) {
             TRACKED_SOFT_KEYS.put(v, Boolean.TRUE);
             Drawable currentBg = v.getBackground();
             if (currentBg != null && !(currentBg instanceof GboardLiquidGlassKeyDrawable)) {
@@ -1368,9 +1407,10 @@ public final class GboardLiquidGlassRuntime {
             } else if (currentBg == null && !SAVED_ORIGINAL_BACKGROUNDS.containsKey(v)) {
                 SAVED_ORIGINAL_BACKGROUNDS.put(v, null);
             }
+            boolean pill = chip || trashBtn;
             GboardLiquidGlassKeyDrawable drawable;
             if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
-                    && existing.matches(dark, false, chip)) {
+                    && existing.matches(dark, false, pill)) {
                 drawable = existing;
                 drawable.updateConfig(cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
             } else {
@@ -1378,7 +1418,7 @@ public final class GboardLiquidGlassRuntime {
                     oldGlass.detach();
                 }
                 drawable = new GboardLiquidGlassKeyDrawable(
-                        v, v, dark, false, chip,
+                        v, v, dark, false, pill,
                         cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
                 v.setBackground(drawable);
             }
@@ -1386,6 +1426,11 @@ public final class GboardLiquidGlassRuntime {
             float dp = v.getResources().getDisplayMetrics().density;
             if (clip) {
                 drawable.setPanelMode(14f * dp);
+            } else if (trashBtn) {
+                drawable.setRoundAccentMode(0);
+                if (v instanceof android.widget.ImageView iv) {
+                    iv.setColorFilter(dark ? 0xFFF1F3F4 : 0xFF1F2329, android.graphics.PorterDuff.Mode.SRC_IN);
+                }
             } else {
                 drawable.setCustomPillRect(null);
             }
