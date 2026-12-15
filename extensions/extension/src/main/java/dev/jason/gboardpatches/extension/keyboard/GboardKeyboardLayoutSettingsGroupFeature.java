@@ -16,6 +16,7 @@ import dev.jason.gboardpatches.extension.disablegifsstickers.GboardDisableGifsSt
 import dev.jason.gboardpatches.extension.customtheme.GboardCustomThemeSettingsFeature;
 import dev.jason.gboardpatches.extension.frostedglass.GboardFrostedGlassSettingsFeature;
 import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettingsFeature;
+import dev.jason.gboardpatches.extension.liquidglass.GboardTranslateGlowSettingsFeature;
 import dev.jason.gboardpatches.extension.roundedkeyboard.GboardRoundedKeyboardSettingsFeature;
 import dev.jason.gboardpatches.extension.secondtoolbar.GboardSecondToolbarSettingsFeature;
 import dev.jason.gboardpatches.extension.settings.GboardFeatureGroup;
@@ -54,6 +55,7 @@ public final class GboardKeyboardLayoutSettingsGroupFeature
                         new GboardCustomThemeSettingsFeature(context),
                         new GboardFrostedGlassSettingsFeature(context),
                         new GboardLiquidGlassSettingsFeature(context),
+                        new GboardTranslateGlowSettingsFeature(context),
                         new GboardSecondToolbarSettingsFeature(context),
                         new GboardSmoothSuggestionsSettingsFeature(context),
                         new GboardKeyEffectsSettingsFeature(context),

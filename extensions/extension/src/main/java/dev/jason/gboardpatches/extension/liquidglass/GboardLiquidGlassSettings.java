@@ -21,7 +21,7 @@ public final class GboardLiquidGlassSettings {
     public static final String PREF_KEY_RELEASE_CLICK = "pref_liquid_glass_release_click";
     public static final String PREF_KEY_TRANSLATE_GLOW = "pref_liquid_glass_translate_glow";
     public static final String PREF_KEY_WARNING_DISMISSED = "pref_liquid_glass_warning_dismissed";
-    private static final String PREF_KEY_TUNED_V16 = "pref_liquid_glass_tuned_v16";
+    private static final String PREF_KEY_TUNED_V20 = "pref_liquid_glass_tuned_v20";
     public static final String PREF_KEY_FROST = "pref_liquid_glass_frost";
     public static final String PREF_KEY_BACKDROP_OPACITY = "pref_liquid_glass_backdrop_opacity";
     public static final String PREF_KEY_THICKNESS = "pref_liquid_glass_thickness";
@@ -30,9 +30,9 @@ public final class GboardLiquidGlassSettings {
     public static final String PREF_KEY_PRESS_SQUISH = "pref_liquid_glass_press_squish";
 
     public static final boolean DEFAULT_ENABLED = false;
-    public static final int DEFAULT_EDGE_INTENSITY = 85;
+    public static final int DEFAULT_EDGE_INTENSITY = 92;
     public static final int DEFAULT_TINT_INTENSITY = 78;
-    public static final int DEFAULT_DISPERSION = 55;
+    public static final int DEFAULT_DISPERSION = 64;
     public static final boolean DEFAULT_LENS_ENABLED = true;
     public static final boolean DEFAULT_JELLY_ENABLED = true;
     public static final boolean DEFAULT_TILT_LIGHT_ENABLED = false;
@@ -40,9 +40,9 @@ public final class GboardLiquidGlassSettings {
     public static final boolean DEFAULT_TRANSLATE_GLOW = true;
     public static final int DEFAULT_FROST = 45;
     public static final int DEFAULT_BACKDROP_OPACITY = 52;
-    public static final int DEFAULT_THICKNESS = 46;
-    public static final int DEFAULT_DEPTH = 40;
-    public static final int DEFAULT_REFRACTION = 40;
+    public static final int DEFAULT_THICKNESS = 58;
+    public static final int DEFAULT_DEPTH = 52;
+    public static final int DEFAULT_REFRACTION = 48;
     public static final int DEFAULT_PRESS_SQUISH = 60;
 
     public static final int MIN_EDGE_INTENSITY = 20;
@@ -164,6 +164,11 @@ public final class GboardLiquidGlassSettings {
         return writeBoolean(context, PREF_KEY_RELEASE_CLICK, enabled);
     }
 
+    public static boolean isTranslateGlowEnabled(Context context) {
+        return GboardPatchesSettings.readRuntimeSetting(
+                context, GboardLiquidGlassSettings::readTranslateGlow, DEFAULT_TRANSLATE_GLOW);
+    }
+
     public static boolean readTranslateGlow(SharedPreferences preferences) {
         return readBoolean(preferences, PREF_KEY_TRANSLATE_GLOW, DEFAULT_TRANSLATE_GLOW);
     }
@@ -265,7 +270,7 @@ public final class GboardLiquidGlassSettings {
         if (preferences == null) return;
         SharedPreferences.Editor editor = preferences.edit();
         boolean changed = false;
-        if (!preferences.contains(PREF_KEY_TUNED_V16)) {
+        if (!preferences.contains(PREF_KEY_TUNED_V20)) {
             editor.putInt(PREF_KEY_EDGE_INTENSITY, DEFAULT_EDGE_INTENSITY)
                     .putInt(PREF_KEY_TINT_INTENSITY, DEFAULT_TINT_INTENSITY)
                     .putInt(PREF_KEY_DISPERSION, DEFAULT_DISPERSION)
@@ -275,7 +280,7 @@ public final class GboardLiquidGlassSettings {
                     .putInt(PREF_KEY_DEPTH, DEFAULT_DEPTH)
                     .putInt(PREF_KEY_REFRACTION, DEFAULT_REFRACTION)
                     .putInt(PREF_KEY_PRESS_SQUISH, DEFAULT_PRESS_SQUISH)
-                    .putBoolean(PREF_KEY_TUNED_V16, true);
+                    .putBoolean(PREF_KEY_TUNED_V20, true);
             changed = true;
         }
         if (!preferences.contains(PREF_KEY_ENABLED)) { editor.putBoolean(PREF_KEY_ENABLED, DEFAULT_ENABLED); changed = true; }

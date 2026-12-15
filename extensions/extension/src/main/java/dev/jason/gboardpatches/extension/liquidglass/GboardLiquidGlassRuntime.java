@@ -341,6 +341,7 @@ public final class GboardLiquidGlassRuntime {
                 reconcileCandidatePill(softKeyView, existing);
             } else {
                 applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
+                nudgeMainContentY(softKeyView, target, dp);
                 placeHintsIfNeeded(softKeyView, existing, target, hintsOn, dark);
             }
             GboardLiquidGlassShader.trackKey(softKeyView);
@@ -383,6 +384,7 @@ public final class GboardLiquidGlassRuntime {
             reconcileCandidatePill(softKeyView, drawable);
         } else {
             applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
+            nudgeMainContentY(softKeyView, target, dp);
             placeHintsIfNeeded(softKeyView, drawable, target, hintsOn, dark);
         }
         GboardLiquidGlassShader.trackKey(softKeyView);
@@ -459,6 +461,28 @@ public final class GboardLiquidGlassRuntime {
         }
     }
 
+    private static void nudgeMainContentY(View softKeyView, Target target, float dp) {
+        if (target.pillShape || isInHeader(softKeyView) || !(softKeyView instanceof ViewGroup group)) {
+            return;
+        }
+        float nudgeY = 1.5f * dp;
+        TextView main = mainText(group);
+        if (main != null && Math.abs(main.getTranslationY() - nudgeY) > 0.25f) {
+            main.setTranslationY(nudgeY);
+        }
+        ArrayList<View> all = new ArrayList<>();
+        collectAll(group, all);
+        for (int i = 0; i < all.size(); i++) {
+            View v = all.get(i);
+            if (v instanceof ImageView iv && iv.getVisibility() == View.VISIBLE
+                    && iv.getDrawable() != null && !isBackgroundIconImage(iv)) {
+                if (Math.abs(iv.getTranslationY() - nudgeY) > 0.25f) {
+                    iv.setTranslationY(nudgeY);
+                }
+            }
+        }
+    }
+
     private static void placeHintsIfNeeded(
             View softKeyView,
             GboardLiquidGlassKeyDrawable drawable,
@@ -516,7 +540,7 @@ public final class GboardLiquidGlassRuntime {
                 float bestDx = ax - ink.right;
                 float bestDy = ay - ink.top;
                 float scale = 1.0f;
-                float[] scales = {0.75f, 0.66f, 0.58f, 0.52f};
+                float[] scales = {0.88f, 0.78f, 0.68f, 0.58f};
                 for (float sc : scales) {
                     scale = sc;
                     float bx0 = ax - (ink.right - ink.left) * sc;
@@ -589,6 +613,9 @@ public final class GboardLiquidGlassRuntime {
         sig = 31 * sig + v.getHeight();
         if (v instanceof TextView text) {
             sig = 31 * sig + (text == main ? 1 : 0);
+            if (text == main) {
+                sig = 31 * sig + Math.round(text.getTranslationY() * 10f);
+            }
             sig = 31 * sig + Float.floatToIntBits(text.getTextSize());
             sig = 31 * sig + text.getTotalPaddingLeft();
             sig = 31 * sig + text.getTotalPaddingTop();
@@ -669,7 +696,9 @@ public final class GboardLiquidGlassRuntime {
         Rect pos = new Rect();
         label.getDrawingRect(pos);
         key.offsetDescendantRectToMyCoords(label, pos);
-        return new RectF(pos.left + minX, pos.top + minY, pos.left + maxX + 1, pos.top + maxY + 1);
+        float tx = label.getTranslationX();
+        float ty = label.getTranslationY();
+        return new RectF(pos.left + minX + tx, pos.top + minY + ty, pos.left + maxX + 1 + tx, pos.top + maxY + 1 + ty);
     }
 
     private static boolean detectHints(List<View> keys) {
@@ -834,8 +863,14 @@ public final class GboardLiquidGlassRuntime {
                 tv.setScaleY(1f);
             }
         }
-        if (view instanceof ImageView img && SAVED_ORIGINAL_IMAGE_DRAWABLES.containsKey(img)) {
-            img.setImageDrawable(SAVED_ORIGINAL_IMAGE_DRAWABLES.remove(img));
+        if (view instanceof ImageView img) {
+            if (SAVED_ORIGINAL_IMAGE_DRAWABLES.containsKey(img)) {
+                img.setImageDrawable(SAVED_ORIGINAL_IMAGE_DRAWABLES.remove(img));
+            }
+            if (img.getTranslationX() != 0f || img.getTranslationY() != 0f) {
+                img.setTranslationX(0f);
+                img.setTranslationY(0f);
+            }
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0; i < group.getChildCount(); i++) {
@@ -1352,8 +1387,8 @@ public final class GboardLiquidGlassRuntime {
                         GboardLiquidGlassGoo.cancel(root);
                         restoreAllInRoot(root);
                         GboardLiquidGlassShader.setTiltLightActive(context, false);
-                        GboardLiquidGlassAiGlow.update(root, false);
                     }
+                    updateTranslateGlow(root, cfg.translateGlow);
                     return;
                 }
                 wasEnabled = true;
@@ -1477,13 +1512,20 @@ public final class GboardLiquidGlassRuntime {
         if (u.isEmpty()) {
             return full;
         }
-        RectF r = new RectF(u.left - 8f * dp, u.top - 4f * dp, u.right + 8f * dp, u.bottom + 4f * dp);
-        float minH = 30f * dp;
-        if (r.height() < minH) {
-            float cy = r.centerY();
-            r.top = cy - minH * 0.5f;
-            r.bottom = cy + minH * 0.5f;
+        float targetH = Math.min(Math.max(0f, v.getHeight() - 4f * dp), 34f * dp);
+        if (targetH < 24f * dp) {
+            targetH = v.getHeight();
         }
+        float cy = v.getHeight() * 0.5f;
+        float padX = 10f * dp;
+        float left = u.left - padX;
+        float right = u.right + padX;
+        if (right - left < targetH) {
+            float cx = u.centerX();
+            left = cx - targetH * 0.5f;
+            right = cx + targetH * 0.5f;
+        }
+        RectF r = new RectF(left, cy - targetH * 0.5f, right, cy + targetH * 0.5f);
         r.intersect(full);
         return r.isEmpty() ? full : r;
     }
@@ -1507,7 +1549,7 @@ public final class GboardLiquidGlassRuntime {
                     if (tx == null || tx.length() == 0) continue;
                     float w = t.getPaint().measureText(tx, 0, tx.length()) + t.getTotalPaddingLeft() + t.getTotalPaddingRight();
                     if (w < b.width()) {
-                        int grav = t.getGravity() & Gravity.HORIZONTAL_GRAVITY_MASK;
+                        int grav = Gravity.getAbsoluteGravity(t.getGravity(), t.getLayoutDirection()) & Gravity.HORIZONTAL_GRAVITY_MASK;
                         if (grav == Gravity.CENTER_HORIZONTAL) {
                             b.inset((b.width() - w) * 0.5f, 0f);
                         } else if (grav == Gravity.RIGHT || grav == Gravity.END) {
