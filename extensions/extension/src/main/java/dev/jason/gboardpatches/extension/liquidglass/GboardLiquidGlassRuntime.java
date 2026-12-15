@@ -465,10 +465,11 @@ public final class GboardLiquidGlassRuntime {
         if (target.pillShape || isInHeader(softKeyView) || !(softKeyView instanceof ViewGroup group)) {
             return;
         }
-        float nudgeY = 1.5f * dp;
         TextView main = mainText(group);
-        if (main != null && Math.abs(main.getTranslationY() - nudgeY) > 0.25f) {
-            main.setTranslationY(nudgeY);
+        float textNudgeY = 3.0f * dp;
+        float iconNudgeY = (main != null || target.actionKey) ? 3.0f * dp : 1.5f * dp;
+        if (main != null && Math.abs(main.getTranslationY() - textNudgeY) > 0.25f) {
+            main.setTranslationY(textNudgeY);
         }
         ArrayList<View> all = new ArrayList<>();
         collectAll(group, all);
@@ -476,8 +477,8 @@ public final class GboardLiquidGlassRuntime {
             View v = all.get(i);
             if (v instanceof ImageView iv && iv.getVisibility() == View.VISIBLE
                     && iv.getDrawable() != null && !isBackgroundIconImage(iv)) {
-                if (Math.abs(iv.getTranslationY() - nudgeY) > 0.25f) {
-                    iv.setTranslationY(nudgeY);
+                if (Math.abs(iv.getTranslationY() - iconNudgeY) > 0.25f) {
+                    iv.setTranslationY(iconNudgeY);
                 }
             }
         }
@@ -540,7 +541,7 @@ public final class GboardLiquidGlassRuntime {
                 float bestDx = ax - ink.right;
                 float bestDy = ay - ink.top;
                 float scale = 1.0f;
-                float[] scales = {0.88f, 0.78f, 0.68f, 0.58f};
+                float[] scales = {1.12f, 1.00f, 0.90f, 0.80f, 0.70f};
                 for (float sc : scales) {
                     scale = sc;
                     float bx0 = ax - (ink.right - ink.left) * sc;
@@ -1547,15 +1548,26 @@ public final class GboardLiquidGlassRuntime {
                     CharSequence tx = t.getText();
                     if (tx == null || tx.length() == 0) tx = t.getHint();
                     if (tx == null || tx.length() == 0) continue;
-                    float w = t.getPaint().measureText(tx, 0, tx.length()) + t.getTotalPaddingLeft() + t.getTotalPaddingRight();
-                    if (w < b.width()) {
-                        int grav = Gravity.getAbsoluteGravity(t.getGravity(), t.getLayoutDirection()) & Gravity.HORIZONTAL_GRAVITY_MASK;
-                        if (grav == Gravity.CENTER_HORIZONTAL) {
-                            b.inset((b.width() - w) * 0.5f, 0f);
-                        } else if (grav == Gravity.RIGHT || grav == Gravity.END) {
-                            b.left = b.right - w;
-                        } else {
-                            b.right = b.left + w;
+                    Layout lay = t.getLayout();
+                    if (lay != null && lay.getLineCount() > 0) {
+                        float lineL = b.left + t.getTotalPaddingLeft() + lay.getLineLeft(0) - t.getScrollX();
+                        float lineR = b.left + t.getTotalPaddingLeft() + lay.getLineRight(0) - t.getScrollX();
+                        if (lineR > lineL) {
+                            b.left = lineL;
+                            b.right = lineR;
+                        }
+                    } else {
+                        float w = t.getPaint().measureText(tx, 0, tx.length());
+                        if (w < b.width()) {
+                            int grav = Gravity.getAbsoluteGravity(t.getGravity(), t.getLayoutDirection()) & Gravity.HORIZONTAL_GRAVITY_MASK;
+                            if (grav == Gravity.CENTER_HORIZONTAL) {
+                                b.inset((b.width() - w) * 0.5f, 0f);
+                            } else if (grav == Gravity.RIGHT) {
+                                b.left = b.right - w;
+                            } else {
+                                b.left += t.getTotalPaddingLeft();
+                                b.right = b.left + w;
+                            }
                         }
                     }
                 } else if (!(ch instanceof ImageView) && !isCard
