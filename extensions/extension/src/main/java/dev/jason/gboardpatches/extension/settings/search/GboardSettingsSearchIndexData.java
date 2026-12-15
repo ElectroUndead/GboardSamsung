@@ -228,7 +228,6 @@ final class GboardSettingsSearchIndexData {
             {30, R.string.gboard_patches_liquid_glass_dispersion_title, R.string.gboard_patches_liquid_glass_dispersion_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_reset_title, R.string.gboard_patches_liquid_glass_reset_summary, 0},
             {31, R.string.gboard_patches_liquid_glass_translate_glow_title, R.string.gboard_patches_liquid_glass_translate_glow_summary, 1},
-            {31, R.string.gboard_patches_liquid_glass_translate_glow_title, R.string.gboard_patches_liquid_glass_translate_glow_summary, 0},
             {32, R.string.gboard_patches_second_toolbar_title, R.string.gboard_patches_second_toolbar_summary, 1},
             {32, R.string.gboard_patches_second_toolbar_enabled_title, 0, 0},
             {32, R.string.gboard_patches_second_toolbar_toggle_ap_title, R.string.gboard_patches_second_toolbar_toggle_ap_summary, 0},
