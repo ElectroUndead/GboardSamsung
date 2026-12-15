@@ -22,6 +22,7 @@ import android.text.Layout;
 import android.text.TextUtils;
 import android.util.SparseArray;
 import android.view.HapticFeedbackConstants;
+import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -304,8 +305,18 @@ public final class GboardLiquidGlassRuntime {
         boolean clipboardItem = isClipboardItem(softKeyView);
         boolean accessPointItem = !clipboardItem && isAccessPointItem(softKeyView);
         boolean candidateKey = !clipboardItem && !accessPointItem && isCandidateKey(softKeyView);
-        Target target = (candidateKey || clipboardItem)
-                ? new Target(softKeyView, false, candidateKey)
+        boolean wideHeader = !clipboardItem && !accessPointItem && !candidateKey
+                && isInHeader(softKeyView) && isWideHeaderKey(softKeyView);
+        if (wideHeader && hasInnerChipContainer(softKeyView)) {
+            if (softKeyView.getBackground() instanceof GboardLiquidGlassKeyDrawable oldGlass) {
+                oldGlass.detach();
+                softKeyView.setBackground(SAVED_ORIGINAL_BACKGROUNDS.get(softKeyView));
+            }
+            stripKeyForeground(softKeyView);
+            return;
+        }
+        Target target = (candidateKey || clipboardItem || wideHeader)
+                ? new Target(softKeyView, false, candidateKey || wideHeader)
                 : resolveKeycapTarget(softKeyView, context);
         if (target == null) {
             return;
@@ -328,6 +339,8 @@ public final class GboardLiquidGlassRuntime {
                 existing.setAccessPointItemMode(14f * dp);
             } else if (candidateKey) {
                 reconcileCandidatePill(softKeyView, existing);
+            } else if (wideHeader) {
+                existing.setCustomPillRect(computePillRect(softKeyView, dp));
             } else {
                 applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
                 placeHintsIfNeeded(softKeyView, existing, target, hintsOn, dark);
@@ -370,6 +383,8 @@ public final class GboardLiquidGlassRuntime {
             drawable.setAccessPointItemMode(14f * dp);
         } else if (candidateKey) {
             reconcileCandidatePill(softKeyView, drawable);
+        } else if (wideHeader) {
+            drawable.setCustomPillRect(computePillRect(softKeyView, dp));
         } else {
             applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
             placeHintsIfNeeded(softKeyView, drawable, target, hintsOn, dark);
@@ -397,18 +412,55 @@ public final class GboardLiquidGlassRuntime {
             drawable.setHorizontalCapOverride(Math.max(0f, hr.left + ix), Math.min(w, hr.right - ix));
             return;
         }
+        float left = ix;
+        float right = w - ix;
+        boolean overridden = false;
         if (stdKeyW > 0f && w > stdKeyW * 1.3f && singleLetter(softKeyView)) {
             float labelCx = mainLabelCenterX(softKeyView);
             if (!Float.isNaN(labelCx) && Math.abs(labelCx - w * 0.5f) > w * 0.12f) {
                 float cw = stdKeyW - 2f * ix;
                 if (cw > 8f * dp) {
-                    float left = Math.max(0f, Math.min(w - cw, labelCx - cw * 0.5f));
-                    drawable.setHorizontalCapOverride(left, left + cw);
-                    return;
+                    left = Math.max(0f, Math.min(w - cw, labelCx - cw * 0.5f));
+                    right = left + cw;
+                    overridden = true;
                 }
             }
         }
-        drawable.setHorizontalCapOverride(Float.NaN, Float.NaN);
+        if (softKeyView instanceof ViewGroup group) {
+            TextView main = mainText(group);
+            ArrayList<View> all = new ArrayList<>();
+            collectAll(group, all);
+            Rect vr = new Rect();
+            for (int i = 0; i < all.size(); i++) {
+                View v = all.get(i);
+                if (!(v instanceof TextView t) || v == main || v.getVisibility() != View.VISIBLE || v.getWidth() == 0) {
+                    continue;
+                }
+                if (t.getText() == null || t.getText().length() == 0 || t.getLayout() == null || t.getLayout().getLineCount() <= 0) {
+                    continue;
+                }
+                Layout lay = t.getLayout();
+                t.getDrawingRect(vr);
+                group.offsetDescendantRectToMyCoords(t, vr);
+                float x0 = vr.left + t.getTotalPaddingLeft() + lay.getLineLeft(0) - t.getScrollX();
+                float x1 = vr.left + t.getTotalPaddingLeft() + lay.getLineRight(0) - t.getScrollX();
+                float gLeft = Math.max(0f, x0 - 2.5f * dp);
+                float gRight = Math.min(w, x1 + 2.5f * dp);
+                if (gLeft < left) {
+                    left = gLeft;
+                    overridden = true;
+                }
+                if (gRight > right) {
+                    right = gRight;
+                    overridden = true;
+                }
+            }
+        }
+        if (overridden) {
+            drawable.setHorizontalCapOverride(left, right);
+        } else {
+            drawable.setHorizontalCapOverride(Float.NaN, Float.NaN);
+        }
     }
 
     private static void placeHintsIfNeeded(
@@ -435,8 +487,8 @@ public final class GboardLiquidGlassRuntime {
             ArrayList<View> all = new ArrayList<>();
             collectAll(key, all);
             Rect vr = new Rect();
-            float e = 1.5f * dp;
-            float gap = 0.8f * dp;
+            float e = 2.0f * dp;
+            float gap = 1.0f * dp;
             RectF letter = null;
             for (int i = 0; i < all.size(); i++) {
                 View v = all.get(i);
@@ -464,11 +516,11 @@ public final class GboardLiquidGlassRuntime {
                 float r0 = cap.right - e;
                 float rr = Math.max(0f, radius - e);
                 float ax = (r0 - rr) + rr * 0.7071f - 0.5f * dp;
-                float ay = (t0 + rr) - rr * 0.7071f + 1.2f * dp;
+                float ay = (t0 + rr) - rr * 0.7071f + 0.5f * dp;
                 float bestDx = ax - ink.right;
                 float bestDy = ay - ink.top;
                 float scale = 1.0f;
-                float[] scales = {0.75f, 0.68f, 0.62f};
+                float[] scales = {0.75f, 0.66f, 0.58f, 0.52f};
                 for (float sc : scales) {
                     scale = sc;
                     float bx0 = ax - (ink.right - ink.left) * sc;
@@ -1355,21 +1407,74 @@ public final class GboardLiquidGlassRuntime {
         }
     }
 
+    private static boolean isWideHeaderKey(View k) {
+        if (k == null || k.getHeight() <= 0) return false;
+        String cls = k.getClass().getName();
+        return k.getWidth() > k.getHeight() * 2.2f
+                && !isCandidateKey(k)
+                && !cls.contains("AccessPoint");
+    }
+
+    private static boolean hasInnerChipContainer(View v) {
+        if (!(v instanceof ViewGroup group)) return false;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View ch = group.getChildAt(i);
+            if (!ch.isShown() || ch.getWidth() <= 0 || ch.getHeight() <= 0) continue;
+            if (ch instanceof ViewGroup && !(ch instanceof TextView)) {
+                if (isSuggestionPillContainer(ch)
+                        || hasSemanticToken(ch, ".bg-chip-item-suggestion")
+                        || hasSemanticToken(ch, ".bg-chip-item-suggestion-widget")
+                        || paintsShape(ch.getBackground(), 0)
+                        || hasInnerChipContainer(ch)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasVisibleTextAndMedia(ViewGroup group, int depth) {
+        if (depth > 4) return false;
+        boolean hasText = false;
+        boolean hasMedia = false;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View c = group.getChildAt(i);
+            if (!c.isShown() || c.getWidth() <= 0 || c.getHeight() <= 0) continue;
+            if (c instanceof TextView t && t.getText() != null && t.getText().length() > 0) {
+                hasText = true;
+            } else if (c instanceof ImageView || c.getClass().getName().endsWith("CardView")) {
+                hasMedia = true;
+            } else if (c instanceof ViewGroup sub) {
+                if (hasVisibleTextAndMedia(sub, depth + 1)) return true;
+                for (int j = 0; j < sub.getChildCount(); j++) {
+                    View gc = sub.getChildAt(j);
+                    if (!gc.isShown()) continue;
+                    if (gc instanceof TextView gt && gt.getText() != null && gt.getText().length() > 0) hasText = true;
+                    else if (gc instanceof ImageView || gc.getClass().getName().endsWith("CardView")) hasMedia = true;
+                }
+            }
+            if (hasText && hasMedia) return true;
+        }
+        return hasText && hasMedia;
+    }
+
     private static boolean isSuggestionPillContainer(View v) {
-        if (!(v instanceof ViewGroup group) || !v.isClickable()) return false;
+        if (!(v instanceof ViewGroup group)) return false;
         String cls = v.getClass().getName();
-        if (cls.contains("SoftKeyView")) return false;
+        if (cls.contains("SoftKeyView") || cls.endsWith("CardView")) return false;
         float dp = v.getResources().getDisplayMetrics().density;
         int w = v.getWidth();
         int h = v.getHeight();
-        if (h < Math.round(28f * dp) || h > Math.round(54f * dp)) return false;
-        if (w < Math.round(h * 1.4f) || w > Math.round(320f * dp)) return false;
+        if (h < Math.round(24f * dp) || h > Math.round(64f * dp)) return false;
+        if (w < Math.round(h * 1.3f) || w > Math.round(340f * dp)) return false;
         ViewParent p = v.getParent();
         boolean inHeader = false;
         int depth = 0;
-        while (p instanceof View pv && depth < 6) {
+        while (p instanceof View pv && depth < 8) {
             String pCls = pv.getClass().getName();
+            Object pTag = pv.getTag();
             if (hasSemanticToken(pv, CANDIDATES_AREA_TAG)
+                    || (pTag instanceof String s && s.contains("keyboard-header-area"))
                     || pCls.contains("Candidates")
                     || pCls.contains("Suggestion")
                     || pCls.contains("Proactive")
@@ -1381,15 +1486,68 @@ public final class GboardLiquidGlassRuntime {
             depth++;
         }
         if (!inHeader) return false;
-        boolean hasText = false;
-        boolean hasImage = false;
-        for (int i = 0; i < group.getChildCount(); i++) {
-            View c = group.getChildAt(i);
-            if (!c.isShown()) continue;
-            if (c instanceof TextView) hasText = true;
-            else if (c instanceof android.widget.ImageView) hasImage = true;
+        return paintsShape(v.getBackground(), 0) || hasVisibleTextAndMedia(group, 0);
+    }
+
+    private static RectF computePillRect(View v, float dp) {
+        RectF full = new RectF(0f, 0f, v.getWidth(), v.getHeight());
+        if (!(v instanceof ViewGroup group) || group.getChildCount() == 0) {
+            return full;
         }
-        return hasText && hasImage;
+        RectF u = new RectF();
+        leafUnion(group, 0f, 0f, u, 0);
+        if (u.isEmpty()) {
+            return full;
+        }
+        RectF r = new RectF(u.left - 8f * dp, u.top - 4f * dp, u.right + 8f * dp, u.bottom + 4f * dp);
+        float minH = 30f * dp;
+        if (r.height() < minH) {
+            float cy = r.centerY();
+            r.top = cy - minH * 0.5f;
+            r.bottom = cy + minH * 0.5f;
+        }
+        r.intersect(full);
+        return r.isEmpty() ? full : r;
+    }
+
+    private static void leafUnion(ViewGroup g, float ox, float oy, RectF u, int depth) {
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View ch = g.getChildAt(i);
+            if (ch.getVisibility() != View.VISIBLE || ch.getWidth() <= 0 || ch.getHeight() <= 0 || ch.getAlpha() < 0.05f) {
+                continue;
+            }
+            RectF b = new RectF(0f, 0f, ch.getWidth(), ch.getHeight());
+            ch.getMatrix().mapRect(b);
+            b.offset(ch.getLeft() + ox, ch.getTop() + oy);
+            boolean isCard = ch.getClass().getName().endsWith("CardView");
+            boolean leaf = ch instanceof TextView || ch instanceof ImageView || isCard
+                    || !(ch instanceof ViewGroup sub) || sub.getChildCount() == 0 || depth > 6;
+            if (leaf) {
+                if (ch instanceof TextView t) {
+                    CharSequence tx = t.getText();
+                    if (tx == null || tx.length() == 0) tx = t.getHint();
+                    if (tx == null || tx.length() == 0) continue;
+                    float w = t.getPaint().measureText(tx, 0, tx.length()) + t.getTotalPaddingLeft() + t.getTotalPaddingRight();
+                    if (w < b.width()) {
+                        int grav = t.getGravity() & Gravity.HORIZONTAL_GRAVITY_MASK;
+                        if (grav == Gravity.CENTER_HORIZONTAL) {
+                            b.inset((b.width() - w) * 0.5f, 0f);
+                        } else if (grav == Gravity.RIGHT || grav == Gravity.END) {
+                            b.left = b.right - w;
+                        } else {
+                            b.right = b.left + w;
+                        }
+                    }
+                } else if (!(ch instanceof ImageView) && !isCard
+                        && ch.getBackground() == null && ch.getForeground() == null) {
+                    continue;
+                }
+                if (u.isEmpty()) u.set(b);
+                else u.union(b);
+            } else {
+                leafUnion((ViewGroup) ch, b.left, b.top, u, depth + 1);
+            }
+        }
     }
 
     private static void reconcileExtraGlassViews(View v, ConfigSnapshot cfg, boolean dark) {
@@ -1432,7 +1590,8 @@ public final class GboardLiquidGlassRuntime {
                     iv.setColorFilter(dark ? 0xFFF1F3F4 : 0xFF1F2329, android.graphics.PorterDuff.Mode.SRC_IN);
                 }
             } else {
-                drawable.setCustomPillRect(null);
+                stripInnerFills(v, v.getContext());
+                drawable.setCustomPillRect(computePillRect(v, dp));
             }
             return;
         }
