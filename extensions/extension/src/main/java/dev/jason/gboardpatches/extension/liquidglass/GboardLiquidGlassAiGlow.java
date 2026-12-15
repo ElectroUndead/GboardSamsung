@@ -145,9 +145,18 @@ final class GboardLiquidGlassAiGlow extends View {
 
     static void attachFieldStroke(View editText) {
         if (editText == null || Build.VERSION.SDK_INT < 33) return;
-        if (!(editText.getForeground() instanceof RainbowFieldStroke)) {
-            float dp = editText.getResources().getDisplayMetrics().density;
-            editText.setForeground(new RainbowFieldStroke(editText, dp));
+        float dp = editText.getResources().getDisplayMetrics().density;
+        View target = editText;
+        if (editText.getParent() instanceof ViewGroup parent
+                && parent.isShown()
+                && parent.getWidth() >= editText.getWidth()
+                && parent.getHeight() > 0
+                && parent.getHeight() <= editText.getHeight() + Math.round(32f * dp)
+                && parent.getBackground() != null) {
+            target = parent;
+        }
+        if (!(target.getForeground() instanceof RainbowFieldStroke)) {
+            target.setForeground(new RainbowFieldStroke(target, dp));
         }
     }
 
@@ -155,6 +164,10 @@ final class GboardLiquidGlassAiGlow extends View {
         if (editText == null) return;
         if (editText.getForeground() instanceof RainbowFieldStroke) {
             editText.setForeground(null);
+        }
+        if (editText.getParent() instanceof View parent
+                && parent.getForeground() instanceof RainbowFieldStroke) {
+            parent.setForeground(null);
         }
     }
 
@@ -256,7 +269,7 @@ final class GboardLiquidGlassAiGlow extends View {
             this.host = host;
             this.dp = dp;
             this.strokePaint.setStyle(Paint.Style.STROKE);
-            this.strokePaint.setStrokeWidth(1.6f * dp);
+            this.strokePaint.setStrokeWidth(2.2f * dp);
         }
 
         @Override
@@ -274,8 +287,8 @@ final class GboardLiquidGlassAiGlow extends View {
             m.setRotate(phase, w * 0.5f, h * 0.5f);
             sweep.setLocalMatrix(m);
             strokePaint.setShader(sweep);
-            rect.set(2f * dp, 3f * dp, w - 2f * dp, h - 3f * dp);
-            float r = rect.height() * 0.5f;
+            rect.set(1.5f * dp, 1.5f * dp, w - 1.5f * dp, h - 1.5f * dp);
+            float r = Math.min(rect.height() * 0.5f, 22f * dp);
             canvas.drawRoundRect(rect, r, r, strokePaint);
             if (host.isShown()) {
                 host.postInvalidateOnAnimation();

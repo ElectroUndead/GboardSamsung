@@ -24231,6 +24231,28 @@ Huendelea kufanya kazi: Sauti maalum, mapendekezo laini na mikato ya maandishi.<
         <translation locale="nl">Oké, begrepen</translation>
         <translation locale="sw">Sawa, nimeelewa</translation>
     </string>
+    <string name="gboard_patches_liquid_glass_warning_dont_show">
+        <translation locale="en">Don't show again</translation>
+        <translation locale="ru">Больше не показывать</translation>
+        <translation locale="uk">Більше не показувати</translation>
+        <translation locale="es">No volver a mostrar</translation>
+        <translation locale="pt">Não mostrar novamente</translation>
+        <translation locale="de">Nicht mehr anzeigen</translation>
+        <translation locale="fr">Ne plus afficher</translation>
+        <translation locale="it">Non mostrare più</translation>
+        <translation locale="pl">Nie pokazuj ponownie</translation>
+        <translation locale="tr">Bir daha gösterme</translation>
+        <translation locale="ar">عدم الإظهار مرة أخرى</translation>
+        <translation locale="fa">دیگر نشان نده</translation>
+        <translation locale="hi">दोबारा न दिखाएं</translation>
+        <translation locale="zh">不再显示</translation>
+        <translation locale="ja">今後表示しない</translation>
+        <translation locale="ko">다시 표시하지 않음</translation>
+        <translation locale="id">Jangan tampilkan lagi</translation>
+        <translation locale="vi">Không hiển thị lại</translation>
+        <translation locale="nl">Niet meer tonen</translation>
+        <translation locale="sw">Usionyeshe tena</translation>
+    </string>
     <string name="gboard_patches_long_press_quick_actions_all_layouts_title">
         <translation locale="en">Work in all layouts</translation>
         <translation locale="ru">Работать во всех раскладках</translation>

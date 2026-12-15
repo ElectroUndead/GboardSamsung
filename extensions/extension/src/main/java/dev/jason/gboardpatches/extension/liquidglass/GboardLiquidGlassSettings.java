@@ -20,6 +20,7 @@ public final class GboardLiquidGlassSettings {
     public static final String PREF_KEY_TILT_LIGHT_ENABLED = "pref_liquid_glass_tilt_light_enabled";
     public static final String PREF_KEY_RELEASE_CLICK = "pref_liquid_glass_release_click";
     public static final String PREF_KEY_TRANSLATE_GLOW = "pref_liquid_glass_translate_glow";
+    public static final String PREF_KEY_WARNING_DISMISSED = "pref_liquid_glass_warning_dismissed";
     public static final String PREF_KEY_FROST = "pref_liquid_glass_frost";
     public static final String PREF_KEY_BACKDROP_OPACITY = "pref_liquid_glass_backdrop_opacity";
     public static final String PREF_KEY_THICKNESS = "pref_liquid_glass_thickness";
@@ -28,19 +29,19 @@ public final class GboardLiquidGlassSettings {
     public static final String PREF_KEY_PRESS_SQUISH = "pref_liquid_glass_press_squish";
 
     public static final boolean DEFAULT_ENABLED = false;
-    public static final int DEFAULT_EDGE_INTENSITY = 80;
-    public static final int DEFAULT_TINT_INTENSITY = 70;
-    public static final int DEFAULT_DISPERSION = 65;
+    public static final int DEFAULT_EDGE_INTENSITY = 100;
+    public static final int DEFAULT_TINT_INTENSITY = 100;
+    public static final int DEFAULT_DISPERSION = 100;
     public static final boolean DEFAULT_LENS_ENABLED = true;
     public static final boolean DEFAULT_JELLY_ENABLED = true;
     public static final boolean DEFAULT_TILT_LIGHT_ENABLED = false;
     public static final boolean DEFAULT_RELEASE_CLICK = false;
     public static final boolean DEFAULT_TRANSLATE_GLOW = true;
-    public static final int DEFAULT_FROST = 45;
+    public static final int DEFAULT_FROST = 40;
     public static final int DEFAULT_BACKDROP_OPACITY = 45;
-    public static final int DEFAULT_THICKNESS = 60;
-    public static final int DEFAULT_DEPTH = 55;
-    public static final int DEFAULT_REFRACTION = 45;
+    public static final int DEFAULT_THICKNESS = 58;
+    public static final int DEFAULT_DEPTH = 53;
+    public static final int DEFAULT_REFRACTION = 30;
     public static final int DEFAULT_PRESS_SQUISH = 60;
 
     public static final int MIN_EDGE_INTENSITY = 20;
@@ -232,6 +233,7 @@ public final class GboardLiquidGlassSettings {
                 .putBoolean(PREF_KEY_TILT_LIGHT_ENABLED, DEFAULT_TILT_LIGHT_ENABLED)
                 .putBoolean(PREF_KEY_RELEASE_CLICK, DEFAULT_RELEASE_CLICK)
                 .putBoolean(PREF_KEY_TRANSLATE_GLOW, DEFAULT_TRANSLATE_GLOW)
+                .putBoolean(PREF_KEY_WARNING_DISMISSED, false)
                 .putInt(PREF_KEY_FROST, DEFAULT_FROST)
                 .putInt(PREF_KEY_BACKDROP_OPACITY, DEFAULT_BACKDROP_OPACITY)
                 .putInt(PREF_KEY_THICKNESS, DEFAULT_THICKNESS)
@@ -257,7 +259,8 @@ public final class GboardLiquidGlassSettings {
         if (!preferences.contains(PREF_KEY_JELLY_ENABLED)) { editor.putBoolean(PREF_KEY_JELLY_ENABLED, DEFAULT_JELLY_ENABLED); changed = true; }
         if (!preferences.contains(PREF_KEY_TILT_LIGHT_ENABLED)) { editor.putBoolean(PREF_KEY_TILT_LIGHT_ENABLED, DEFAULT_TILT_LIGHT_ENABLED); changed = true; }
         if (!preferences.contains(PREF_KEY_RELEASE_CLICK)) { editor.putBoolean(PREF_KEY_RELEASE_CLICK, DEFAULT_RELEASE_CLICK); changed = true; }
-        if (!preferences.contains(PREF_KEY_TRANSLATE_GLOW)) { editor.putBoolean(PREF_KEY_TRANSLATE_GLOW, DEFAULT_TRANSLATE_GLOW); changed = true; }
+        if (!preferences.contains(PREF_KEY_TRANSLATE_GLOW)) { editor.putBoolean(PREF_KEY_TRANSLATE_GLOW, DEFAULT_TRANSLATE_GLOW)
+                .putBoolean(PREF_KEY_WARNING_DISMISSED, false); changed = true; }
         if (!preferences.contains(PREF_KEY_FROST)) { editor.putInt(PREF_KEY_FROST, DEFAULT_FROST); changed = true; }
         if (!preferences.contains(PREF_KEY_BACKDROP_OPACITY)) { editor.putInt(PREF_KEY_BACKDROP_OPACITY, DEFAULT_BACKDROP_OPACITY); changed = true; }
         if (!preferences.contains(PREF_KEY_THICKNESS)) { editor.putInt(PREF_KEY_THICKNESS, DEFAULT_THICKNESS); changed = true; }

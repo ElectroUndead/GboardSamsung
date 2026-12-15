@@ -31,6 +31,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import dev.jason.gboardpatches.extension.R;
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 import dev.jason.gboardpatches.extension.settings.GboardSettingsText;
 
 /**
@@ -44,6 +45,13 @@ final class GboardLiquidGlassWarningDialog {
     static void show(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
+        }
+        try {
+            if (GboardLiquidGlassSettings.readWarningDismissed(
+                    GboardPatchesSettings.preferences(activity))) {
+                return;
+            }
+        } catch (Throwable ignored) {
         }
         try {
             boolean nightMode = (activity.getResources().getConfiguration().uiMode
@@ -142,7 +150,7 @@ final class GboardLiquidGlassWarningDialog {
             scroll.addView(bodyCol);
 
             DisplayMetrics dm = activity.getResources().getDisplayMetrics();
-            int maxCardHeight = Math.round(dm.heightPixels * 0.72f);
+            int maxCardHeight = Math.round(dm.heightPixels * 0.84f);
             LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             scrollLp.bottomMargin = dp(activity, 14);
@@ -166,7 +174,7 @@ final class GboardLiquidGlassWarningDialog {
 
             TextView confirmLabel = new TextView(activity);
             confirmLabel.setText(GboardSettingsText.get(
-                    activity, R.string.gboard_patches_liquid_glass_warning_ack));
+                    activity, R.string.gboard_patches_liquid_glass_warning_dont_show));
             confirmLabel.setTextColor(textPrimary);
             confirmLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
             confirmRow.addView(confirmLabel);
@@ -186,14 +194,17 @@ final class GboardLiquidGlassWarningDialog {
             okButton.setBackground(btnBg);
             okButton.setTextColor(Color.WHITE);
 
-            View.OnClickListener acceptAndDismiss = v -> {
-                checked[0] = true;
-                checkDrawable.setChecked(true);
+            confirmRow.setOnClickListener(v -> {
+                checked[0] = !checked[0];
+                checkDrawable.setChecked(checked[0]);
                 checkCircle.invalidate();
-                v.postDelayed(dialog::dismiss, 110L);
-            };
-            confirmRow.setOnClickListener(acceptAndDismiss);
-            okButton.setOnClickListener(acceptAndDismiss);
+            });
+            okButton.setOnClickListener(v -> {
+                if (checked[0]) {
+                    GboardLiquidGlassSettings.writeWarningDismissed(activity, true);
+                }
+                dialog.dismiss();
+            });
 
             card.addView(okButton, new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 48)));

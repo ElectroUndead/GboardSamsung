@@ -118,8 +118,10 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     }
 
     void updateFineTune(int thicknessPct, int depthPct) {
-        float nextThickness = 0.25f + (Math.max(0, Math.min(100, thicknessPct)) / 100f) * 2.15f;
-        float nextDepth = (Math.max(0, Math.min(100, depthPct)) / 100f) * 2.2f;
+        int t = Math.max(0, Math.min(100, thicknessPct));
+        int d = Math.max(0, Math.min(100, depthPct));
+        float nextThickness = t <= 58 ? 0.35f + (t / 58f) * 0.65f : 1.0f + ((t - 58) / 42f) * 0.85f;
+        float nextDepth = d <= 53 ? (d / 53f) : 1.0f + ((d - 53) / 47f) * 0.9f;
         if (Math.abs(this.thicknessFactor - nextThickness) > 0.001f
                 || Math.abs(this.depthFactor - nextDepth) > 0.001f) {
             this.thicknessFactor = nextThickness;
@@ -135,9 +137,9 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             int dispersionPct,
             boolean lensEnabled,
             boolean jellyEnabled) {
-        float nextEdge = edgePct / 75f;
-        float nextTint = tintPct / 65f;
-        float nextDisp = dispersionPct / 60f;
+        float nextEdge = edgePct / 100f;
+        float nextTint = tintPct / 100f;
+        float nextDisp = dispersionPct / 100f;
         boolean changed = this.edgeFactor != nextEdge
                 || this.tintFactor != nextTint
                 || this.dispersionFactor != nextDisp
@@ -359,16 +361,16 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
         float radius = resolveCornerRadius();
         if (panel && accentColor == 0) {
-            accentPaint.setColor(dark ? 0x64171C26 : 0x90FFFFFF);
+            accentPaint.setColor(dark ? 0x7A171C26 : 0xB8FFFFFF);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (accessPointItem && accentColor == 0) {
-            accentPaint.setColor(dark ? 0x48161B25 : 0x78FFFFFF);
+            accentPaint.setColor(dark ? 0x58161B25 : 0x88FFFFFF);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (accentColor != 0) {
             accentPaint.setColor(accentColor);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (dark) {
-            accentPaint.setColor(0x5A0E1118);
+            accentPaint.setColor(0x6E0E1118);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         }
         if (Build.VERSION.SDK_INT >= 33

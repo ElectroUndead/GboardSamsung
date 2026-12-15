@@ -304,8 +304,8 @@ public final class GboardLiquidGlassRuntime {
         boolean clipboardItem = isClipboardItem(softKeyView);
         boolean accessPointItem = !clipboardItem && isAccessPointItem(softKeyView);
         boolean candidateKey = !clipboardItem && !accessPointItem && isCandidateKey(softKeyView);
-        Target target = candidateKey
-                ? new Target(softKeyView, false, true)
+        Target target = (candidateKey || clipboardItem)
+                ? new Target(softKeyView, false, candidateKey)
                 : resolveKeycapTarget(softKeyView, context);
         if (target == null) {
             return;
@@ -435,7 +435,7 @@ public final class GboardLiquidGlassRuntime {
             ArrayList<View> all = new ArrayList<>();
             collectAll(key, all);
             Rect vr = new Rect();
-            float e = 2.1f * dp;
+            float e = 1.9f * dp;
             float gap = 0.8f * dp;
             RectF letter = null;
             for (int i = 0; i < all.size(); i++) {
@@ -468,7 +468,7 @@ public final class GboardLiquidGlassRuntime {
                 float bestDx = ax - ink.right;
                 float bestDy = ay - ink.top;
                 float scale = 1.0f;
-                float[] scales = {1.0f, 0.92f, 0.84f};
+                float[] scales = {0.85f, 0.78f, 0.72f};
                 for (float sc : scales) {
                     scale = sc;
                     float bx0 = ax - (ink.right - ink.left) * sc;
@@ -823,7 +823,9 @@ public final class GboardLiquidGlassRuntime {
     }
 
     private static boolean isCandidateKey(View softKeyView) {
-        if (hasSemanticToken(softKeyView, CANDIDATE_KEY_TAG)) {
+        if (hasSemanticToken(softKeyView, CANDIDATE_KEY_TAG)
+                || hasSemanticToken(softKeyView, ".bg-chip-item-suggestion")
+                || hasSemanticToken(softKeyView, ".bg-chip-item-suggestion-widget")) {
             return true;
         }
         ViewParent parent = softKeyView.getParent();
@@ -1325,6 +1327,7 @@ public final class GboardLiquidGlassRuntime {
                 for (int i = 0; i < keys.size(); i++) {
                     reconcileSoftKey(keys.get(i), context, cfg, dark, hintsOn, stdKeyW);
                 }
+                reconcileExtraGlassViews(root, cfg, dark);
                 updateTranslateGlow(root, cfg.translateGlow);
             } catch (Throwable ignored) {
             }
@@ -1352,6 +1355,49 @@ public final class GboardLiquidGlassRuntime {
         }
     }
 
+    private static void reconcileExtraGlassViews(View v, ConfigSnapshot cfg, boolean dark) {
+        if (v == null || !v.isShown() || v.getWidth() <= 0 || v.getHeight() <= 0) return;
+        boolean clip = hasSemanticToken(v, CLIPBOARD_ITEM_TAG);
+        boolean chip = !clip && (hasSemanticToken(v, ".bg-chip-item-suggestion")
+                || hasSemanticToken(v, ".bg-chip-item-suggestion-widget"));
+        if (clip || chip) {
+            TRACKED_SOFT_KEYS.put(v, Boolean.TRUE);
+            Drawable currentBg = v.getBackground();
+            if (currentBg != null && !(currentBg instanceof GboardLiquidGlassKeyDrawable)) {
+                SAVED_ORIGINAL_BACKGROUNDS.putIfAbsent(v, currentBg);
+            } else if (currentBg == null && !SAVED_ORIGINAL_BACKGROUNDS.containsKey(v)) {
+                SAVED_ORIGINAL_BACKGROUNDS.put(v, null);
+            }
+            GboardLiquidGlassKeyDrawable drawable;
+            if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
+                    && existing.matches(dark, false, chip)) {
+                drawable = existing;
+                drawable.updateConfig(cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
+            } else {
+                if (currentBg instanceof GboardLiquidGlassKeyDrawable oldGlass) {
+                    oldGlass.detach();
+                }
+                drawable = new GboardLiquidGlassKeyDrawable(
+                        v, v, dark, false, chip,
+                        cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
+                v.setBackground(drawable);
+            }
+            drawable.updateFineTune(cfg.thicknessPct, cfg.depthPct);
+            float dp = v.getResources().getDisplayMetrics().density;
+            if (clip) {
+                drawable.setPanelMode(14f * dp);
+            } else {
+                drawable.setCandidateMode();
+            }
+            return;
+        }
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                reconcileExtraGlassViews(group.getChildAt(i), cfg, dark);
+            }
+        }
+    }
+
     private static void updateTranslateGlow(View root, boolean enabled) {
         if (!enabled) {
             GboardLiquidGlassAiGlow.update(root, false);
@@ -1360,7 +1406,9 @@ public final class GboardLiquidGlassRuntime {
         }
         boolean active = hasVisibleTranslateBar(root);
         GboardLiquidGlassAiGlow.update(root, active);
-        if (!active) {
+        if (active) {
+            attachTranslateFieldStrokes(root);
+        } else {
             clearTranslateFieldStrokes(root);
         }
     }
@@ -1369,7 +1417,6 @@ public final class GboardLiquidGlassRuntime {
         if (v == null || !v.isShown()) return false;
         String cls = v.getClass().getName();
         if (cls.endsWith("TranslateLanguageBar") || cls.contains("TranslateInput")) {
-            attachTranslateFieldStrokes(v.getParent() instanceof View p ? p : v);
             return true;
         }
         if (v instanceof ViewGroup group) {
