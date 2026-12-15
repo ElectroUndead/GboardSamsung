@@ -1,5 +1,6 @@
 package dev.jason.gboardpatches.extension.liquidglass;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
@@ -39,8 +40,12 @@ public final class GboardLiquidGlassSettingsFeature
     private final String tiltSummary;
     private final String releaseClickTitle;
     private final String releaseClickSummary;
+    private final String translateGlowTitle;
+    private final String translateGlowSummary;
     private final String frostTitle;
     private final String frostSummary;
+    private final String backdropOpacityTitle;
+    private final String backdropOpacitySummary;
     private final String thicknessTitle;
     private final String thicknessSummary;
     private final String depthTitle;
@@ -51,13 +56,13 @@ public final class GboardLiquidGlassSettingsFeature
     private final String squishSummary;
     private final String edgeTitle;
     private final String edgeSummary;
-    private final String edgeHint;
     private final String tintTitle;
     private final String tintSummary;
-    private final String tintHint;
     private final String dispersionTitle;
     private final String dispersionSummary;
-    private final String dispersionHint;
+    private final String resetTitle;
+    private final String resetSummary;
+    private final String resetDoneMessage;
 
     public GboardLiquidGlassSettingsFeature(Context context) {
         entryTitle = text(context, R.string.gboard_patches_liquid_glass_title);
@@ -78,8 +83,12 @@ public final class GboardLiquidGlassSettingsFeature
         tiltSummary = text(context, R.string.gboard_patches_liquid_glass_tilt_summary);
         releaseClickTitle = text(context, R.string.gboard_patches_liquid_glass_release_click_title);
         releaseClickSummary = text(context, R.string.gboard_patches_liquid_glass_release_click_summary);
+        translateGlowTitle = text(context, R.string.gboard_patches_liquid_glass_translate_glow_title);
+        translateGlowSummary = text(context, R.string.gboard_patches_liquid_glass_translate_glow_summary);
         frostTitle = text(context, R.string.gboard_patches_liquid_glass_frost_title);
         frostSummary = text(context, R.string.gboard_patches_liquid_glass_frost_summary);
+        backdropOpacityTitle = text(context, R.string.gboard_patches_liquid_glass_backdrop_opacity_title);
+        backdropOpacitySummary = text(context, R.string.gboard_patches_liquid_glass_backdrop_opacity_summary);
         thicknessTitle = text(context, R.string.gboard_patches_liquid_glass_thickness_title);
         thicknessSummary = text(context, R.string.gboard_patches_liquid_glass_thickness_summary);
         depthTitle = text(context, R.string.gboard_patches_liquid_glass_depth_title);
@@ -90,13 +99,13 @@ public final class GboardLiquidGlassSettingsFeature
         squishSummary = text(context, R.string.gboard_patches_liquid_glass_squish_summary);
         edgeTitle = text(context, R.string.gboard_patches_liquid_glass_edge_title);
         edgeSummary = text(context, R.string.gboard_patches_liquid_glass_edge_summary);
-        edgeHint = text(context, R.string.gboard_patches_liquid_glass_edge_hint);
         tintTitle = text(context, R.string.gboard_patches_liquid_glass_tint_title);
         tintSummary = text(context, R.string.gboard_patches_liquid_glass_tint_summary);
-        tintHint = text(context, R.string.gboard_patches_liquid_glass_tint_hint);
         dispersionTitle = text(context, R.string.gboard_patches_liquid_glass_dispersion_title);
         dispersionSummary = text(context, R.string.gboard_patches_liquid_glass_dispersion_summary);
-        dispersionHint = text(context, R.string.gboard_patches_liquid_glass_dispersion_hint);
+        resetTitle = text(context, R.string.gboard_patches_liquid_glass_reset_title);
+        resetSummary = text(context, R.string.gboard_patches_liquid_glass_reset_summary);
+        resetDoneMessage = text(context, R.string.gboard_patches_liquid_glass_reset_done);
     }
 
     private static String text(Context context, int resourceId) {
@@ -121,6 +130,13 @@ public final class GboardLiquidGlassSettingsFeature
     }
 
     @Override
+    public void onVisible(GboardPatchesSettingsContract.FeatureHost host) {
+        if (host instanceof Activity activity) {
+            activity.runOnUiThread(() -> GboardLiquidGlassWarningDialog.show(activity));
+        }
+    }
+
+    @Override
     public GboardPatchesSettingsContract.Screen buildScreen(
             GboardPatchesSettingsContract.FeatureHost host) {
         try {
@@ -135,7 +151,9 @@ public final class GboardLiquidGlassSettingsFeature
             boolean jellyEnabled = GboardLiquidGlassSettings.readJellyEnabled(preferences);
             boolean tiltEnabled = GboardLiquidGlassSettings.readTiltLightEnabled(preferences);
             boolean releaseClick = GboardLiquidGlassSettings.readReleaseClick(preferences);
+            boolean translateGlow = GboardLiquidGlassSettings.readTranslateGlow(preferences);
             int frostPct = GboardLiquidGlassSettings.readFrost(preferences);
+            int backdropOpacityPct = GboardLiquidGlassSettings.readBackdropOpacity(preferences);
             int thicknessPct = GboardLiquidGlassSettings.readThickness(preferences);
             int depthPct = GboardLiquidGlassSettings.readDepth(preferences);
             int refractionPct = GboardLiquidGlassSettings.readRefraction(preferences);
@@ -183,11 +201,24 @@ public final class GboardLiquidGlassSettingsFeature
                         GboardLiquidGlassSettings.writeReleaseClick(context, value);
                         GboardPatchesSettingsContract.refresh(host);
                     }));
+            rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                    translateGlowTitle, translateGlowSummary, enabled && Build.VERSION.SDK_INT >= 33,
+                    translateGlow, value -> {
+                        GboardLiquidGlassSettings.writeTranslateGlow(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
             rows.add(new GboardPatchesSettingsContract.SliderRow(
                     frostTitle, frostSummary,
                     GboardLiquidGlassSettings.MIN_PERCENT, GboardLiquidGlassSettings.MAX_PERCENT, 1,
                     frostPct, enabled, value -> value + "%", value -> {
                         GboardLiquidGlassSettings.writeFrost(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    backdropOpacityTitle, backdropOpacitySummary,
+                    GboardLiquidGlassSettings.MIN_PERCENT, GboardLiquidGlassSettings.MAX_PERCENT, 1,
+                    backdropOpacityPct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeBackdropOpacity(context, value);
                         GboardPatchesSettingsContract.refresh(host);
                     }));
             rows.add(new GboardPatchesSettingsContract.SliderRow(
@@ -218,27 +249,33 @@ public final class GboardLiquidGlassSettingsFeature
                         GboardLiquidGlassSettings.writePressSquish(context, value);
                         GboardPatchesSettingsContract.refresh(host);
                     }));
-            rows.add(new GboardPatchesSettingsContract.SelectorRow(
-                    edgeTitle, edgeSummary, edgePct + "%", enabled,
-                    () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
-                            host, edgeTitle, edgeHint, edgePct, value -> {
-                                GboardLiquidGlassSettings.writeEdgeIntensity(context, value);
-                                GboardPatchesSettingsContract.refresh(host);
-                            })));
-            rows.add(new GboardPatchesSettingsContract.SelectorRow(
-                    tintTitle, tintSummary, tintPct + "%", enabled,
-                    () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
-                            host, tintTitle, tintHint, tintPct, value -> {
-                                GboardLiquidGlassSettings.writeTintIntensity(context, value);
-                                GboardPatchesSettingsContract.refresh(host);
-                            })));
-            rows.add(new GboardPatchesSettingsContract.SelectorRow(
-                    dispersionTitle, dispersionSummary, dispPct + "%", enabled,
-                    () -> GboardPatchesSettingsContract.showPositiveIntegerDialog(
-                            host, dispersionTitle, dispersionHint, dispPct, value -> {
-                                GboardLiquidGlassSettings.writeDispersion(context, value);
-                                GboardPatchesSettingsContract.refresh(host);
-                            })));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    edgeTitle, edgeSummary,
+                    GboardLiquidGlassSettings.MIN_EDGE_INTENSITY, GboardLiquidGlassSettings.MAX_EDGE_INTENSITY, 1,
+                    edgePct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeEdgeIntensity(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    tintTitle, tintSummary,
+                    GboardLiquidGlassSettings.MIN_TINT_INTENSITY, GboardLiquidGlassSettings.MAX_TINT_INTENSITY, 1,
+                    tintPct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeTintIntensity(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    dispersionTitle, dispersionSummary,
+                    GboardLiquidGlassSettings.MIN_DISPERSION, GboardLiquidGlassSettings.MAX_DISPERSION, 1,
+                    dispPct, enabled, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeDispersion(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.ActionRow(
+                    resetTitle, resetSummary, true, false, () -> {
+                        GboardLiquidGlassSettings.resetToDefaults(context);
+                        GboardPatchesSettingsContract.refresh(host);
+                        GboardPatchesSettingsContract.showMessage(host, resetDoneMessage);
+                    }));
 
             return new GboardPatchesSettingsContract.Screen(
                     entryTitle,

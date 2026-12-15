@@ -84,28 +84,29 @@ final class GboardLiquidGlassShader {
             + "  float2 p = xy - c;\n"
             + "  float v = clamp(xy.y / max(1.0, size.y), 0.0, 1.0);\n"
             + "  float depth = max(-d, 0.0);\n"
-            + "  float body = (mix(0.08, 0.03, v) + 0.10 * press) * density * tintK;\n"
-            + "  if (dark < 0.5) body = min(0.90, (mix(0.50, 0.40, v) + 0.10 * press) * mix(1.0, density, 0.5) * tintK);\n"
+            + "  float body = (mix(0.11, 0.04, v) + 0.14 * press) * density * tintK;\n"
+            + "  if (dark < 0.5) body = min(0.92, (mix(0.52, 0.40, v) + 0.12 * press) * mix(1.0, density, 0.5) * tintK);\n"
             + "  float2 ld = -normalize(light + 1e-5);\n"
             + "  float cs = dot(n, ld);\n"
             + "  float facing = max(cs, 0.0);\n"
-            + "  float fres = pow(1.0 - clamp(depth / (1.3 * dp * max(0.25, thicknessK)), 0.0, 1.0), 3.0);\n"
-            + "  float rimLit = fres * (0.16 + 0.34 * facing) * edgeK;\n"
-            + "  float lobe = pow(cs * cs, 1.4);\n"
-            + "  float side = mix(0.30, 1.0, smoothstep(-0.15, 0.15, cs));\n"
-            + "  float glareGeo = pow(1.0 - clamp(depth / (3.2 * dp * max(0.25, thicknessK)), 0.0, 1.0), 2.2);\n"
-            + "  float glare = lobe * side * glareGeo * (0.62 - 0.14 * dark) * (1.0 - 0.35 * press) * edgeK;\n"
-            + "  float bevel = smoothstep(0.0, 1.0, 1.0 - clamp(depth / (6.0 * dp * max(0.25, thicknessK)), 0.0, 1.0)) * facing * 0.07;\n"
+            + "  float tk = max(0.25, thicknessK);\n"
+            + "  float fres = pow(1.0 - clamp(depth / (1.55 * dp * tk), 0.0, 1.0), 2.6);\n"
+            + "  float rimLit = fres * (0.16 + 0.54 * facing) * edgeK;\n"
+            + "  float lobe = pow(cs * cs, 1.35);\n"
+            + "  float side = mix(0.28, 1.0, smoothstep(-0.15, 0.18, cs));\n"
+            + "  float glareGeo = pow(1.0 - clamp(depth / (3.8 * dp * tk), 0.0, 1.0), 2.0);\n"
+            + "  float glare = lobe * side * glareGeo * (0.72 - 0.14 * dark) * (1.0 - 0.25 * press) * edgeK;\n"
+            + "  float bevel = smoothstep(0.0, 1.0, 1.0 - clamp(depth / (7.0 * dp * tk), 0.0, 1.0)) * facing * 0.13 * edgeK;\n"
             + "  float ang = atan(n.y, n.x);\n"
             + "  float3 spectrum = 0.5 + 0.5 * cos(ang * 2.0 + float3(0.0, 2.094, 4.188));\n"
-            + "  float fringe = fres * facing * 0.08 * dispK;\n"
-            + "  float pool = press * exp(-dot(p / max(c, float2(1.0)), p / max(c, float2(1.0))) * 1.45) * 0.24;\n"
+            + "  float fringe = fres * (0.35 + 0.65 * facing) * 0.14 * dispK;\n"
+            + "  float pool = press * exp(-dot(p / max(c, float2(1.0)), p / max(c, float2(1.0))) * 1.35) * 0.30;\n"
             + "  float glow = clamp(body + rimLit + glare + bevel + pool, 0.0, 1.0);\n"
-            + "  float bandIn = smoothstep(0.6 * dp, 1.4 * dp, depth);\n"
-            + "  float bandOut = 1.0 - smoothstep(2.2 * dp, 4.2 * dp, depth);\n"
-            + "  float band = bandIn * bandOut * (0.09 + 0.08 * dark) * (1.0 - 0.6 * facing) * max(0.0, depthK);\n"
+            + "  float bandIn = smoothstep(0.6 * dp, 1.8 * dp, depth);\n"
+            + "  float bandOut = 1.0 - smoothstep(2.8 * dp, 5.8 * dp, depth);\n"
+            + "  float band = bandIn * bandOut * (0.18 + 0.14 * dark) * (1.0 - 0.5 * facing) * max(0.0, depthK);\n"
             + "  float3 col = float3(1.0) * glow + (spectrum - 0.5) * fringe;\n"
-            + "  float a = clamp(glow + fringe * 0.5 + band * (1.0 - glow), 0.0, 1.0);\n"
+            + "  float a = clamp(glow + fringe * 0.6 + band * (1.0 - glow), 0.0, 1.0);\n"
             + "  col = clamp(col, float3(0.0), float3(a));\n"
             + "  return half4(half3(col) * half(aa), half(a * aa));\n"
             + "}\n";
@@ -118,10 +119,10 @@ final class GboardLiquidGlassShader {
             + "uniform float dispersion;\n"
             + "half4 main(float2 xy) {\n"
             + "  float2 d = xy - at;\n"
-            + "  float r = length(d) / max(1.0, min(size.x, size.y) * 0.55);\n"
-            + "  float bulge = k * 0.25 * exp(-r * r * 1.6);\n"
+            + "  float r = length(d) / max(1.0, min(size.x, size.y) * 0.62);\n"
+            + "  float bulge = k * 0.44 * exp(-r * r * 1.35);\n"
             + "  float2 base = at + d * (1.0 - bulge);\n"
-            + "  float2 disp = d * k * 0.016 * dispersion * smoothstep(0.18, 0.9, r);\n"
+            + "  float2 disp = d * k * 0.026 * dispersion * smoothstep(0.14, 0.9, r);\n"
             + "  half4 m = content.eval(base);\n"
             + "  half4 sr = content.eval(base + disp);\n"
             + "  half4 sb = content.eval(base - disp);\n"
@@ -175,7 +176,7 @@ final class GboardLiquidGlassShader {
             float fy,
             float dispersion) {
         try {
-            float k = Math.min(1f, strength);
+            float k = Math.min(1.35f, strength);
             int width = Math.max(1, key.getWidth());
             int height = Math.max(1, key.getHeight());
             LensState state = (LensState) key.getTag(TAG_LENS_STATE);
@@ -254,13 +255,13 @@ final class GboardLiquidGlassShader {
         public void onSensorChanged(SensorEvent event) {
             float gx = -event.values[0] / 9.81f;
             float gy = event.values[1] / 9.81f;
-            float nx = 0.8f * lightX + 0.2f * Math.max(-1f, Math.min(1f, gx * 1.4f + 0.2f));
-            float ny = 0.8f * lightY + 0.2f * (0.75f + 0.25f * Math.max(-1f, Math.min(1f, gy)));
+            float nx = 0.78f * lightX + 0.22f * Math.max(-1f, Math.min(1f, gx * 1.5f + 0.2f));
+            float ny = 0.78f * lightY + 0.22f * (0.72f + 0.28f * Math.max(-1f, Math.min(1f, gy)));
             float moved = Math.abs(nx - lightX) + Math.abs(ny - lightY);
             lightX = nx;
             lightY = ny;
             long now = SystemClock.uptimeMillis();
-            if (moved > 0.03f && now - lastInvalidateMs > 50L) {
+            if (moved > 0.025f && now - lastInvalidateMs > 40L) {
                 lastInvalidateMs = now;
                 for (int i = trackedKeys.size() - 1; i >= 0; i--) {
                     View view = trackedKeys.get(i).get();

@@ -10,6 +10,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 
+import dev.jason.gboardpatches.extension.frostedglass.GboardFrostedGlassSettings;
 import dev.jason.gboardpatches.extension.keyeffects.GboardKeyEffectsSettings;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
@@ -19,28 +20,39 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsTestHost;
 @Config(sdk = 33, manifest = Config.NONE)
 public final class GboardLiquidGlassContractTest {
     @Test
-    public void enablingLiquidGlassDisablesVisualKeyEffectsButKeepsCustomSounds() {
+    public void enablingLiquidGlassDisablesConflictingVisualEffectsButKeepsCustomSounds() {
         Context context = RuntimeEnvironment.getApplication();
         SharedPreferences prefs = GboardPatchesSettings.preferences(context);
         prefs.edit().clear().commit();
 
         GboardKeyEffectsSettings.writeEffectsMasterEnabled(context, true);
         GboardKeyEffectsSettings.writeCustomSoundEnabled(context, true);
+        GboardFrostedGlassSettings.writeEnabled(context, true);
+        GboardFrostedGlassSettings.writeAmoledBlackEnabled(context, true);
         Assert.assertTrue(GboardKeyEffectsSettings.isEffectsMasterEnabled(context));
         Assert.assertTrue(GboardKeyEffectsSettings.isCustomSoundEnabled(context));
+        Assert.assertTrue(GboardFrostedGlassSettings.readEnabled(prefs));
+        Assert.assertTrue(GboardFrostedGlassSettings.readAmoledBlackEnabled(prefs));
 
         Assert.assertTrue(GboardLiquidGlassSettings.writeEnabled(context, true));
         Assert.assertTrue(GboardLiquidGlassSettings.isEnabled(context));
         Assert.assertFalse(GboardKeyEffectsSettings.isEffectsMasterEnabled(context));
+        Assert.assertFalse(GboardFrostedGlassSettings.readEnabled(prefs));
+        Assert.assertFalse(GboardFrostedGlassSettings.readAmoledBlackEnabled(prefs));
         Assert.assertTrue(GboardKeyEffectsSettings.isCustomSoundEnabled(context));
 
+        Assert.assertTrue(GboardFrostedGlassSettings.writeEnabled(context, true));
+        Assert.assertTrue(GboardFrostedGlassSettings.readEnabled(prefs));
+        Assert.assertFalse(GboardLiquidGlassSettings.isEnabled(context));
+
+        Assert.assertTrue(GboardLiquidGlassSettings.writeEnabled(context, true));
         Assert.assertTrue(GboardKeyEffectsSettings.writeEffectsMasterEnabled(context, true));
         Assert.assertTrue(GboardKeyEffectsSettings.isEffectsMasterEnabled(context));
         Assert.assertFalse(GboardLiquidGlassSettings.isEnabled(context));
     }
 
     @Test
-    public void sliderValuesAreClampedAndSettingsScreenBuildsCleanly() {
+    public void sliderValuesAreClampedAndResetRestoresDefaults() {
         Context context = RuntimeEnvironment.getApplication();
         SharedPreferences prefs = GboardPatchesSettings.preferences(context);
         prefs.edit().clear().commit();
@@ -49,17 +61,22 @@ public final class GboardLiquidGlassContractTest {
         GboardLiquidGlassSettings.writeTintIntensity(context, 1);
         GboardLiquidGlassSettings.writeDispersion(context, -50);
 
-        Assert.assertEquals(GboardLiquidGlassSettings.MAX_EDGE_INTENSITY,
+        Assert.assertEquals(100, GboardLiquidGlassSettings.readEdgeIntensity(prefs));
+        Assert.assertEquals(20, GboardLiquidGlassSettings.readTintIntensity(prefs));
+        Assert.assertEquals(0, GboardLiquidGlassSettings.readDispersion(prefs));
+
+        GboardLiquidGlassSettings.resetToDefaults(context);
+        Assert.assertEquals(GboardLiquidGlassSettings.DEFAULT_EDGE_INTENSITY,
                 GboardLiquidGlassSettings.readEdgeIntensity(prefs));
-        Assert.assertEquals(GboardLiquidGlassSettings.MIN_TINT_INTENSITY,
+        Assert.assertEquals(GboardLiquidGlassSettings.DEFAULT_TINT_INTENSITY,
                 GboardLiquidGlassSettings.readTintIntensity(prefs));
-        Assert.assertEquals(GboardLiquidGlassSettings.MIN_DISPERSION,
+        Assert.assertEquals(GboardLiquidGlassSettings.DEFAULT_DISPERSION,
                 GboardLiquidGlassSettings.readDispersion(prefs));
 
         GboardLiquidGlassSettingsFeature feature = new GboardLiquidGlassSettingsFeature(context);
         GboardPatchesSettingsContract.Screen screen =
                 feature.buildScreen(new GboardPatchesSettingsTestHost(context));
         Assert.assertEquals(1, screen.getSections().size());
-        Assert.assertEquals(14, screen.getSections().get(0).getItems().size());
+        Assert.assertEquals(17, screen.getSections().get(0).getItems().size());
     }
 }

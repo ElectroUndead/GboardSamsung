@@ -60,6 +60,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     boolean panel;
     float panelRadius = -1f;
     boolean round;
+    boolean accessPointItem;
     private boolean hasCustomPill;
     private final RectF customPill = new RectF();
     private float customCapLeft = Float.NaN;
@@ -117,11 +118,13 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     }
 
     void updateFineTune(int thicknessPct, int depthPct) {
-        float nextThickness = Math.max(0.25f, thicknessPct / 58f);
-        float nextDepth = Math.max(0f, depthPct / 53f);
-        if (this.thicknessFactor != nextThickness || this.depthFactor != nextDepth) {
+        float nextThickness = 0.25f + (Math.max(0, Math.min(100, thicknessPct)) / 100f) * 2.15f;
+        float nextDepth = (Math.max(0, Math.min(100, depthPct)) / 100f) * 2.2f;
+        if (Math.abs(this.thicknessFactor - nextThickness) > 0.001f
+                || Math.abs(this.depthFactor - nextDepth) > 0.001f) {
             this.thicknessFactor = nextThickness;
             this.depthFactor = nextDepth;
+            paintsDirty = true;
             invalidateSelf();
         }
     }
@@ -132,9 +135,9 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             int dispersionPct,
             boolean lensEnabled,
             boolean jellyEnabled) {
-        float nextEdge = edgePct / 100f;
-        float nextTint = tintPct / 100f;
-        float nextDisp = dispersionPct / 100f;
+        float nextEdge = edgePct / 75f;
+        float nextTint = tintPct / 65f;
+        float nextDisp = dispersionPct / 60f;
         boolean changed = this.edgeFactor != nextEdge
                 || this.tintFactor != nextTint
                 || this.dispersionFactor != nextDisp
@@ -160,6 +163,15 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     void setPanelMode(float panelRadius) {
         this.panel = true;
         this.panelRadius = panelRadius;
+        syncCapFromBounds(getBounds());
+        paintsDirty = true;
+        invalidateSelf();
+    }
+
+    void setAccessPointItemMode(float itemRadius) {
+        this.accessPointItem = true;
+        this.panel = false;
+        this.panelRadius = itemRadius;
         syncCapFromBounds(getBounds());
         paintsDirty = true;
         invalidateSelf();
@@ -315,8 +327,8 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         if (round || pillShape) {
             return Math.min(cap.width(), cap.height()) * 0.5f;
         }
-        if (panel && panelRadius > 0f) {
-            return panelRadius;
+        if ((panel || accessPointItem) && panelRadius > 0f) {
+            return Math.min(panelRadius, Math.min(cap.width(), cap.height()) * 0.45f);
         }
         float cornerDp = hintsOn ? 9.0f : 11.5f;
         return Math.min(cornerDp * dp, Math.min(cap.width(), cap.height()) * 0.34f);
@@ -347,13 +359,16 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
         float radius = resolveCornerRadius();
         if (panel && accentColor == 0) {
-            accentPaint.setColor(dark ? 0xD414171F : 0xDCF3F4F6);
+            accentPaint.setColor(dark ? 0x64171C26 : 0x90FFFFFF);
+            canvas.drawRoundRect(cap, radius, radius, accentPaint);
+        } else if (accessPointItem && accentColor == 0) {
+            accentPaint.setColor(dark ? 0x48161B25 : 0x78FFFFFF);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (accentColor != 0) {
             accentPaint.setColor(accentColor);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (dark) {
-            accentPaint.setColor(0x6E0E1118);
+            accentPaint.setColor(0x5A0E1118);
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         }
         if (Build.VERSION.SDK_INT >= 33

@@ -340,7 +340,7 @@ final class GboardLiquidGlassGoo {
         }
         float dp = key.getResources().getDisplayMetrics().density;
         boolean wideKey = w > h * 2.2f;
-        if (lensEnabled && !bridgeShown && !connected && !wideKey) {
+        if (lensEnabled && !bridgeShown && !wideKey) {
             float fx = Math.max(0f, Math.min(w, lx));
             float fy = Math.max(0f, Math.min(h, ly));
             GboardLiquidGlassShader.applyPressLens(key, Math.max(0f, Math.min(1f, p)) * refractionFactor, fx, fy, dispersionFactor);

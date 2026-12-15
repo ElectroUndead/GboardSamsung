@@ -23186,26 +23186,26 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Washa Vibonyezo vya Kioo Kimiminika</translation>
     </string>
     <string name="gboard_patches_liquid_glass_enabled_summary">
-        <translation locale="en">Draw every keycap as a translucent glass lens (pairs best with Frosted Glass)</translation>
-        <translation locale="ru">Отрисовывать клавиши как полупрозрачные стеклянные линзы (лучше всего с Frosted Glass)</translation>
-        <translation locale="uk">Малювати клавіші як напівпрозорі скляні лінзи (найкраще з Frosted Glass)</translation>
-        <translation locale="es">Dibuja cada tecla como una lente de cristal translúcido (ideal con Frosted Glass)</translation>
-        <translation locale="pt">Desenha cada tecla como uma lente de vidro translúcido (ideal com Frosted Glass)</translation>
-        <translation locale="de">Zeichnet jede Taste als lichtdurchlässige Glaslinse (ideal mit Frosted Glass)</translation>
-        <translation locale="fr">Dessine chaque touche comme une lentille en verre (idéal avec Frosted Glass)</translation>
-        <translation locale="it">Disegna ogni tasto come una lente in vetro traslucido (ideale con Frosted Glass)</translation>
-        <translation locale="pl">Rysuje każdy klawisz jako półprzezroczystą szklaną soczewkę (najlepiej z Frosted Glass)</translation>
-        <translation locale="tr">Her tuşu yarı saydam cam lens olarak çizer (Frosted Glass ile en iyi çalışır)</translation>
-        <translation locale="ar">يرسم كل مفتاح كعدسة زجاجية شفافة (أفضل مع Frosted Glass)</translation>
-        <translation locale="fa">هر کلید را به صورت لنز شیشه‌ای نیمه‌شفاف رسم می‌کند (بهترین با Frosted Glass)</translation>
-        <translation locale="hi">प्रत्येक कुंजी को पारदर्शी ग्लास लेंस के रूप में दिखाता है (Frosted Glass के साथ सर्वश्रेष्ठ)</translation>
-        <translation locale="zh">将每个按键绘制为半透明玻璃透镜（搭配毛玻璃效果更佳）</translation>
-        <translation locale="ja">各キーを半透明ガラスレンズとして描画します（Frosted Glass との併用推奨）</translation>
-        <translation locale="ko">모든 키캡을 반투명 유리 렌즈로 그립니다 (Frosted Glass와 함께 사용 권장)</translation>
-        <translation locale="id">Menggambar setiap tombol sebagai lensa kaca tembus pandang (terbaik dengan Frosted Glass)</translation>
-        <translation locale="vi">Vẽ mỗi phím như thấu kính thủy tinh mờ (đẹp nhất khi dùng cùng Frosted Glass)</translation>
-        <translation locale="nl">Tekent elke toets als een doorschijnende glazen lens (beste met Frosted Glass)</translation>
-        <translation locale="sw">Huchora kila kibonyezo kama lenzi ya kioo (bora zaidi na Frosted Glass)</translation>
+        <translation locale="en">Draw keys as translucent glass lenses (automatically disables Frosted Glass, AMOLED Black, and conflicting Key Press Effects)</translation>
+        <translation locale="ru">Отрисовывает клавиши как полупрозрачные стеклянные линзы (автоматически отключает Матовое стекло, AMOLED Black и конфликтующие эффекты нажатия)</translation>
+        <translation locale="uk">Малює клавіші як напівпрозорі скляні лінзи (автоматично вимикає Матове скло, AMOLED Black і конфліктні ефекти натискання)</translation>
+        <translation locale="es">Dibuja las teclas como lentes de cristal translúcido (desactiva automáticamente Cristal esmerilado, AMOLED Black y efectos de pulsación incompatibles)</translation>
+        <translation locale="pt">Desenha as teclas como lentes de vidro translúcido (desativa automaticamente Vidro fosco, AMOLED Black e efeitos de toque incompatíveis)</translation>
+        <translation locale="de">Zeichnet Tasten als lichtdurchlässige Glaslinsen (deaktiviert automatisch Milchglas, AMOLED Black und inkompatible Tastendruck-Effekte)</translation>
+        <translation locale="fr">Dessine les touches comme des lentilles en verre translucide (désactive automatiquement Verre dépoli, AMOLED Black et les effets de frappe incompatibles)</translation>
+        <translation locale="it">Disegna i tasti come lenti in vetro traslucido (disattiva automaticamente Vetro smerigliato, AMOLED Black e gli effetti di pressione incompatibili)</translation>
+        <translation locale="pl">Rysuje klawisze jako półprzezroczyste szklane soczewki (automatycznie wyłącza Matowe szkło, AMOLED Black i kolidujące efekty naciśnięcia)</translation>
+        <translation locale="tr">Tuşları yarı saydam cam lensler olarak çizer (Buzlu Cam, AMOLED Black ve çakışan tuş efektlerini otomatik olarak kapatır)</translation>
+        <translation locale="ar">يرسم المفاتيح كعدسات زجاجية شفافة (يعطل تلقائيا الزجاج المصنفر وAMOLED Black وتأثيرات الضغط المتعارضة)</translation>
+        <translation locale="fa">کلیدها را به شکل لنزهای شیشه‌ای شفاف رسم می‌کند (به‌طور خودکار شیشه مات، AMOLED Black و جلوه‌های ناسازگار فشار کلید را غیرفعال می‌کند)</translation>
+        <translation locale="hi">कुंजियों को पारभासी कांच के लेंस के रूप में दिखाता है (फ़्रॉस्टेड ग्लास, AMOLED Black और टकराने वाले की-प्रेस प्रभाव अपने आप बंद कर देता है)</translation>
+        <translation locale="zh">将按键绘制为半透明玻璃透镜（自动关闭毛玻璃、AMOLED 纯黑以及冲突的按键特效）</translation>
+        <translation locale="ja">キーを半透明のガラスレンズとして描画します（すりガラス、AMOLED Black、競合するキーエフェクトは自動でオフになります）</translation>
+        <translation locale="ko">키를 반투명 유리 렌즈로 그립니다 (반투명 유리, AMOLED Black 및 충돌하는 키 효과를 자동으로 끕니다)</translation>
+        <translation locale="id">Menggambar tombol sebagai lensa kaca tembus cahaya (otomatis menonaktifkan Kaca Buram, AMOLED Black, dan efek tekan yang bertabrakan)</translation>
+        <translation locale="vi">Vẽ phím dạng thấu kính thủy tinh mờ (tự động tắt Kính mờ, AMOLED Black và hiệu ứng nhấn phím xung đột)</translation>
+        <translation locale="nl">Tekent toetsen als doorschijnende glazen lenzen (schakelt Matglas, AMOLED Black en conflicterende toetseffecten automatisch uit)</translation>
+        <translation locale="sw">Huchora vitufe kama lenzi za kioo zinazopitisha mwanga (huzima kiotomatiki Kioo chenye ukungu, AMOLED Black na athari zinazokinzana)</translation>
     </string>
     <string name="gboard_patches_liquid_glass_compatibility_title">
         <translation locale="en">Effect compatibility</translation>
@@ -23230,26 +23230,26 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Upatanifu wa athari</translation>
     </string>
     <string name="gboard_patches_liquid_glass_compatibility_summary">
-        <translation locale="en">Turning on Liquid Glass automatically turns off conflicting visual Key Press Effects; Custom Key Sounds stay active.</translation>
-        <translation locale="ru">При включении жидкого стекла конфликтующие визуальные эффекты нажатия отключаются автоматически; свои звуки клавиш продолжают работать.</translation>
-        <translation locale="uk">Увімкнення рідкого скла автоматично вимикає конфліктні візуальні ефекти натискання; власні звуки клавіш продовжують працювати.</translation>
-        <translation locale="es">Al activar Cristal líquido se desactivan los efectos visuales de pulsación en conflicto; los sonidos personalizados siguen activos.</translation>
-        <translation locale="pt">Ativar o Vidro líquido desativa automaticamente os efeitos visuais conflitantes; os sons personalizados continuam ativos.</translation>
-        <translation locale="de">Beim Aktivieren von Liquid Glass werden widersprüchliche visuelle Tasteneffekte deaktiviert; eigene Tastentöne bleiben aktiv.</translation>
-        <translation locale="fr">Activer le verre liquide désactive les effets visuels en conflit ; les sons personnalisés restent actifs.</translation>
-        <translation locale="it">Attivando Vetro liquido gli effetti visivi in conflitto si disattivano automaticamente; i suoni personalizzati restano attivi.</translation>
-        <translation locale="pl">Włączenie płynnego szkła automatycznie wyłącza kolidujące efekty wizualne; własne dźwięki klawiszy pozostają aktywne.</translation>
-        <translation locale="tr">Sıvı Cam açıldığında çakışan görsel tuş efektleri otomatik kapatılır; özel tuş sesleri çalışmaya devam eder.</translation>
-        <translation locale="ar">يؤدي تشغيل الزجاج السائل إلى إيقاف تأثيرات الضغط المرئية المتعارضة تلقائياً؛ بينما تبقى الأصوات المخصصة نشطة.</translation>
-        <translation locale="fa">با روشن کردن شیشه مایع، افکت‌های بصری متداخل به صورت خودکار خاموش می‌شوند؛ صداهای سفارشی کلیدها فعال می‌مانند.</translation>
-        <translation locale="hi">लिक्विड ग्लास चालू करने पर टकराने वाले विज़ुअल कुंजी प्रभाव अपने आप बंद हो जाते हैं; कस्टम कुंजी ध्वनियाँ सक्रिय रहती हैं।</translation>
-        <translation locale="zh">开启液态玻璃会自动关闭冲突的按键视觉特效，自定义按键音效保持可用。</translation>
-        <translation locale="ja">リキッドガラスを有効にすると競合する視覚エフェクトは自動でオフになり、カスタムキー音は維持されます。</translation>
-        <translation locale="ko">리퀴드 글래스를 켜면 충돌하는 시각적 키 효과가 자동으로 꺼지며, 사용자 지정 키 소리는 유지됩니다.</translation>
-        <translation locale="id">Mengaktifkan Kaca Cair otomatis mematikan efek visual tekan tombol yang bentrok; suara tombol kustom tetap aktif.</translation>
-        <translation locale="vi">Bật Kính lỏng sẽ tự tắt các hiệu ứng nhấn phím xung đột; âm thanh phím tùy chỉnh vẫn hoạt động.</translation>
-        <translation locale="nl">Liquid Glass schakelt conflicterende visuele toetseffecten automatisch uit; aangepaste toetsgeluiden blijven werken.</translation>
-        <translation locale="sw">Kuwasha Kioo Kimiminika huzima kiotomatiki athari za mwonekano zinazokinzana; sauti maalum za vibonyezo hubaki hai.</translation>
+        <translation locale="en">Incompatible: Frosted Glass, AMOLED Black, Key Press Effects visuals, and Toolbar Round Chips (disabled automatically). Compatible: Custom Key Sounds, Smooth Suggestions, and Text Shortcuts.</translation>
+        <translation locale="ru">Несовместимо: Матовое стекло, AMOLED Black, визуальные эффекты нажатия клавиш и круглые чипы панели инструментов (отключаются автоматически). Совместимо: свои звуки клавиш, плавные подсказки и текстовые сокращения.</translation>
+        <translation locale="uk">Несумісно: Матове скло, AMOLED Black, візуальні ефекти натискання та круглі чипи панелі інструментів (вимикаються автоматично). Сумісно: власні звуки клавіш, плавні підказки та текстові скорочення.</translation>
+        <translation locale="es">Incompatible: Cristal esmerilado, AMOLED Black, efectos visuales de pulsación y chips redondos de barra (se desactivan automáticamente). Compatible: sonidos personalizados, sugerencias fluidas y atajos de texto.</translation>
+        <translation locale="pt">Incompatível: Vidro fosco, AMOLED Black, efeitos visuais de toque e chips redondos da barra (desativados automaticamente). Compatível: sons personalizados, sugestões suaves e atalhos de texto.</translation>
+        <translation locale="de">Inkompatibel: Milchglas, AMOLED Black, visuelle Tastendruck-Effekte und runde Leisten-Chips (automatisch deaktiviert). Kompatibel: Eigene Tastentöne, flüssige Vorschläge und Textkürzel.</translation>
+        <translation locale="fr">Incompatible : Verre dépoli, AMOLED Black, effets visuels de frappe et puces rondes de la barre (désactivés automatiquement). Compatible : sons personnalisés, suggestions fluides et raccourcis texte.</translation>
+        <translation locale="it">Incompatibile: Vetro smerigliato, AMOLED Black, effetti visivi di pressione e chip rotondi della barra (disattivati automaticamente). Compatibile: suoni personalizzati, suggerimenti fluidi e scorciatoie di testo.</translation>
+        <translation locale="pl">Niezgodne: Matowe szkło, AMOLED Black, wizualne efekty naciśnięcia i okrągłe żetony paska (wyłączane automatycznie). Zgodne: własne dźwięki klawiszy, płynne podpowiedzi i skróty tekstowe.</translation>
+        <translation locale="tr">Uyumsuz: Buzlu Cam, AMOLED Black, görsel tuş basma efektleri ve yuvarlak araç çubuğu çipleri (otomatik kapatılır). Uyumlu: Özel tuş sesleri, akıcı öneriler ve metin kısayolları.</translation>
+        <translation locale="ar">غير متوافق: الزجاج المصنفر وAMOLED Black والتأثيرات البصرية للضغط والرقائق الدائرية لشريط الأدوات (تتعطل تلقائيا). متوافق: أصوات المفاتيح المخصصة والاقتراحات السلسة واختصارات النص.</translation>
+        <translation locale="fa">ناسازگار: شیشه مات، AMOLED Black، جلوه‌های بصری فشار کلید و چیپ‌های گرد نوار ابزار (خودکار غیرفعال می‌شوند). سازگار: صداهای سفارشی کلید، پیشنهادهای روان و میانبرهای متنی.</translation>
+        <translation locale="hi">असंगत: फ़्रॉस्टेड ग्लास, AMOLED Black, विज़ुअल की-प्रेस प्रभाव और टूलबार राउंड चिप्स (अपने आप बंद)। संगत: कस्टम की ध्वनि, स्मूथ सुझाव और टेक्स्ट शॉर्टकट।</translation>
+        <translation locale="zh">不兼容：毛玻璃、AMOLED 纯黑、按键视觉特效与工具栏圆形气泡（自动关闭）。兼容：自定义按键音、流畅候选词与文本快捷短语。</translation>
+        <translation locale="ja">非対応: すりガラス、AMOLED Black、キー押下の視覚エフェクト、ツールバー丸チップ（自動でオフ）。対応: カスタムキー音、スムーズ候補、テキストショートカット。</translation>
+        <translation locale="ko">호환 불가: 반투명 유리, AMOLED Black, 시각적 키 누름 효과, 도구 모음 원형 칩 (자동 비활성화). 호환: 사용자 지정 키 소리, 부드러운 추천, 텍스트 단축키.</translation>
+        <translation locale="id">Tidak kompatibel: Kaca Buram, AMOLED Black, efek visual tekan tombol, dan chip bulat bilah alat (dinonaktifkan otomatis). Kompatibel: Suara tombol kustom, saran halus, dan pintasan teks.</translation>
+        <translation locale="vi">Không tương thích: Kính mờ, AMOLED Black, hiệu ứng hình ảnh nhấn phím và chip tròn thanh công cụ (tự động tắt). Tương thích: Âm thanh phím tùy chỉnh, gợi ý mượt mà và phím tắt văn bản.</translation>
+        <translation locale="nl">Niet compatibel: Matglas, AMOLED Black, visuele toetseffecten en ronde werkbalkchips (automatisch uitgeschakeld). Compatibel: Aangepaste toetsgeluiden, vloeiende suggesties en tekstsnelkoppelingen.</translation>
+        <translation locale="sw">Hazipatani: Kioo chenye ukungu, AMOLED Black, athari za kuona za kubonyeza na chipu za duara za upau (huzimwa kiotomatiki). Zinapatana: Sauti maalum za vitufe, mapendekezo laini na mikato ya maandishi.</translation>
     </string>
     <string name="gboard_patches_liquid_glass_lens_title">
         <translation locale="en">Pressed-key lens</translation>
@@ -23318,26 +23318,26 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Mdundo laini wa kubonyeza</translation>
     </string>
     <string name="gboard_patches_liquid_glass_jelly_summary">
-        <translation locale="en">Subtle elastic squish and overshoot when tapping a key</translation>
-        <translation locale="ru">Плавное сжатие и упругий отскок клавиши при нажатии</translation>
-        <translation locale="uk">Плавне стискання та пружний відскік клавіші при натисканні</translation>
-        <translation locale="es">Compresión elástica suave y rebote al tocar una tecla</translation>
-        <translation locale="pt">Compressão elástica suave e retorno ao tocar uma tecla</translation>
-        <translation locale="de">Sanftes elastisches Nachgeben und Zurückfedern beim Tippen</translation>
-        <translation locale="fr">Légère compression élastique et rebond à la frappe</translation>
-        <translation locale="it">Morbida compressione elastica e ritorno al tocco di un tasto</translation>
-        <translation locale="pl">Subtelne sprężyste ugięcie i odbicie przy dotknięciu klawisza</translation>
-        <translation locale="tr">Tuşa dokunurken yumuşak esnek sıkışma ve geri sekme</translation>
-        <translation locale="ar">انضغاط مرن لطيف وارتداد عند لمس المفتاح</translation>
-        <translation locale="fa">فشردگی نرم و برگشت فنری هنگام لمس کلید</translation>
-        <translation locale="hi">कुंजी दबाने पर हल्का लोचदार दबाव और उछाल</translation>
-        <translation locale="zh">轻触按键时的柔和弹性形变与回弹</translation>
-        <translation locale="ja">キーをタップしたときの柔らかな弾性変形とバウンス</translation>
-        <translation locale="ko">키를 누를 때 부드러운 탄성 수축 및 반동 효과</translation>
-        <translation locale="id">Kompresi elastis halus dan pantulan saat mengetuk tombol</translation>
-        <translation locale="vi">Nén đàn hồi nhẹ và nảy lại mượt mà khi chạm phím</translation>
-        <translation locale="nl">Subtiele elastische indrukking en terugvering bij aanraken</translation>
-        <translation locale="sw">Mnyumbuliko laini na kurudi kwa uimara unapogusa kibonyezo</translation>
+        <translation locale="en">Adds an elastic bounce when pressing and releasing a key: the key compresses under your finger and springs back smoothly</translation>
+        <translation locale="ru">Добавляет упругий отскок при нажатии и отпускании: клавиша мягко сжимается под пальцем и с пружинным эффектом возвращается обратно</translation>
+        <translation locale="uk">Додає пружний відскік під час натискання і відпускання: клавіша м’яко стискається під пальцем і пружинно повертається назад</translation>
+        <translation locale="es">Añade un rebote elástico al pulsar y soltar la tecla: se comprime bajo el dedo y vuelve suavemente</translation>
+        <translation locale="pt">Adiciona um ressalto elástico ao tocar e soltar a tecla: ela comprime sob o dedo e retorna suavemente</translation>
+        <translation locale="de">Fügt beim Drücken und Loslassen ein elastisches Federn hinzu: Die Taste wird leicht gestaucht und federt sanft zurück</translation>
+        <translation locale="fr">Ajoute un rebond élastique à l’appui et au relâchement : la touche se comprime sous le doigt puis revient en douceur</translation>
+        <translation locale="it">Aggiunge un rimbalzo elastico alla pressione e al rilascio: il tasto si comprime sotto il dito e torna dolcemente</translation>
+        <translation locale="pl">Dodaje sprężyste odbicie przy naciśnięciu i puszczeniu klawisza: lekko się ugina pod palcem i płynnie wraca</translation>
+        <translation locale="tr">Tuşa basıp bırakırken esnek bir sekme ekler: tuş parmağınızın altında hafifçe sıkışır ve yaylanarak geri döner</translation>
+        <translation locale="ar">يضيف ارتدادا مرنا عند الضغط والإفلات: ينضغط المفتاح تحت إصبعك ويعود بسلاسة</translation>
+        <translation locale="fa">هنگام فشردن و رها کردن کلید جهش کشسان اضافه می‌کند: کلید زیر انگشت جمع شده و نرم برمی‌گردد</translation>
+        <translation locale="hi">कुंजी दबाने और छोड़ने पर लचीला उछाल जोड़ता है: कुंजी उंगली के नीचे दबती है और नरमी से वापस आती है</translation>
+        <translation locale="zh">按下和松开按键时增加弹性回弹：按键在指尖下压缩并顺滑弹回</translation>
+        <translation locale="ja">押下時と離した時に弾力ある跳ね返りを加えます。指の下で沈み込み、滑らかに戻ります</translation>
+        <translation locale="ko">키를 누르고 뗄 때 탄성 있는 반동을 추가합니다. 손가락 아래에서 눌렸다가 부드럽게 복원됩니다</translation>
+        <translation locale="id">Menambahkan pantulan elastis saat menekan dan melepas tombol: tombol terkompresi di bawah jari dan kembali mulus</translation>
+        <translation locale="vi">Thêm độ nảy đàn hồi khi nhấn và thả phím: phím nén nhẹ dưới ngón tay rồi bật lại mượt mà</translation>
+        <translation locale="nl">Voegt een elastische terugvering toe bij indrukken en loslaten: de toets veert licht in en keert soepel terug</translation>
+        <translation locale="sw">Huongeza mdundo laini unapobonyeza na kuachilia kitufe: hujikunja kidogo chini ya kidole kisha kurudi kwa ulaini</translation>
     </string>
     <string name="gboard_patches_liquid_glass_tilt_title">
         <translation locale="en">Tilt-reactive light</translation>
@@ -23406,48 +23406,48 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Mng'ao wa ukingo</translation>
     </string>
     <string name="gboard_patches_liquid_glass_edge_summary">
-        <translation locale="en">Strength of the specular rim and edge glare (20–200%)</translation>
-        <translation locale="ru">Интенсивность Френелевской кромки и бликов (20–200%)</translation>
-        <translation locale="uk">Інтенсивність Френелівської кромки та відблисків (20–200%)</translation>
-        <translation locale="es">Intensidad del borde especular y reflejos (20–200 %)</translation>
-        <translation locale="pt">Intensidade da borda especular e brilho (20–200%)</translation>
-        <translation locale="de">Stärke des Fresnel-Rands und Kantenlichts (20–200 %)</translation>
-        <translation locale="fr">Intensité du contour spéculaire et des reflets (20–200 %)</translation>
-        <translation locale="it">Intensità del bordo speculare e dei riflessi (20–200%)</translation>
-        <translation locale="pl">Intensywność krawędzi i odbić światła (20–200%)</translation>
-        <translation locale="tr">Yansıtıcı kenar ve parlama gücü (%20–200)</translation>
-        <translation locale="ar">شدة الحافة اللامعة والوهج (20–200%)</translation>
-        <translation locale="fa">شدت حاشیه درخشان و بازتاب لبه (۲۰–۲۰۰٪)</translation>
-        <translation locale="hi">स्पेक्युलर रिम और किनारे की चमक की तीव्रता (20–200%)</translation>
-        <translation locale="zh">边缘高光与轮廓强度（20–200%）</translation>
-        <translation locale="ja">リムとエッジ光沢の強さ（20–200%）</translation>
-        <translation locale="ko">테두리 광택 및 반사 강도 (20–200%)</translation>
-        <translation locale="id">Kekuatan kilau tepi dan bingkai kaca (20–200%)</translation>
-        <translation locale="vi">Cường độ viền sáng và phản chiếu cạnh (20–200%)</translation>
-        <translation locale="nl">Sterkte van de randglans en omlijning (20–200%)</translation>
-        <translation locale="sw">Nguvu ya mng'ao wa ukingo (20–200%)</translation>
+        <translation locale="en">Brightness of the glass rim and specular highlights (20-100%)</translation>
+        <translation locale="ru">Яркость стеклянной кромки и зеркальных бликов по краям клавиш (20-100%)</translation>
+        <translation locale="uk">Яскравість скляної кромки та дзеркальних відблисків по краях клавіш (20-100%)</translation>
+        <translation locale="es">Brillo del borde de cristal y los reflejos especulares (20-100%)</translation>
+        <translation locale="pt">Brilho da borda de vidro e dos reflexos especulares (20-100%)</translation>
+        <translation locale="de">Helligkeit der Glaskante und Glanzlichter (20-100%)</translation>
+        <translation locale="fr">Luminosité du bord en verre et des reflets spéculaires (20-100%)</translation>
+        <translation locale="it">Luminosità del bordo in vetro e dei riflessi speculari (20-100%)</translation>
+        <translation locale="pl">Jasność szklanej krawędzi i refleksów świetlnych (20-100%)</translation>
+        <translation locale="tr">Cam kenar ve yansıma parlaklığı (20-100%)</translation>
+        <translation locale="ar">سطوع الحافة الزجاجية واللمعان العاكس (20-100%)</translation>
+        <translation locale="fa">روشنایی لبه شیشه‌ای و درخشش بازتابی (20-100%)</translation>
+        <translation locale="hi">कांच के किनारे और चमकदार रिफ्लेक्शन की तीव्रता (20-100%)</translation>
+        <translation locale="zh">玻璃边缘与高光反射的亮度（20-100%）</translation>
+        <translation locale="ja">ガラスの縁取りと鏡面ハイライトの明るさ（20-100%）</translation>
+        <translation locale="ko">유리 테두리와 반사 하이라이트의 밝기 (20-100%)</translation>
+        <translation locale="id">Kecerahan tepi kaca dan kilau spekular (20-100%)</translation>
+        <translation locale="vi">Độ sáng viền kính và điểm phản chiếu (20-100%)</translation>
+        <translation locale="nl">Helderheid van de glasrand en reflecties (20-100%)</translation>
+        <translation locale="sw">Mwangaza wa ukingo wa kioo na mng’ao wa pembeni (20-100%)</translation>
     </string>
     <string name="gboard_patches_liquid_glass_edge_hint">
-        <translation locale="en">Enter a value from 20 to 200</translation>
-        <translation locale="ru">Введите значение от 20 до 200</translation>
-        <translation locale="uk">Введіть значення від 20 до 200</translation>
-        <translation locale="es">Introduce un valor de 20 a 200</translation>
-        <translation locale="pt">Digite um valor de 20 a 200</translation>
-        <translation locale="de">Wert von 20 bis 200 eingeben</translation>
-        <translation locale="fr">Entrez une valeur entre 20 et 200</translation>
-        <translation locale="it">Inserisci un valore da 20 a 200</translation>
-        <translation locale="pl">Wpisz wartość od 20 do 200</translation>
-        <translation locale="tr">20 ile 200 arasında bir değer girin</translation>
-        <translation locale="ar">أدخل قيمة من 20 إلى 200</translation>
-        <translation locale="fa">مقداری بین ۲۰ تا ۲۰۰ وارد کنید</translation>
-        <translation locale="hi">20 से 200 के बीच मान दर्ज करें</translation>
-        <translation locale="zh">输入 20 到 200 之间的数值</translation>
-        <translation locale="ja">20 から 200 の値を入力</translation>
-        <translation locale="ko">20에서 200 사이의 값을 입력하세요</translation>
-        <translation locale="id">Masukkan nilai antara 20 hingga 200</translation>
-        <translation locale="vi">Nhập giá trị từ 20 đến 200</translation>
-        <translation locale="nl">Voer een waarde in van 20 tot 200</translation>
-        <translation locale="sw">Weka thamani kati ya 20 na 200</translation>
+        <translation locale="en">Enter a value from 20 to 100</translation>
+        <translation locale="ru">Введите значение от 20 до 100</translation>
+        <translation locale="uk">Введіть значення від 20 до 100</translation>
+        <translation locale="es">Introduce un valor entre 20 y 100</translation>
+        <translation locale="pt">Insira um valor de 20 a 100</translation>
+        <translation locale="de">Wert von 20 bis 100 eingeben</translation>
+        <translation locale="fr">Saisissez une valeur entre 20 et 100</translation>
+        <translation locale="it">Inserisci un valore da 20 a 100</translation>
+        <translation locale="pl">Wpisz wartość od 20 do 100</translation>
+        <translation locale="tr">20 ile 100 arasında bir değer girin</translation>
+        <translation locale="ar">أدخل قيمة من 20 إلى 100</translation>
+        <translation locale="fa">عددی بین 20 تا 100 وارد کنید</translation>
+        <translation locale="hi">20 से 100 के बीच मान दर्ज करें</translation>
+        <translation locale="zh">输入 20 到 100 之间的数值</translation>
+        <translation locale="ja">20から100までの値を入力してください</translation>
+        <translation locale="ko">20에서 100 사이의 값을 입력하세요</translation>
+        <translation locale="id">Masukkan nilai dari 20 hingga 100</translation>
+        <translation locale="vi">Nhập giá trị từ 20 đến 100</translation>
+        <translation locale="nl">Voer een waarde van 20 tot 100 in</translation>
+        <translation locale="sw">Ingiza thamani kati ya 20 na 100</translation>
     </string>
     <string name="gboard_patches_liquid_glass_tint_title">
         <translation locale="en">Glass body tint</translation>
@@ -23472,48 +23472,48 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Uzito wa rangi ya kioo</translation>
     </string>
     <string name="gboard_patches_liquid_glass_tint_summary">
-        <translation locale="en">Opacity of the keycap glass fill (20–200%)</translation>
-        <translation locale="ru">Насыщенность стеклянной заливки клавиш (20–200%)</translation>
-        <translation locale="uk">Насиченість скляної заливки клавіш (20–200%)</translation>
-        <translation locale="es">Opacidad del relleno de cristal de la tecla (20–200 %)</translation>
-        <translation locale="pt">Opacidade do preenchimento de vidro da tecla (20–200%)</translation>
-        <translation locale="de">Deckkraft der Glasfüllung der Tasten (20–200 %)</translation>
-        <translation locale="fr">Opacité du remplissage en verre des touches (20–200 %)</translation>
-        <translation locale="it">Opacità del riempimento in vetro dei tasti (20–200%)</translation>
-        <translation locale="pl">Krycie szklanego wypełnienia klawiszy (20–200%)</translation>
-        <translation locale="tr">Tuş cam dolgusunun opaklığı (%20–200)</translation>
-        <translation locale="ar">عتامة تعبئة الزجاج للمفاتيح (20–200%)</translation>
-        <translation locale="fa">میزان تیرگی/شفافیت پرشدگی شیشه کلیدها (۲۰–۲۰۰٪)</translation>
-        <translation locale="hi">कुंजी ग्लास भराव की अपारदर्शिता (20–200%)</translation>
-        <translation locale="zh">按键玻璃填充的浓度（20–200%）</translation>
-        <translation locale="ja">キーガラス塗りの濃さ（20–200%）</translation>
-        <translation locale="ko">키캡 유리 채움 불투명도 (20–200%)</translation>
-        <translation locale="id">Opasitas isi kaca tombol (20–200%)</translation>
-        <translation locale="vi">Độ mờ của lớp kính trên phím (20–200%)</translation>
-        <translation locale="nl">Dekking van de glasvulling op toetsen (20–200%)</translation>
-        <translation locale="sw">Uwazi wa rangi ya kioo cha kibonyezo (20–200%)</translation>
+        <translation locale="en">Density of the smoky glass tint inside each key (20-100%)</translation>
+        <translation locale="ru">Плотность дымчатого оттенка внутри клавиш (20-100%): выше делает клавиши контрастнее, ниже прозрачнее</translation>
+        <translation locale="uk">Щільність димчастого відтінку всередині клавіш (20-100%): вище дає контраст, нижче прозорість</translation>
+        <translation locale="es">Densidad del tinte de cristal dentro de cada tecla (20-100%)</translation>
+        <translation locale="pt">Densidade da tonalidade de vidro dentro de cada tecla (20-100%)</translation>
+        <translation locale="de">Dichte der getönten Glasfüllung in jeder Taste (20-100%)</translation>
+        <translation locale="fr">Densité de la teinte vitrée à l’intérieur de chaque touche (20-100%)</translation>
+        <translation locale="it">Densità della tinta vetro all’interno di ogni tasto (20-100%)</translation>
+        <translation locale="pl">Gęstość przydymionego wypełnienia wewnątrz klawiszy (20-100%)</translation>
+        <translation locale="tr">Her tuşun içindeki dumanlı cam tonu yoğunluğu (20-100%)</translation>
+        <translation locale="ar">كثافة التظليل الزجاجي داخل كل مفتاح (20-100%)</translation>
+        <translation locale="fa">چگالی رنگ شیشه دودی درون هر کلید (20-100%)</translation>
+        <translation locale="hi">प्रत्येक कुंजी के अंदर कांच के टिंट का घनत्व (20-100%)</translation>
+        <translation locale="zh">按键内部烟熏玻璃着色的浓淡度（20-100%）</translation>
+        <translation locale="ja">各キー内部のスモークガラス色合いの濃さ（20-100%）</translation>
+        <translation locale="ko">각 키 내부 스모크 유리 틴트의 밀도 (20-100%)</translation>
+        <translation locale="id">Kepadatan warna kaca asap di dalam setiap tombol (20-100%)</translation>
+        <translation locale="vi">Độ đậm lớp phủ kính khói bên trong mỗi phím (20-100%)</translation>
+        <translation locale="nl">Dichtheid van de rookglastint in elke toets (20-100%)</translation>
+        <translation locale="sw">Uzito wa rangi ya kioo ndani ya kila kitufe (20-100%)</translation>
     </string>
     <string name="gboard_patches_liquid_glass_tint_hint">
-        <translation locale="en">Enter a value from 20 to 200</translation>
-        <translation locale="ru">Введите значение от 20 до 200</translation>
-        <translation locale="uk">Введіть значення від 20 до 200</translation>
-        <translation locale="es">Introduce un valor de 20 a 200</translation>
-        <translation locale="pt">Digite um valor de 20 a 200</translation>
-        <translation locale="de">Wert von 20 bis 200 eingeben</translation>
-        <translation locale="fr">Entrez une valeur entre 20 et 200</translation>
-        <translation locale="it">Inserisci un valore da 20 a 200</translation>
-        <translation locale="pl">Wpisz wartość od 20 do 200</translation>
-        <translation locale="tr">20 ile 200 arasında bir değer girin</translation>
-        <translation locale="ar">أدخل قيمة من 20 إلى 200</translation>
-        <translation locale="fa">مقداری بین ۲۰ تا ۲۰۰ وارد کنید</translation>
-        <translation locale="hi">20 से 200 के बीच मान दर्ज करें</translation>
-        <translation locale="zh">输入 20 到 200 之间的数值</translation>
-        <translation locale="ja">20 から 200 の値を入力</translation>
-        <translation locale="ko">20에서 200 사이의 값을 입력하세요</translation>
-        <translation locale="id">Masukkan nilai antara 20 hingga 200</translation>
-        <translation locale="vi">Nhập giá trị từ 20 đến 200</translation>
-        <translation locale="nl">Voer een waarde in van 20 tot 200</translation>
-        <translation locale="sw">Weka thamani kati ya 20 na 200</translation>
+        <translation locale="en">Enter a value from 20 to 100</translation>
+        <translation locale="ru">Введите значение от 20 до 100</translation>
+        <translation locale="uk">Введіть значення від 20 до 100</translation>
+        <translation locale="es">Introduce un valor entre 20 y 100</translation>
+        <translation locale="pt">Insira um valor de 20 a 100</translation>
+        <translation locale="de">Wert von 20 bis 100 eingeben</translation>
+        <translation locale="fr">Saisissez une valeur entre 20 et 100</translation>
+        <translation locale="it">Inserisci un valore da 20 a 100</translation>
+        <translation locale="pl">Wpisz wartość od 20 do 100</translation>
+        <translation locale="tr">20 ile 100 arasında bir değer girin</translation>
+        <translation locale="ar">أدخل قيمة من 20 إلى 100</translation>
+        <translation locale="fa">عددی بین 20 تا 100 وارد کنید</translation>
+        <translation locale="hi">20 से 100 के बीच मान दर्ज करें</translation>
+        <translation locale="zh">输入 20 到 100 之间的数值</translation>
+        <translation locale="ja">20から100までの値を入力してください</translation>
+        <translation locale="ko">20에서 100 사이의 값을 입력하세요</translation>
+        <translation locale="id">Masukkan nilai dari 20 hingga 100</translation>
+        <translation locale="vi">Nhập giá trị từ 20 đến 100</translation>
+        <translation locale="nl">Voer een waarde van 20 tot 100 in</translation>
+        <translation locale="sw">Ingiza thamani kati ya 20 na 100</translation>
     </string>
     <string name="gboard_patches_liquid_glass_dispersion_title">
         <translation locale="en">Chromatic dispersion</translation>
@@ -23538,48 +23538,48 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Mtawanyiko wa rangi</translation>
     </string>
     <string name="gboard_patches_liquid_glass_dispersion_summary">
-        <translation locale="en">Subtle prism color fringe along glass rims (0–200%)</translation>
-        <translation locale="ru">Лёгкий радужный отблеск по граням стекла (0–200%)</translation>
-        <translation locale="uk">Легкий райдужний відблиск по гранях скла (0–200%)</translation>
-        <translation locale="es">Sutil franja prismática de color en los bordes del cristal (0–200 %)</translation>
-        <translation locale="pt">Leve reflexo prismático nas bordas do vidro (0–200%)</translation>
-        <translation locale="de">Dezenter Prismen-Farbsaum an den Glaskanten (0–200 %)</translation>
-        <translation locale="fr">Léger halo prismatique coloré sur les bords du verre (0–200 %)</translation>
-        <translation locale="it">Leggero riflesso prismatico colorato lungo i bordi (0–200%)</translation>
-        <translation locale="pl">Subtelna pryzmatyczna poświata na krawędziach szkła (0–200%)</translation>
-        <translation locale="tr">Cam kenarlarında hafif prizma renk saçılması (%0–200)</translation>
-        <translation locale="ar">حافة لونية طيفية لطيفة على طول حواف الزجاج (0–200%)</translation>
-        <translation locale="fa">هاله رنگی ملایم منشوری در امتداد لبه‌های شیشه (۰–۲۰۰٪)</translation>
-        <translation locale="hi">ग्लास किनारों पर हल्की प्रिज्म रंग की झलक (0–200%)</translation>
-        <translation locale="zh">玻璃边缘的细微棱镜色散效果（0–200%）</translation>
-        <translation locale="ja">ガラスの縁に沿ったほのかなプリズム色分散（0–200%）</translation>
-        <translation locale="ko">유리 테두리를 따라 나타나는 은은한 프리즘 색 번짐 (0–200%)</translation>
-        <translation locale="id">Bias warna prisma halus di sepanjang tepi kaca (0–200%)</translation>
-        <translation locale="vi">Viền tán sắc lăng kính nhẹ dọc theo cạnh kính (0–200%)</translation>
-        <translation locale="nl">Subtiele prismakleurrand langs de glasranden (0–200%)</translation>
-        <translation locale="sw">Mng'ao mdogo wa upinde wa rangi kwenye kingo za kioo (0–200%)</translation>
+        <translation locale="en">Prismatic rainbow fringe around key edges and pressed lens (0-100%)</translation>
+        <translation locale="ru">Радужный призматический перелив на гранях стекла и в линзе при нажатии (0-100%)</translation>
+        <translation locale="uk">Райдужний призматичний перелив на гранях скла і в лінзі при натисканні (0-100%)</translation>
+        <translation locale="es">Destello arcoíris prismático en los bordes y la lente al pulsar (0-100%)</translation>
+        <translation locale="pt">Reflexo arco-íris prismático nas bordas e na lente ao tocar (0-100%)</translation>
+        <translation locale="de">Prismatischer Regenbogen-Saum an Tastenrändern und Drucklinse (0-100%)</translation>
+        <translation locale="fr">Reflet arc-en-ciel prismatique sur les bords et la lentille à l’appui (0-100%)</translation>
+        <translation locale="it">Riflesso arcobaleno prismatico sui bordi e sulla lente alla pressione (0-100%)</translation>
+        <translation locale="pl">Tęczowa poświata pryzmatyczna na krawędziach i soczewce przy naciśnięciu (0-100%)</translation>
+        <translation locale="tr">Tuş kenarlarında ve basma lensinde prizmatik gökkuşağı yansıması (0-100%)</translation>
+        <translation locale="ar">توهج قوس قزح موشوري على حواف المفاتيح وعدسة الضغط (0-100%)</translation>
+        <translation locale="fa">درخشش رنگین‌کمانی منشوری در لبه‌های کلید و لنز فشار (0-100%)</translation>
+        <translation locale="hi">कुंजी के किनारों और प्रेस लेंस पर इंद्रधनुषी चमक (0-100%)</translation>
+        <translation locale="zh">按键边缘和按压透镜处的棱镜彩虹色散（0-100%）</translation>
+        <translation locale="ja">キーの縁や押下レンズに現れるプリズム状の虹色にじみ（0-100%）</translation>
+        <translation locale="ko">키 테두리와 누름 렌즈의 프리즘 무지개 빛 번짐 (0-100%)</translation>
+        <translation locale="id">Bias pelangi prismatik di tepi tombol dan lensa tekan (0-100%)</translation>
+        <translation locale="vi">Ánh cầu vồng lăng kính dọc viền phím và thấu kính nhấn (0-100%)</translation>
+        <translation locale="nl">Prismatische regenboogrand langs toetsen en druklens (0-100%)</translation>
+        <translation locale="sw">Mng’ao wa upinde wa mvua kwenye kingo za vitufe na lenzi (0-100%)</translation>
     </string>
     <string name="gboard_patches_liquid_glass_dispersion_hint">
-        <translation locale="en">Enter a value from 0 to 200</translation>
-        <translation locale="ru">Введите значение от 0 до 200</translation>
-        <translation locale="uk">Введіть значення від 0 до 200</translation>
-        <translation locale="es">Introduce un valor de 0 a 200</translation>
-        <translation locale="pt">Digite um valor de 0 a 200</translation>
-        <translation locale="de">Wert von 0 bis 200 eingeben</translation>
-        <translation locale="fr">Entrez une valeur entre 0 et 200</translation>
-        <translation locale="it">Inserisci un valore da 0 a 200</translation>
-        <translation locale="pl">Wpisz wartość od 0 do 200</translation>
-        <translation locale="tr">0 ile 200 arasında bir değer girin</translation>
-        <translation locale="ar">أدخل قيمة من 0 إلى 200</translation>
-        <translation locale="fa">مقداری بین ۰ تا ۲۰۰ وارد کنید</translation>
-        <translation locale="hi">0 से 200 के बीच मान दर्ज करें</translation>
-        <translation locale="zh">输入 0 到 200 之间的数值</translation>
-        <translation locale="ja">0 から 200 の値を入力</translation>
-        <translation locale="ko">0에서 200 사이의 값을 입력하세요</translation>
-        <translation locale="id">Masukkan nilai antara 0 hingga 200</translation>
-        <translation locale="vi">Nhập giá trị từ 0 đến 200</translation>
-        <translation locale="nl">Voer een waarde in van 0 tot 200</translation>
-        <translation locale="sw">Weka thamani kati ya 0 na 200</translation>
+        <translation locale="en">Enter a value from 0 to 100</translation>
+        <translation locale="ru">Введите значение от 0 до 100</translation>
+        <translation locale="uk">Введіть значення від 0 до 100</translation>
+        <translation locale="es">Introduce un valor entre 0 y 100</translation>
+        <translation locale="pt">Insira um valor de 0 a 100</translation>
+        <translation locale="de">Wert von 0 bis 100 eingeben</translation>
+        <translation locale="fr">Saisissez une valeur entre 0 et 100</translation>
+        <translation locale="it">Inserisci un valore da 0 a 100</translation>
+        <translation locale="pl">Wpisz wartość od 0 do 100</translation>
+        <translation locale="tr">0 ile 100 arasında bir değer girin</translation>
+        <translation locale="ar">أدخل قيمة من 0 إلى 100</translation>
+        <translation locale="fa">عددی بین 0 تا 100 وارد کنید</translation>
+        <translation locale="hi">0 से 100 के बीच मान दर्ज करें</translation>
+        <translation locale="zh">输入 0 到 100 之间的数值</translation>
+        <translation locale="ja">0から100までの値を入力してください</translation>
+        <translation locale="ko">0에서 100 사이의 값을 입력하세요</translation>
+        <translation locale="id">Masukkan nilai dari 0 hingga 100</translation>
+        <translation locale="vi">Nhập giá trị từ 0 đến 100</translation>
+        <translation locale="nl">Voer een waarde van 0 tot 100 in</translation>
+        <translation locale="sw">Ingiza thamani kati ya 0 na 100</translation>
     </string>
     <string name="gboard_patches_liquid_glass_release_click_title">
         <translation locale="en">Release click</translation>
@@ -23626,48 +23626,48 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Toa mtetemo mwepesi unapoinua kidole kutoka kwenye kitufe.</translation>
     </string>
     <string name="gboard_patches_liquid_glass_frost_title">
-        <translation locale="en">Frost</translation>
-        <translation locale="ru">Матовость</translation>
-        <translation locale="uk">Матовість</translation>
-        <translation locale="es">Escarcha</translation>
-        <translation locale="pt">Fosco</translation>
-        <translation locale="de">Mattierung</translation>
-        <translation locale="fr">Givre</translation>
-        <translation locale="it">Smerigliatura</translation>
-        <translation locale="pl">Matowość</translation>
-        <translation locale="tr">Buzlanma</translation>
-        <translation locale="ar">ضبابية</translation>
-        <translation locale="fa">مات‌شدگی</translation>
-        <translation locale="hi">फ्रॉस्ट</translation>
-        <translation locale="zh">磨砂度</translation>
-        <translation locale="ja">フロスト</translation>
-        <translation locale="ko">서리 효과</translation>
-        <translation locale="id">Buram</translation>
-        <translation locale="vi">Độ mờ sương</translation>
-        <translation locale="nl">Matheid</translation>
-        <translation locale="sw">Ukungu</translation>
+        <translation locale="en">Background blur</translation>
+        <translation locale="ru">Размытие под клавиатурой</translation>
+        <translation locale="uk">Розмиття під клавіатурою</translation>
+        <translation locale="es">Desenfoque del fondo</translation>
+        <translation locale="pt">Desfoque do fundo</translation>
+        <translation locale="de">Hintergrundunschärfe</translation>
+        <translation locale="fr">Flou d’arrière-plan</translation>
+        <translation locale="it">Sfocatura dello sfondo</translation>
+        <translation locale="pl">Rozmycie pod klawiaturą</translation>
+        <translation locale="tr">Klavye altı bulanıklığı</translation>
+        <translation locale="ar">تمويه الخلفية تحت اللوحة</translation>
+        <translation locale="fa">تاری پس‌زمینه صفحه‌کلید</translation>
+        <translation locale="hi">कीबोर्ड बैकग्राउंड ब्लर</translation>
+        <translation locale="zh">键盘背景模糊</translation>
+        <translation locale="ja">キーボード背景ぼかし</translation>
+        <translation locale="ko">키보드 배경 흐림</translation>
+        <translation locale="id">Buram latar belakang</translation>
+        <translation locale="vi">Làm mờ nền bàn phím</translation>
+        <translation locale="nl">Achtergrondvervaging</translation>
+        <translation locale="sw">Ukungu chini ya kibodi</translation>
     </string>
     <string name="gboard_patches_liquid_glass_frost_summary">
-        <translation locale="en">Background blur intensity behind the glass keyboard.</translation>
-        <translation locale="ru">Интенсивность размытия фона под стеклянной клавиатурой.</translation>
-        <translation locale="uk">Інтенсивність розмиття фону під скляною клавіатурою.</translation>
-        <translation locale="es">Intensidad del desenfoque de fondo bajo el teclado de cristal.</translation>
-        <translation locale="pt">Intensidade do desfoque de fundo sob o teclado de vidro.</translation>
-        <translation locale="de">Intensität der Hintergrundunschärfe unter der Glastastatur.</translation>
-        <translation locale="fr">Intensité du flou d'arrière-plan sous le clavier en verre.</translation>
-        <translation locale="it">Intensità della sfocatura di sfondo sotto la tastiera in vetro.</translation>
-        <translation locale="pl">Intensywność rozmycia tła pod szklaną klawiaturą.</translation>
-        <translation locale="tr">Cam klavyenin arkasındaki bulanıklık yoğunluğu.</translation>
-        <translation locale="ar">شدة ضبابية الخلفية أسفل لوحة المفاتيح الزجاجية.</translation>
-        <translation locale="fa">شدت تاری پس‌زمینه در زیر صفحه‌کلید شیشه‌ای.</translation>
-        <translation locale="hi">ग्लास कीबोर्ड के पीछे बैकग्राउंड ब्लर की तीव्रता।</translation>
-        <translation locale="zh">玻璃键盘背后的背景模糊强度。</translation>
-        <translation locale="ja">ガラスキーボード背面の背景ぼかしの強さ。</translation>
-        <translation locale="ko">유리 키보드 뒤 배경 흐림 강도.</translation>
-        <translation locale="id">Intensitas blur latar belakang di balik keyboard kaca.</translation>
-        <translation locale="vi">Cường độ làm mờ nền phía sau bàn phím kính.</translation>
-        <translation locale="nl">Intensiteit van de achtergrondvervaging achter het glazen toetsenbord.</translation>
-        <translation locale="sw">Kiwango cha ukungu wa mandharinyuma nyuma ya kibodi ya kioo.</translation>
+        <translation locale="en">Controls live blur radius of the app behind Liquid Glass (0% disables blur, 100% maximizes it)</translation>
+        <translation locale="ru">Регулирует силу живого размытия экрана под клавиатурой (0% отключает размытие, 100% делает фон максимально мягким)</translation>
+        <translation locale="uk">Регулює силу живого розмиття екрана під клавіатурою (0% вимикає, 100% робить фон максимально м’яким)</translation>
+        <translation locale="es">Controla el radio de desenfoque en vivo detrás del teclado (0% lo desactiva, 100% al máximo)</translation>
+        <translation locale="pt">Controla o raio de desfoque ao vivo atrás do teclado (0% desativa, 100% máximo)</translation>
+        <translation locale="de">Steuert den Live-Unschärferadius hinter der Tastatur (0% deaktiviert, 100% maximal)</translation>
+        <translation locale="fr">Règle le rayon du flou en direct derrière le clavier (0% désactive, 100% maximum)</translation>
+        <translation locale="it">Regola il raggio di sfocatura live dietro la tastiera (0% disattiva, 100% massimo)</translation>
+        <translation locale="pl">Reguluje promień rozmycia na żywo pod klawiaturą (0% wyłącza, 100% maksimum)</translation>
+        <translation locale="tr">Klavye arkasındaki canlı bulanıklık yarıçapını ayarlar (0% kapatır, 100% en yüksek)</translation>
+        <translation locale="ar">يتحكم بنصف قطر التمويه الحي خلف اللوحة (0% يعطل، 100% أقصى حد)</translation>
+        <translation locale="fa">شعاع تاری زنده پشت صفحه‌کلید را تنظیم می‌کند (0% خاموش، 100% بیشینه)</translation>
+        <translation locale="hi">कीबोर्ड के पीछे लाइव ब्लर की मात्रा (0% बंद, 100% अधिकतम)</translation>
+        <translation locale="zh">调节键盘背后实时背景模糊半径（0% 关闭，100% 最大）</translation>
+        <translation locale="ja">キーボード背面のリアルタイムぼかし半径を調整します（0%でオフ、100%で最大）</translation>
+        <translation locale="ko">키보드 뒤 실시간 배경 흐림 강도를 조절합니다 (0% 끄기, 100% 최대)</translation>
+        <translation locale="id">Mengatur radius buram langsung di belakang keyboard (0% nonaktif, 100% maksimal)</translation>
+        <translation locale="vi">Điều chỉnh độ mờ trực tiếp phía sau bàn phím (0% tắt, 100% tối đa)</translation>
+        <translation locale="nl">Regelt de live vervagingsradius achter het toetsenbord (0% uit, 100% maximaal)</translation>
+        <translation locale="sw">Hudhibiti kiwango cha ukungu nyuma ya kibodi (0% huzima, 100% kiwango cha juu)</translation>
     </string>
     <string name="gboard_patches_liquid_glass_thickness_title">
         <translation locale="en">Thickness</translation>
@@ -23692,26 +23692,26 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Unene</translation>
     </string>
     <string name="gboard_patches_liquid_glass_thickness_summary">
-        <translation locale="en">Width of the beveled rim and specular highlights on each key.</translation>
-        <translation locale="ru">Ширина фаски и зеркального блика по краям каждой клавиши.</translation>
-        <translation locale="uk">Ширина фаски та відблисків по краях кожної клавіші.</translation>
-        <translation locale="es">Anchura del bisel y los brillos especulares en cada tecla.</translation>
-        <translation locale="pt">Largura do chanfro e dos reflexos em cada tecla.</translation>
-        <translation locale="de">Breite der abgeschrägten Kante und Lichtreflexe jeder Taste.</translation>
-        <translation locale="fr">Largeur du biseau et des reflets sur chaque touche.</translation>
-        <translation locale="it">Larghezza del bordo smussato e dei riflessi su ogni tasto.</translation>
-        <translation locale="pl">Szerokość fazy i refleksów świetlnych na każdym klawiszu.</translation>
-        <translation locale="tr">Her tuştaki eğimli kenar ve ışık yansıması genişliği.</translation>
-        <translation locale="ar">عرض الحافة المشطوفة واللمعان على كل مفتاح.</translation>
-        <translation locale="fa">عرض لبه اریب و درخشش روی هر کلید.</translation>
-        <translation locale="hi">प्रत्येक कुंजी पर बेवल किनारों और चमक की चौड़ाई।</translation>
-        <translation locale="zh">每个按键斜角边框与高光的宽度。</translation>
-        <translation locale="ja">各キーのベベル縁とハイライトの幅。</translation>
-        <translation locale="ko">각 키의 베벨 테두리와 하이라이트 두께.</translation>
-        <translation locale="id">Lebar tepian miring dan kilau cahaya pada setiap tombol.</translation>
-        <translation locale="vi">Độ rộng viền vát và điểm sáng trên mỗi phím.</translation>
-        <translation locale="nl">Breedte van de afgeschuinde rand en lichtreflecties op elke toets.</translation>
-        <translation locale="sw">Upana wa ukingo na mng'ao kwenye kila kitufe.</translation>
+        <translation locale="en">Controls the width of the bright glass bevel around each key: higher gives thicker glass edges, lower makes rims razor-thin</translation>
+        <translation locale="ru">Меняет ширину светлой фаски по краям клавиш: чем выше, тем шире стеклянная кромка; ниже делает контур тонким</translation>
+        <translation locale="uk">Змінює ширину світлої фаски по краях клавіш: вище робить кромку ширшою, нижче тоншою</translation>
+        <translation locale="es">Controla el ancho del bisel brillante en cada tecla: más alto da bordes más gruesos, más bajo más finos</translation>
+        <translation locale="pt">Controla a largura da borda brilhante em cada tecla: maior deixa a borda mais espessa, menor mais fina</translation>
+        <translation locale="de">Steuert die Breite der hellen Glaskante: höher ergibt dickere Ränder, niedriger hauchdünne Konturen</translation>
+        <translation locale="fr">Règle la largeur du biseau lumineux de chaque touche : plus haut épaissit le bord, plus bas l’affine</translation>
+        <translation locale="it">Controlla la larghezza del bisello luminoso: più alto rende i bordi più spessi, più basso più sottili</translation>
+        <translation locale="pl">Zmienia szerokość jasnej fazy na krawędziach klawiszy: wyżej daje grubszą krawędź, niżej cienką</translation>
+        <translation locale="tr">Her tuşun etrafındaki parlak cam pah genişliğini ayarlar: yüksek değer kalın, düşük değer ince kenar verir</translation>
+        <translation locale="ar">يتحكم بعرض الحافة المضيئة حول كل مفتاح: القيمة الأعلى تعطي حافة أسمك والأقل أدق</translation>
+        <translation locale="fa">پهنای لبه درخشان شیشه‌ای دور هر کلید را تنظیم می‌کند: بالاتر ضخیم‌تر، پایین‌تر ظریف‌تر</translation>
+        <translation locale="hi">हर कुंजी के चारों ओर चमकदार बेवेल की चौड़ाई: अधिक मान मोटा किनारा और कम मान पतला किनारा देता है</translation>
+        <translation locale="zh">控制每颗按键边缘高光倒角的宽度：数值越高边框越厚，越低越纤细</translation>
+        <translation locale="ja">各キー周囲のガラスベベル幅を調整します。高いほど厚く、低いほど細い縁になります</translation>
+        <translation locale="ko">각 키 테두리의 유리 베벨 두께를 조절합니다: 높을수록 두껍고 낮을수록 얇아집니다</translation>
+        <translation locale="id">Mengatur lebar bevel kaca di sekitar tiap tombol: lebih tinggi lebih tebal, lebih rendah lebih tipis</translation>
+        <translation locale="vi">Điều chỉnh độ dày viền vát kính quanh mỗi phím: cao hơn làm viền dày hơn, thấp hơn mảnh hơn</translation>
+        <translation locale="nl">Regelt de breedte van de glasrand rond elke toets: hoger geeft dikkere randen, lager dunnere</translation>
+        <translation locale="sw">Hudhibiti upana wa ukingo wa kioo kwenye kila kitufe: juu hufanya mnene, chini hufanya mwembamba</translation>
     </string>
     <string name="gboard_patches_liquid_glass_depth_title">
         <translation locale="en">Depth</translation>
@@ -23736,26 +23736,26 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Kina</translation>
     </string>
     <string name="gboard_patches_liquid_glass_depth_summary">
-        <translation locale="en">Inner shadow band giving each glass keycap three-dimensional depth.</translation>
-        <translation locale="ru">Внутренняя теневая полоса, придающая клавишам объём.</translation>
-        <translation locale="uk">Внутрішня тіньова смуга, що додає клавішам об'єму.</translation>
-        <translation locale="es">Banda de sombra interior que da volumen tridimensional a cada tecla.</translation>
-        <translation locale="pt">Faixa de sombra interna que dá volume 3D a cada tecla.</translation>
-        <translation locale="de">Inneres Schattenband für dreidimensionale Tiefe jeder Taste.</translation>
-        <translation locale="fr">Bande d'ombre intérieure donnant du relief à chaque touche.</translation>
-        <translation locale="it">Banda d'ombra interna che dona profondità tridimensionale ai tasti.</translation>
-        <translation locale="pl">Wewnętrzny pas cienia nadający klawiszom głębię 3D.</translation>
-        <translation locale="tr">Her cam tuşa üç boyutlu derinlik veren iç gölge bandı.</translation>
-        <translation locale="ar">شريط ظل داخلي يمنح كل مفتاح زجاجي عمقًا ثلاثي الأبعاد.</translation>
-        <translation locale="fa">نوار سایه داخلی برای ایجاد عمق سه‌بعدی در کلیدها.</translation>
-        <translation locale="hi">प्रत्येक ग्लास कुंजी को 3D गहराई देने वाली आंतरिक छाया।</translation>
-        <translation locale="zh">为每个玻璃按键带来立体深度的内阴影带。</translation>
-        <translation locale="ja">各キーに立体的な奥行きを与える内側の陰影帯。</translation>
-        <translation locale="ko">각 유리 키에 입체감을 주는 내부 음영 띠.</translation>
-        <translation locale="id">Pita bayangan dalam yang memberi kedalaman 3D pada tombol kaca.</translation>
-        <translation locale="vi">Dải bóng bên trong tạo chiều sâu 3D cho mỗi phím kính.</translation>
-        <translation locale="nl">Binnenste schaduwband die elke toets driedimensionale diepte geeft.</translation>
-        <translation locale="sw">Kivuli cha ndani kinachotoa kina cha 3D kwa kila kitufe.</translation>
+        <translation locale="en">Controls the inner shadow and 3D volume inside each glass keycap: higher increases recess depth, lower makes keys flatter</translation>
+        <translation locale="ru">Меняет внутреннюю тень и объём клавиши: выше усиливает глубину стекла, ниже делает поверхность более плоской</translation>
+        <translation locale="uk">Змінює внутрішню тінь і об’єм клавіші: вище підсилює глибину скла, нижче робить клавіші пласкішими</translation>
+        <translation locale="es">Controla la sombra interior y el volumen 3D: más alto da mayor profundidad, más bajo teclas más planas</translation>
+        <translation locale="pt">Controla a sombra interna e o volume 3D: maior aumenta a profundidade, menor deixa mais plano</translation>
+        <translation locale="de">Steuert den inneren Schatten und die 3D-Tiefe: höher verstärkt das Volumen, niedriger wirkt flacher</translation>
+        <translation locale="fr">Règle l’ombre interne et le volume 3D : plus haut creuse davantage, plus bas rend les touches plus plates</translation>
+        <translation locale="it">Controlla l’ombra interna e il volume 3D: più alto aumenta la profondità, più basso rende i tasti più piatti</translation>
+        <translation locale="pl">Zmienia wewnętrzny cień i głębię 3D klawisza: wyżej zwiększa głębię, niżej spłaszcza wygląd</translation>
+        <translation locale="tr">Tuş içindeki gölge ve 3B derinliği ayarlar: yüksek değer derinliği artırır, düşük değer daha düz yapar</translation>
+        <translation locale="ar">يتحكم بالظل الداخلي والعمق ثلاثي الأبعاد: القيمة الأعلى تزيد العمق والأقل تجعلها مسطحة أكثر</translation>
+        <translation locale="fa">سایه داخلی و حجم سه‌بعدی کلید را تنظیم می‌کند: بالاتر عمق را بیشتر و پایین‌تر صاف‌تر می‌کند</translation>
+        <translation locale="hi">कुंजी के अंदर की छाया और 3D गहराई: अधिक मान गहराई बढ़ाता है, कम मान सपाट बनाता है</translation>
+        <translation locale="zh">控制按键内部阴影与立体感：数值越高越有纵深感，越低越扁平</translation>
+        <translation locale="ja">キー内部の陰影と立体感を調整します。高いほど奥行きが増し、低いほどフラットになります</translation>
+        <translation locale="ko">키 내부 그림자와 입체감을 조절합니다: 높을수록 깊이가 깊어지고 낮을수록 평평해집니다</translation>
+        <translation locale="id">Mengatur bayangan dalam dan volume 3D tombol: lebih tinggi menambah kedalaman, lebih rendah lebih datar</translation>
+        <translation locale="vi">Điều chỉnh bóng đổ bên trong và độ nổi 3D của phím: cao hơn sâu hơn, thấp hơn phẳng hơn</translation>
+        <translation locale="nl">Regelt de binnenschaduw en 3D-diepte: hoger geeft meer diepte, lager maakt toetsen vlakker</translation>
+        <translation locale="sw">Hudhibiti kivuli cha ndani na kina cha 3D: juu huongeza kina, chini hufanya bapa zaidi</translation>
     </string>
     <string name="gboard_patches_liquid_glass_refraction_title">
         <translation locale="en">Refraction</translation>
@@ -23780,26 +23780,26 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Mchepuko wa mwanga</translation>
     </string>
     <string name="gboard_patches_liquid_glass_refraction_summary">
-        <translation locale="en">Strength of the optical bulge lens under your fingertip (Android 13+).</translation>
-        <translation locale="ru">Сила оптического увеличения линзы под пальцем (Android 13+).</translation>
-        <translation locale="uk">Сила оптичного збільшення лінзи під пальцем (Android 13+).</translation>
-        <translation locale="es">Intensidad de la lente óptica bajo el dedo (Android 13+).</translation>
-        <translation locale="pt">Força da lente óptica sob o dedo (Android 13+).</translation>
-        <translation locale="de">Stärke der optischen Linsenwölbung unter dem Finger (Android 13+).</translation>
-        <translation locale="fr">Intensité de la lentille optique sous le doigt (Android 13+).</translation>
-        <translation locale="it">Intensità della lente ottica sotto il dito (Android 13+).</translation>
-        <translation locale="pl">Siła soczewki optycznej pod palcem (Android 13+).</translation>
-        <translation locale="tr">Parmak altındaki optik mercek gücü (Android 13+).</translation>
-        <translation locale="ar">قوة العدسة البصرية أسفل الإصبع (أندرويد 13+).</translation>
-        <translation locale="fa">قدرت لنز نوری زیر انگشت (اندروید ۱۳+).</translation>
-        <translation locale="hi">उंगली के नीचे ऑप्टिकल लेंस उभार की तीव्रता (Android 13+)।</translation>
-        <translation locale="zh">指尖下光学透镜凸起强度（Android 13+）。</translation>
-        <translation locale="ja">指先の下の光学レンズ膨張の強さ（Android 13+）。</translation>
-        <translation locale="ko">손가락 아래 광학 렌즈 굴절 강도 (Android 13+).</translation>
-        <translation locale="id">Kekuatan lensa optik di bawah jari Anda (Android 13+).</translation>
-        <translation locale="vi">Cường độ thấu kính quang học dưới đầu ngón tay (Android 13+).</translation>
-        <translation locale="nl">Sterkte van de optische lens onder je vinger (Android 13+).</translation>
-        <translation locale="sw">Nguvu ya lenzi ya macho chini ya kidole chako (Android 13+).</translation>
+        <translation locale="en">Controls optical magnification and glass warping under your finger when pressing a key (Android 13+)</translation>
+        <translation locale="ru">Управляет силой оптического увеличения и искажения под пальцем при нажатии (Android 13+): выше усиливает эффект линзы</translation>
+        <translation locale="uk">Керує силою оптичного збільшення та викривлення під пальцем при натисканні (Android 13+): вище підсилює лінзу</translation>
+        <translation locale="es">Controla el aumento óptico y la distorsión del cristal bajo el dedo al pulsar (Android 13+)</translation>
+        <translation locale="pt">Controla a ampliação óptica e a distorção do vidro sob o dedo ao tocar (Android 13+)</translation>
+        <translation locale="de">Steuert die optische Vergrößerung und Glasbrechung unter dem Finger beim Tippen (Android 13+)</translation>
+        <translation locale="fr">Règle le grossissement optique et la déformation du verre sous le doigt à l’appui (Android 13+)</translation>
+        <translation locale="it">Controlla l’ingrandimento ottico e la distorsione del vetro sotto il dito alla pressione (Android 13+)</translation>
+        <translation locale="pl">Reguluje powiększenie optyczne i załamanie szkła pod palcem przy naciśnięciu (Android 13+)</translation>
+        <translation locale="tr">Tuşa basarken parmak altındaki optik büyütme ve kırılma gücünü ayarlar (Android 13+)</translation>
+        <translation locale="ar">يتحكم بقوة التكبير البصري وانكسار الزجاج تحت إصبعك عند الضغط (Android 13+)</translation>
+        <translation locale="fa">قدرت بزرگ‌نمایی نوری و شکست شیشه زیر انگشت هنگام فشار را تنظیم می‌کند (Android 13+)</translation>
+        <translation locale="hi">कुंजी दबाते समय उंगली के नीचे ऑप्टिकल आवर्धन और कांच के मुड़ाव की ताकत (Android 13+)</translation>
+        <translation locale="zh">控制按压时指尖下的光学放大与折射强度（Android 13+）</translation>
+        <translation locale="ja">キー押下時に指の下で生じる光学的な拡大と屈折の強さを調整します（Android 13+）</translation>
+        <translation locale="ko">키를 누를 때 손가락 아래의 광학 확대 및 굴절 강도를 조절합니다 (Android 13+)</translation>
+        <translation locale="id">Mengatur pembesaran optik dan distorsi kaca di bawah jari saat menekan tombol (Android 13+)</translation>
+        <translation locale="vi">Điều chỉnh độ phóng đại quang học và khúc xạ kính dưới ngón tay khi nhấn (Android 13+)</translation>
+        <translation locale="nl">Regelt de optische vergroting en glasbreking onder je vinger bij indrukken (Android 13+)</translation>
+        <translation locale="sw">Hudhibiti ukuzaji wa lenzi na mgeuko wa kioo chini ya kidole unapobonyeza (Android 13+)</translation>
     </string>
     <string name="gboard_patches_liquid_glass_squish_title">
         <translation locale="en">Press squish</translation>
@@ -23824,26 +23824,412 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Unyumbufu wa kubonyeza</translation>
     </string>
     <string name="gboard_patches_liquid_glass_squish_summary">
-        <translation locale="en">How much each key stretches and squishes toward your fingertip.</translation>
-        <translation locale="ru">Насколько сильно клавиша сжимается и тянется к пальцу при нажатии.</translation>
-        <translation locale="uk">Наскільки сильно клавіша стискається та тягнеться до пальця.</translation>
-        <translation locale="es">Cuánto se estira y comprime cada tecla hacia tu dedo.</translation>
-        <translation locale="pt">Quanto cada tecla se estica e comprime em direção ao dedo.</translation>
-        <translation locale="de">Wie stark sich jede Taste zum Finger dehnt und staucht.</translation>
-        <translation locale="fr">Amplitude de déformation de chaque touche vers votre doigt.</translation>
-        <translation locale="it">Quanto ogni tasto si allunga e si comprime verso il dito.</translation>
-        <translation locale="pl">Jak bardzo klawisz rozciąga się i ugina w stronę palca.</translation>
-        <translation locale="tr">Her tuşun parmağınıza doğru ne kadar esneyeceği.</translation>
-        <translation locale="ar">مدى تمدد وانضغاط كل مفتاح نحو طرف إصبعك.</translation>
-        <translation locale="fa">میزان کشیدگی و فشردگی هر کلید به سمت انگشت.</translation>
-        <translation locale="hi">दबाने पर प्रत्येक कुंजी आपकी उंगली की ओर कितनी खिंचती है।</translation>
-        <translation locale="zh">按下时按键向指尖拉伸和挤压的幅度。</translation>
-        <translation locale="ja">押したときにキーが指先に向かって伸び縮みする量。</translation>
-        <translation locale="ko">키를 누를 때 손가락 방향으로 늘어나고 눌리는 정도.</translation>
-        <translation locale="id">Seberapa besar tombol meregang dan memipih ke arah jari.</translation>
-        <translation locale="vi">Mức độ phím co giãn hướng về đầu ngón tay khi nhấn.</translation>
-        <translation locale="nl">Hoeveel elke toets uitrekt en inveert richting je vingertop.</translation>
-        <translation locale="sw">Kiasi ambacho kila kitufe hujivuta kuelekea kidole chako.</translation>
+        <translation locale="en">Controls how much the key stretches, compresses, and leans toward your finger on tap</translation>
+        <translation locale="ru">Регулирует амплитуду сжатия, растяжения и сдвига клавиши к пальцу при нажатии (0% убирает деформацию, 100% делает отклик максимальным)</translation>
+        <translation locale="uk">Регулює амплітуду стискання, розтягування та зсуву клавіші до пальця при натисканні</translation>
+        <translation locale="es">Controla cuánto se estira, comprime e inclina la tecla hacia el dedo al pulsar</translation>
+        <translation locale="pt">Controla o quanto a tecla estica, comprime e inclina em direção ao dedo ao tocar</translation>
+        <translation locale="de">Steuert, wie stark sich die Taste beim Tippen staucht, dehnt und zum Finger neigt</translation>
+        <translation locale="fr">Règle l’amplitude d’étirement, de compression et d’inclinaison de la touche vers le doigt</translation>
+        <translation locale="it">Controlla quanto il tasto si allunga, si comprime e si inclina verso il dito al tocco</translation>
+        <translation locale="pl">Reguluje, jak mocno klawisz ugina się, rozciąga i przechyla w stronę palca przy dotknięciu</translation>
+        <translation locale="tr">Dokunulduğunda tuşun parmağa doğru ne kadar esneyip sıkışacağını ayarlar</translation>
+        <translation locale="ar">يتحكم بمقدار تمدد المفتاح وانضغاطه وميله نحو إصبعك عند اللمس</translation>
+        <translation locale="fa">میزان کشش، فشردگی و تمایل کلید به سمت انگشت هنگام لمس را تنظیم می‌کند</translation>
+        <translation locale="hi">टैप करने पर कुंजी आपकी उंगली की ओर कितना खिंचती और दबती है</translation>
+        <translation locale="zh">控制点击时按键向指尖拉伸、压缩和倾斜的幅度</translation>
+        <translation locale="ja">タップ時にキーが指の方向へ伸縮・傾く大きさを調整します</translation>
+        <translation locale="ko">누를 때 키가 손가락 방향으로 늘어나고 눌리는 정도를 조절합니다</translation>
+        <translation locale="id">Mengatur seberapa besar tombol meregang, terkompresi, dan condong ke jari saat disentuh</translation>
+        <translation locale="vi">Điều chỉnh mức độ co giãn và nghiêng của phím về phía ngón tay khi chạm</translation>
+        <translation locale="nl">Regelt hoeveel de toets uitrekt, inveert en naar je vinger beweegt bij het tikken</translation>
+        <translation locale="sw">Hudhibiti kiasi ambacho kitufe hujinyoosha na kujikunja kuelekea kidole chako</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_backdrop_opacity_title">
+        <translation locale="en">Backdrop density</translation>
+        <translation locale="ru">Плотность подложки</translation>
+        <translation locale="uk">Щільність підкладки</translation>
+        <translation locale="es">Densidad del fondo</translation>
+        <translation locale="pt">Densidade do fundo</translation>
+        <translation locale="de">Hintergrunddichte</translation>
+        <translation locale="fr">Densité du fond</translation>
+        <translation locale="it">Densità dello sfondo</translation>
+        <translation locale="pl">Gęstość tła</translation>
+        <translation locale="tr">Arka plan yoğunluğu</translation>
+        <translation locale="ar">كثافة الخلفية</translation>
+        <translation locale="fa">چگالی پس‌زمینه</translation>
+        <translation locale="hi">बैकड्रॉप घनत्व</translation>
+        <translation locale="zh">背景衬底浓度</translation>
+        <translation locale="ja">背景の濃さ</translation>
+        <translation locale="ko">배경 불투명도</translation>
+        <translation locale="id">Kepadatan latar</translation>
+        <translation locale="vi">Độ đậm nền</translation>
+        <translation locale="nl">Achtergronddichtheid</translation>
+        <translation locale="sw">Uzito wa mandharinyuma</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_backdrop_opacity_summary">
+        <translation locale="en">Controls darkness of the translucent tint behind the keyboard panel (0% crystal clear, 100% dense smoky backdrop)</translation>
+        <translation locale="ru">Регулирует затемнение подложки за стеклянной клавиатурой (0% полностью прозрачный фон, 100% плотная дымчатая подложка)</translation>
+        <translation locale="uk">Регулює затемнення підкладки за скляною клавіатурою (0% прозорий фон, 100% щільна димчаста підкладка)</translation>
+        <translation locale="es">Controla la oscuridad del tinte translúcido detrás del teclado (0% transparente, 100% fondo ahumado denso)</translation>
+        <translation locale="pt">Controla a escuridão da camada translúcida atrás do teclado (0% transparente, 100% fundo esfumaçado denso)</translation>
+        <translation locale="de">Steuert die Abdunklung der durchscheinenden Fläche hinter der Tastatur (0% klar, 100% dicht)</translation>
+        <translation locale="fr">Règle l’opacité de la teinte translucide derrière le clavier (0% transparent, 100% fond fumé dense)</translation>
+        <translation locale="it">Regola l’oscuramento della tinta traslucida dietro la tastiera (0% trasparente, 100% sfondo scuro denso)</translation>
+        <translation locale="pl">Reguluje przyciemnienie półprzezroczystej warstwy za klawiaturą (0% przezroczyste, 100% gęste tło)</translation>
+        <translation locale="tr">Klavye arkasındaki yarı saydam katmanın koyuluğunu ayarlar (0% şeffaf, 100% yoğun dumanlı)</translation>
+        <translation locale="ar">يتحكم بدرجة التعتيم للخلفية الشفافة وراء اللوحة (0% شفاف تماما، 100% خلفية داكنة)</translation>
+        <translation locale="fa">تیرگی لایه نیمه‌شفاف پشت صفحه‌کلید را تنظیم می‌کند (0% کاملاً شفاف، 100% تیره و متراکم)</translation>
+        <translation locale="hi">कीबोर्ड के पीछे पारभासी परत की गहराई (0% बिल्कुल साफ, 100% गहरा)</translation>
+        <translation locale="zh">控制键盘背后半透明衬底的深浅（0% 完全透明，100% 浓厚烟熏底色）</translation>
+        <translation locale="ja">キーボード背面の半透明下地の濃さを調整します（0%で完全透明、100%で濃いスモーク）</translation>
+        <translation locale="ko">키보드 뒤 반투명 배경 틴트의 농도를 조절합니다 (0% 완전 투명, 100% 진한 스모크)</translation>
+        <translation locale="id">Mengatur kepekatan lapisan tembus pandang di belakang keyboard (0% bening, 100% pekat)</translation>
+        <translation locale="vi">Điều chỉnh độ tối lớp nền mờ phía sau bàn phím (0% trong suốt, 100% đậm)</translation>
+        <translation locale="nl">Regelt de donkerte van de doorschijnende laag achter het toetsenbord (0% helder, 100% dicht)</translation>
+        <translation locale="sw">Hudhibiti giza la mandharinyuma nyuma ya kibodi (0% angavu, 100% nzito)</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_translate_glow_title">
+        <translation locale="en">Iridescent Translate glow</translation>
+        <translation locale="ru">Перелив в переводчике</translation>
+        <translation locale="uk">Перелив у перекладачі</translation>
+        <translation locale="es">Brillo iridiscente en Traductor</translation>
+        <translation locale="pt">Brilho iridescente no Tradutor</translation>
+        <translation locale="de">Schimmernder Übersetzer-Rand</translation>
+        <translation locale="fr">Lueur irisée dans Traduction</translation>
+        <translation locale="it">Bagliore iridescente in Traduttore</translation>
+        <translation locale="pl">Tęczowa poświata tłumacza</translation>
+        <translation locale="tr">Çeviride yanardöner parıltı</translation>
+        <translation locale="ar">توهج قزحي في المترجم</translation>
+        <translation locale="fa">درخشش رنگین‌کمانی در مترجم</translation>
+        <translation locale="hi">अनुवाद में इंद्रधनुषी चमक</translation>
+        <translation locale="zh">翻译流光边框</translation>
+        <translation locale="ja">翻訳の虹色グロー</translation>
+        <translation locale="ko">번역기 무지개 테두리</translation>
+        <translation locale="id">Kilau warna-warni Terjemahan</translation>
+        <translation locale="vi">Viền phát sáng khi dịch</translation>
+        <translation locale="nl">Iriderende gloed in Vertalen</translation>
+        <translation locale="sw">Mng’ao wa upinde kwenye Tafsiri</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_translate_glow_summary">
+        <translation locale="en">Animated rainbow glass border around the keyboard and Translate input box when Translate is open (Android 13+)</translation>
+        <translation locale="ru">Анимированная переливающаяся рамка по краям клавиатуры и поля ввода, когда открыт встроенный переводчик (Android 13+)</translation>
+        <translation locale="uk">Анімована переливчаста рамка по краях клавіатури та поля введення, коли відкрито перекладач (Android 13+)</translation>
+        <translation locale="es">Borde arcoíris animado alrededor del teclado y el cuadro de texto cuando el Traductor está abierto (Android 13+)</translation>
+        <translation locale="pt">Borda arco-íris animada ao redor do teclado e da caixa de texto quando o Tradutor está aberto (Android 13+)</translation>
+        <translation locale="de">Animierter Regenbogen-Glasrand um Tastatur und Eingabefeld bei geöffnetem Übersetzer (Android 13+)</translation>
+        <translation locale="fr">Bordure arc-en-ciel animée autour du clavier et du champ de saisie quand Traduction est ouvert (Android 13+)</translation>
+        <translation locale="it">Bordo arcobaleno animato attorno a tastiera e campo di testo quando il Traduttore è aperto (Android 13+)</translation>
+        <translation locale="pl">Animowana tęczowa ramka wokół klawiatury i pola tekstu, gdy otwarty jest Tłumacz (Android 13+)</translation>
+        <translation locale="tr">Çeviri açıkken klavye ve giriş kutusu etrafında hareketli gökkuşağı cam çerçeve (Android 13+)</translation>
+        <translation locale="ar">إطار قوس قزح متحرك حول لوحة المفاتيح وحقل الإدخال عند فتح المترجم (Android 13+)</translation>
+        <translation locale="fa">حاشیه رنگین‌کمانی متحرک دور صفحه‌کلید و کادر ورودی هنگام باز بودن مترجم (Android 13+)</translation>
+        <translation locale="hi">अनुवाद खुला होने पर कीबोर्ड और इनपुट बॉक्स के चारों ओर एनिमेटेड इंद्रधनुषी बॉर्डर (Android 13+)</translation>
+        <translation locale="zh">打开翻译时在键盘和输入框周围显示动态彩虹玻璃流光边框（Android 13+）</translation>
+        <translation locale="ja">翻訳を開いている間、キーボードと入力欄の周囲にアニメーションする虹色ガラス枠を表示します（Android 13+）</translation>
+        <translation locale="ko">번역기가 열려 있을 때 키보드와 입력창 주위에 움직이는 무지개 유리 테두리를 표시합니다 (Android 13+)</translation>
+        <translation locale="id">Bingkai kaca pelangi animasi di sekitar keyboard dan kotak input saat Terjemahan terbuka (Android 13+)</translation>
+        <translation locale="vi">Viền kính cầu vồng động quanh bàn phím và ô nhập khi mở Dịch (Android 13+)</translation>
+        <translation locale="nl">Geanimeerde regenboogrand rond toetsenbord en invoervak wanneer Vertalen open is (Android 13+)</translation>
+        <translation locale="sw">Mpaka wa kioo wa upinde unaosonga kuzunguka kibodi na kisanduku cha Tafsiri (Android 13+)</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_reset_title">
+        <translation locale="en">Reset all values to defaults</translation>
+        <translation locale="ru">Сбросить все значения по умолчанию</translation>
+        <translation locale="uk">Скинути всі значення за замовчуванням</translation>
+        <translation locale="es">Restablecer todos los valores predeterminados</translation>
+        <translation locale="pt">Redefinir todos os valores para o padrão</translation>
+        <translation locale="de">Alle Werte auf Standard zurücksetzen</translation>
+        <translation locale="fr">Réinitialiser toutes les valeurs par défaut</translation>
+        <translation locale="it">Ripristina tutti i valori predefiniti</translation>
+        <translation locale="pl">Przywróć wszystkie wartości domyślne</translation>
+        <translation locale="tr">Tüm değerleri varsayılana sıfırla</translation>
+        <translation locale="ar">إعادة تعيين جميع القيم إلى الافتراضية</translation>
+        <translation locale="fa">بازنشانی همه مقادیر به پیش‌فرض</translation>
+        <translation locale="hi">सभी मान डिफ़ॉल्ट पर रीसेट करें</translation>
+        <translation locale="zh">将所有参数恢复默认值</translation>
+        <translation locale="ja">すべての設定を初期値に戻す</translation>
+        <translation locale="ko">모든 값을 기본값으로 재설정</translation>
+        <translation locale="id">Atur ulang semua nilai ke default</translation>
+        <translation locale="vi">Đặt lại tất cả về mặc định</translation>
+        <translation locale="nl">Alle waarden terugzetten naar standaard</translation>
+        <translation locale="sw">Weka upya thamani zote za chaguo-msingi</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_reset_summary">
+        <translation locale="en">Restore recommended sliders and toggles for Liquid Glass Keys</translation>
+        <translation locale="ru">Вернёт все ползунки и переключатели Жидкого стекла к сбалансированным значениям по умолчанию</translation>
+        <translation locale="uk">Поверне всі повзунки та перемикачі Рідкого скла до збалансованих значень за замовчуванням</translation>
+        <translation locale="es">Restaura los controles deslizantes e interruptores recomendados de Cristal líquido</translation>
+        <translation locale="pt">Restaura os controles deslizantes e seletores recomendados do Vidro líquido</translation>
+        <translation locale="de">Stellt empfohlene Regler und Schalter für Liquid Glass wieder her</translation>
+        <translation locale="fr">Restaure les curseurs et options recommandés pour Liquid Glass</translation>
+        <translation locale="it">Ripristina cursori e interruttori consigliati per Liquid Glass</translation>
+        <translation locale="pl">Przywraca zalecane suwaki i przełączniki Płynnego szkła</translation>
+        <translation locale="tr">Sıvı Cam için önerilen kaydırıcı ve anahtarları geri yükler</translation>
+        <translation locale="ar">يستعيد أشرطة التمرير والمفاتيح الموصى بها للزجاج السائل</translation>
+        <translation locale="fa">اسلایدرها و کلیدهای پیشنهادی شیشه مایع را بازمی‌گرداند</translation>
+        <translation locale="hi">लिक्विड ग्लास के लिए अनुशंसित स्लाइडर और टॉगल पुनर्स्थापित करता है</translation>
+        <translation locale="zh">恢复液态玻璃推荐的滑块与开关默认值</translation>
+        <translation locale="ja">Liquid Glass の推奨スライダーとトグルを初期値に戻します</translation>
+        <translation locale="ko">리퀴드 글래스의 권장 슬라이더 및 토글을 기본값으로 복원합니다</translation>
+        <translation locale="id">Mengembalikan penggeser dan sakelar Liquid Glass yang direkomendasikan</translation>
+        <translation locale="vi">Khôi phục thanh trượt và công tắc khuyên dùng cho Liquid Glass</translation>
+        <translation locale="nl">Herstelt aanbevolen schuifregelaars en schakelaars voor Liquid Glass</translation>
+        <translation locale="sw">Hurejesha vitelezi na swichi zinazopendekezwa za Liquid Glass</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_reset_done">
+        <translation locale="en">Liquid Glass settings reset to defaults</translation>
+        <translation locale="ru">Настройки Жидкого стекла сброшены по умолчанию</translation>
+        <translation locale="uk">Налаштування Рідкого скла скинуто за замовчуванням</translation>
+        <translation locale="es">Ajustes de Cristal líquido restablecidos</translation>
+        <translation locale="pt">Configurações de Vidro líquido redefinidas</translation>
+        <translation locale="de">Liquid Glass-Einstellungen zurückgesetzt</translation>
+        <translation locale="fr">Paramètres Liquid Glass réinitialisés</translation>
+        <translation locale="it">Impostazioni Liquid Glass ripristinate</translation>
+        <translation locale="pl">Przywrócono domyślne ustawienia Płynnego szkła</translation>
+        <translation locale="tr">Sıvı Cam ayarları varsayılana sıfırlandı</translation>
+        <translation locale="ar">تمت إعادة تعيين إعدادات الزجاج السائل</translation>
+        <translation locale="fa">تنظیمات شیشه مایع به پیش‌فرض بازگشت</translation>
+        <translation locale="hi">लिक्विड ग्लास सेटिंग्स डिफ़ॉल्ट पर रीसेट हो गईं</translation>
+        <translation locale="zh">液态玻璃设置已恢复默认值</translation>
+        <translation locale="ja">Liquid Glass の設定を初期値に戻しました</translation>
+        <translation locale="ko">리퀴드 글래스 설정이 기본값으로 초기화되었습니다</translation>
+        <translation locale="id">Pengaturan Liquid Glass dikembalikan ke default</translation>
+        <translation locale="vi">Đã đặt lại cài đặt Liquid Glass về mặc định</translation>
+        <translation locale="nl">Liquid Glass-instellingen teruggezet</translation>
+        <translation locale="sw">Mipangilio ya Liquid Glass imewekwa upya</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_warning_badge">
+        <translation locale="en">Experimental</translation>
+        <translation locale="ru">Экспериментально</translation>
+        <translation locale="uk">Експериментально</translation>
+        <translation locale="es">Experimental</translation>
+        <translation locale="pt">Experimental</translation>
+        <translation locale="de">Experimentell</translation>
+        <translation locale="fr">Expérimental</translation>
+        <translation locale="it">Sperimentale</translation>
+        <translation locale="pl">Eksperymentalne</translation>
+        <translation locale="tr">Deneysel</translation>
+        <translation locale="ar">تجريبي</translation>
+        <translation locale="fa">آزمایشی</translation>
+        <translation locale="hi">प्रयोगात्मक</translation>
+        <translation locale="zh">实验性功能</translation>
+        <translation locale="ja">実験的機能</translation>
+        <translation locale="ko">실험적 기능</translation>
+        <translation locale="id">Eksperimental</translation>
+        <translation locale="vi">Thử nghiệm</translation>
+        <translation locale="nl">Experimenteel</translation>
+        <translation locale="sw">Majaribio</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_warning_compat_title">
+        <translation locale="en">Effects disabled by Liquid Glass</translation>
+        <translation locale="ru">Какие эффекты отключает Жидкое стекло</translation>
+        <translation locale="uk">Які ефекти вимикає Рідке скло</translation>
+        <translation locale="es">Efectos desactivados por Cristal líquido</translation>
+        <translation locale="pt">Efeitos desativados pelo Vidro líquido</translation>
+        <translation locale="de">Durch Liquid Glass deaktivierte Effekte</translation>
+        <translation locale="fr">Effets désactivés par Liquid Glass</translation>
+        <translation locale="it">Effetti disattivati da Liquid Glass</translation>
+        <translation locale="pl">Efekty wyłączane przez Płynne szkło</translation>
+        <translation locale="tr">Sıvı Cam tarafından kapatılan efektler</translation>
+        <translation locale="ar">التأثيرات التي يعطلها الزجاج السائل</translation>
+        <translation locale="fa">جلوه‌هایی که شیشه مایع غیرفعال می‌کند</translation>
+        <translation locale="hi">लिक्विड ग्लास द्वारा बंद किए गए प्रभाव</translation>
+        <translation locale="zh">液态玻璃会关闭以下冲突效果</translation>
+        <translation locale="ja">Liquid Glass が自動でオフにする効果</translation>
+        <translation locale="ko">리퀴드 글래스가 비활성화하는 효과</translation>
+        <translation locale="id">Efek yang dinonaktifkan oleh Liquid Glass</translation>
+        <translation locale="vi">Các hiệu ứng bị tắt bởi Liquid Glass</translation>
+        <translation locale="nl">Effecten uitgeschakeld door Liquid Glass</translation>
+        <translation locale="sw">Athari zinazozimwa na Liquid Glass</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_warning_compat_body">
+        <translation locale="en">• Frosted Glass (Liquid Glass uses its own independent blur &amp; backdrop sliders)
+• AMOLED Black (opaque black background hides glass keys)
+• Key Press Effects visuals (splash, ripple, border glow, popups)
+• Toolbar Round Chips (customizable glass pills replace round chips)
+
+Compatible and stays active: Custom Key Sounds, Smooth Suggestions, Text Shortcuts, and Clipboard cards.</translation>
+        <translation locale="ru">• Матовое стекло (у Жидкого стекла теперь собственные ползунки размытия и подложки)
+• AMOLED Black (сплошной чёрный фон перекрывает прозрачность стекла)
+• Визуальные эффекты нажатия клавиш (всплески, волны, подсветка границ)
+• Круглые чипы панели инструментов (заменяются на стеклянные капсулы)
+
+Продолжают работать без конфликтов: свои звуки клавиш, плавные подсказки, текстовые сокращения и карточки буфера обмена.</translation>
+        <translation locale="uk">• Матове скло (Рідке скло має власні повзунки розмиття і підкладки)
+• AMOLED Black (суцільний чорний фон перекриває прозорість)
+• Візуальні ефекти натискання клавіш
+• Круглі чипи панелі інструментів
+
+Продовжують працювати: власні звуки клавіш, плавні підказки, текстові скорочення та буфер обміну.</translation>
+        <translation locale="es">• Cristal esmerilado (usa sus propios controles de desenfoque y fondo)
+• AMOLED Black (oculta el cristal)
+• Efectos visuales de pulsación de teclas
+• Chips redondos de la barra de herramientas
+
+Siguen activos: sonidos personalizados, sugerencias fluidas y atajos de texto.</translation>
+        <translation locale="pt">• Vidro fosco (usa controles próprios de desfoque e fundo)
+• AMOLED Black (oculta a transparência)
+• Efeitos visuais de toque nas teclas
+• Chips redondos da barra de ferramentas
+
+Continuam ativos: sons personalizados, sugestões suaves e atajos de texto.</translation>
+        <translation locale="de">• Milchglas (eigene Unschärfe- und Hintergrundregler)
+• AMOLED Black (verdeckt das Glas)
+• Visuelle Tastendruck-Effekte
+• Runde Leisten-Chips
+
+Bleiben aktiv: Eigene Tastentöne, flüssige Vorschläge und Textkürzel.</translation>
+        <translation locale="fr">• Verre dépoli (utilise ses propres réglages de flou et de fond)
+• AMOLED Black (masque la transparence)
+• Effets visuels de frappe
+• Puces rondes de la barre d’outils
+
+Restent actifs : sons personnalisés, suggestions fluides et raccourcis texte.</translation>
+        <translation locale="it">• Vetro smerigliato (usa controlli propri di sfocatura e sfondo)
+• AMOLED Black (copre la trasparenza)
+• Effetti visivi di pressione dei tasti
+• Chip rotondi della barra degli strumenti
+
+Restano attivi: suoni personalizzati, suggerimenti fluidi e scorciatoie.</translation>
+        <translation locale="pl">• Matowe szkło (własne suwaki rozmycia i tła)
+• AMOLED Black (zasłania szkło)
+• Wizualne efekty naciśnięcia klawiszy
+• Okrągłe żetony paska narzędzi
+
+Nadal działają: własne dźwięki klawiszy, płynne podpowiedzi i skróty tekstowe.</translation>
+        <translation locale="tr">• Buzlu Cam (kendi bulanıklık ve arka plan ayarlarını kullanır)
+• AMOLED Black (camı gizler)
+• Görsel tuş basma efektleri
+• Yuvarlak araç çubuğu çipleri
+
+Aktif kalır: Özel tuş sesleri, akıcı öneriler ve metin kısayolları.</translation>
+        <translation locale="ar">• الزجاج المصنفر (يستخدم إعدادات تمويه وخلفية مستقلة)
+• AMOLED Black (يحجب شفافية الزجاج)
+• التأثيرات البصرية للضغط
+• الرقائق الدائرية لشريط الأدوات
+
+تبقى نشطة: أصوات المفاتيح المخصصة والاقتراحات السلسة واختصارات النص.</translation>
+        <translation locale="fa">• شیشه مات (تنظیمات تاری و پس‌زمینه مستقل دارد)
+• AMOLED Black (شفافیت شیشه را می‌پوشاند)
+• جلوه‌های بصری فشار کلید
+• چیپ‌های گرد نوار ابزار
+
+فعال می‌مانند: صداهای سفارشی، پیشنهادهای روان و میانبرهای متنی.</translation>
+        <translation locale="hi">• फ़्रॉस्टेड ग्लास (अपना स्वतंत्र ब्लर और बैकड्रॉप नियंत्रण)
+• AMOLED Black (कांच की पारदर्शिता छिपाता है)
+• विज़ुअल की-प्रेस प्रभाव
+• टूलबार राउंड चिप्स
+
+सक्रिय रहते हैं: कस्टम की ध्वनि, स्मूथ सुझाव और टेक्स्ट शॉर्टकट।</translation>
+        <translation locale="zh">• 毛玻璃（液态玻璃使用独立的模糊和背景浓度滑块）
+• AMOLED 纯黑（纯黑背景会遮挡玻璃效果）
+• 按键按压视觉特效
+• 工具栏圆形气泡
+
+保持兼容：自定义按键音、流畅候选词与文本快捷短语。</translation>
+        <translation locale="ja">• すりガラス（独自のぼかし・背景濃さスライダーを使用）
+• AMOLED Black（黒背景がガラスを覆います）
+• キー押下の視覚エフェクト
+• ツールバー丸チップ
+
+そのまま有効: カスタムキー音、スムーズ候補、テキストショートカット。</translation>
+        <translation locale="ko">• 반투명 유리 (자체 흐림 및 배경 농도 슬라이더 사용)
+• AMOLED Black (검은 배경이 유리를 가림)
+• 시각적 키 누름 효과
+• 도구 모음 원형 칩
+
+유지됨: 사용자 지정 키 소리, 부드러운 추천, 텍스트 단축키.</translation>
+        <translation locale="id">• Kaca Buram (memakai penggeser buram dan latar sendiri)
+• AMOLED Black (menutupi transparansi kaca)
+• Efek visual tekan tombol
+• Chip bulat bilah alat
+
+Tetap aktif: Suara tombol kustom, saran halus, dan pintasan teks.</translation>
+        <translation locale="vi">• Kính mờ (dùng thanh trượt làm mờ và nền riêng)
+• AMOLED Black (che mất độ trong suốt của kính)
+• Hiệu ứng hình ảnh nhấn phím
+• Chip tròn thanh công cụ
+
+Vẫn hoạt động: Âm thanh phím tùy chỉnh, gợi ý mượt và phím tắt văn bản.</translation>
+        <translation locale="nl">• Matglas (gebruikt eigen vervagings- en achtergrondregelaars)
+• AMOLED Black (verbergt transparant glas)
+• Visuele toetseffecten
+• Ronde werkbalkchips
+
+Blijven actief: Aangepaste toetsgeluiden, vloeiende suggesties en tekstsnelkoppelingen.</translation>
+        <translation locale="sw">• Kioo chenye ukungu (hutumia vitelezi vyake huru)
+• AMOLED Black (huficha uwazi wa kioo)
+• Athari za kuona za kubonyeza
+• Chipu za duara za upau
+
+Huendelea kufanya kazi: Sauti maalum, mapendekezo laini na mikato ya maandishi.</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_warning_battery_title">
+        <translation locale="en">Experimental feature &amp; battery</translation>
+        <translation locale="ru">Экспериментальная функция и заряд</translation>
+        <translation locale="uk">Експериментальна функція та заряд</translation>
+        <translation locale="es">Función experimental y batería</translation>
+        <translation locale="pt">Recurso experimental e bateria</translation>
+        <translation locale="de">Experimentelle Funktion &amp; Akku</translation>
+        <translation locale="fr">Fonction expérimentale et batterie</translation>
+        <translation locale="it">Funzione sperimentale e batteria</translation>
+        <translation locale="pl">Funkcja eksperymentalna i bateria</translation>
+        <translation locale="tr">Deneysel özellik ve pil</translation>
+        <translation locale="ar">ميزة تجريبية والبطارية</translation>
+        <translation locale="fa">قابلیت آزمایشی و باتری</translation>
+        <translation locale="hi">प्रयोगात्मक सुविधा और बैटरी</translation>
+        <translation locale="zh">实验性功能与耗电说明</translation>
+        <translation locale="ja">実験的機能とバッテリー</translation>
+        <translation locale="ko">실험적 기능 및 배터리</translation>
+        <translation locale="id">Fitur eksperimental &amp; baterai</translation>
+        <translation locale="vi">Tính năng thử nghiệm &amp; pin</translation>
+        <translation locale="nl">Experimentele functie &amp; batterij</translation>
+        <translation locale="sw">Kipengele cha majaribio na betri</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_warning_battery_body">
+        <translation locale="en">Liquid Glass is an experimental GPU shader feature. Because it renders real-time refraction, live background blur, tilt highlights, and spring animations, it can cause minor visual glitches in rare views and consume slightly more battery.</translation>
+        <translation locale="ru">Жидкое стекло является экспериментальной функцией на базе GPU-шейдеров. Из-за живого размытия фона, оптической линзы, датчика наклона и анимаций в отдельных редких окнах возможны мелкие графические артефакты, а расход аккумулятора может быть чуть выше обычного.</translation>
+        <translation locale="uk">Рідке скло є експериментальною функцією на базі GPU-шейдерів. Через живе розмиття фону, оптичну лінзу та анімації в окремих вікнах можливі дрібні артефакти, а витрата батареї може бути трохи вищою.</translation>
+        <translation locale="es">Cristal líquido es una función experimental con shaders de GPU. El desenfoque en vivo, la refracción y las animaciones pueden causar pequeños fallos visuales y consumir un poco más de batería.</translation>
+        <translation locale="pt">Vidro líquido é um recurso experimental com shaders de GPU. O desfoque ao vivo, refração e animações podem causar pequenos artefatos visuais e consumir um pouco mais de bateria.</translation>
+        <translation locale="de">Liquid Glass ist eine experimentelle GPU-Shader-Funktion. Live-Unschärfe, Lichtbrechung und Animationen können vereinzelt kleine Darstellungsfehler verursachen und etwas mehr Akku verbrauchen.</translation>
+        <translation locale="fr">Liquid Glass est une fonction expérimentale basée sur des shaders GPU. Le flou en direct, la réfraction et les animations peuvent causer de légers artefacts visuels et consommer un peu plus de batterie.</translation>
+        <translation locale="it">Liquid Glass è una funzione sperimentale basata su shader GPU. Sfocatura live, rifrazione e animazioni possono causare lievi artefatti visivi e consumare un po’ più di batteria.</translation>
+        <translation locale="pl">Płynne szkło to eksperymentalna funkcja shaderów GPU. Rozmycie na żywo, załamanie i animacje mogą powodować drobne artefakty oraz nieco wyższe zużycie baterii.</translation>
+        <translation locale="tr">Sıvı Cam deneysel bir GPU gölgelendirici özelliğidir. Canlı bulanıklık, kırılma ve animasyonlar nadir ekranlarda küçük görsel hatalara yol açabilir ve biraz daha fazla pil tüketebilir.</translation>
+        <translation locale="ar">الزجاج السائل ميزة تجريبية تعتمد على مظللات GPU، وقد تسبب خللا بصريا طفيفا في بعض النوافذ وتستهلك قدرا أعلى قليلا من البطارية.</translation>
+        <translation locale="fa">شیشه مایع یک قابلیت آزمایشی مبتنی بر شیدرهای GPU است و می‌تواند خطاهای بصری جزئی و مصرف باتری کمی بیشتر ایجاد کند.</translation>
+        <translation locale="hi">लिक्विड ग्लास एक प्रयोगात्मक GPU शेडर सुविधा है। लाइव ब्लर और एनिमेशन से कभी-कभी हल्के ग्राफिक ग्लिच हो सकते हैं और बैटरी थोड़ी अधिक खर्च हो सकती है।</translation>
+        <translation locale="zh">液态玻璃属于实验性 GPU 着色器功能，实时模糊、折射和动画可能在少数界面出现轻微画面瑕疵，并略微增加耗电。</translation>
+        <translation locale="ja">Liquid Glass は実験的な GPU シェーダー機能です。リアルタイムぼかしや屈折・アニメーションにより、一部の画面で軽微な表示乱れやバッテリー消費のわずかな増加が起こる場合があります。</translation>
+        <translation locale="ko">리퀴드 글래스는 실험적인 GPU 셰이더 기능으로, 실시간 흐림과 굴절 애니메이션으로 인해 일부 화면에서 작은 그래픽 오류나 약간의 배터리 소모 증가가 발생할 수 있습니다.</translation>
+        <translation locale="id">Liquid Glass adalah fitur shader GPU eksperimental yang dapat menyebabkan gangguan visual ringan dan konsumsi baterai sedikit lebih tinggi.</translation>
+        <translation locale="vi">Liquid Glass là tính năng shader GPU thử nghiệm, có thể gây lỗi hiển thị nhỏ ở vài màn hình và tiêu thụ pin nhiều hơn một chút.</translation>
+        <translation locale="nl">Liquid Glass is een experimentele GPU-shaderfunctie en kan soms kleine visuele foutjes geven en iets meer batterij verbruiken.</translation>
+        <translation locale="sw">Liquid Glass ni kipengele cha majaribio cha GPU ambacho kinaweza kusababisha hitilafu ndogo za picha na kutumia betri zaidi kidogo.</translation>
+    </string>
+    <string name="gboard_patches_liquid_glass_warning_ack">
+        <translation locale="en">Okay, got it</translation>
+        <translation locale="ru">Окей, я понял</translation>
+        <translation locale="uk">Окей, я зрозумів</translation>
+        <translation locale="es">Vale, entendido</translation>
+        <translation locale="pt">Ok, entendi</translation>
+        <translation locale="de">Okay, verstanden</translation>
+        <translation locale="fr">D’accord, j’ai compris</translation>
+        <translation locale="it">Ok, ho capito</translation>
+        <translation locale="pl">OK, rozumiem</translation>
+        <translation locale="tr">Tamam, anladım</translation>
+        <translation locale="ar">حسنا، فهمت</translation>
+        <translation locale="fa">باشه، متوجه شدم</translation>
+        <translation locale="hi">ठीक है, समझ गया</translation>
+        <translation locale="zh">好的，我明白了</translation>
+        <translation locale="ja">OK、理解しました</translation>
+        <translation locale="ko">확인, 이해했습니다</translation>
+        <translation locale="id">Oke, saya mengerti</translation>
+        <translation locale="vi">OK, tôi đã hiểu</translation>
+        <translation locale="nl">Oké, begrepen</translation>
+        <translation locale="sw">Sawa, nimeelewa</translation>
     </string>
     <string name="gboard_patches_long_press_quick_actions_all_layouts_title">
         <translation locale="en">Work in all layouts</translation>

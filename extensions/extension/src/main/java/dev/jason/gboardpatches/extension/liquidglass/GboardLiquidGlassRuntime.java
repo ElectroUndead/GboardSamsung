@@ -13,7 +13,11 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
+import android.content.res.ColorStateList;
+import android.os.Build;
 import android.os.SystemClock;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.text.Layout;
 import android.text.TextUtils;
 import android.util.SparseArray;
@@ -23,6 +27,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -54,12 +59,13 @@ public final class GboardLiquidGlassRuntime {
     private static final String MENU_ENTRY_ICON_TAG = ".access-point-entry-menu-icon";
     private static final String SIDE_FRAME_TAG = ".side-frame-button";
 
-    private static final long CONFIG_CACHE_TTL_MS = 400L;
+    private static final long CONFIG_CACHE_TTL_MS = 120L;
 
     private static final Map<View, Drawable> SAVED_ORIGINAL_BACKGROUNDS = new WeakHashMap<>();
     private static final Map<View, Drawable> SAVED_ORIGINAL_FOREGROUNDS = new WeakHashMap<>();
     private static final Map<ImageView, Drawable> SAVED_ORIGINAL_IMAGE_DRAWABLES = new WeakHashMap<>();
     private static final Map<View, HintSig> SAVED_HINT_SIGS = new WeakHashMap<>();
+    private static final Map<TextView, ColorStateList> SAVED_HINT_COLORS = new WeakHashMap<>();
     private static final Map<View, Boolean> TRACKED_SOFT_KEYS = new WeakHashMap<>();
     private static final Map<View, RootWatcher> WATCHED_ROOTS = new WeakHashMap<>();
 
@@ -69,7 +75,10 @@ public final class GboardLiquidGlassRuntime {
     }
 
     private static final SparseArray<View> DOWN_KEYS = new SparseArray<>();
+    private static final SparseArray<float[]> DOWN_META = new SparseArray<>();
     private static View activeTouchRoot;
+    private static Vibrator cachedVibrator;
+    private static Boolean cachedPrimitivesReady;
 
     public static void onWindowTouch(Object imsObj, MotionEvent ev) {
         if (ev == null) return;
@@ -122,21 +131,24 @@ public final class GboardLiquidGlassRuntime {
                     GboardLiquidGlassGoo.up(prev);
                 }
                 DOWN_KEYS.put(id, k);
-                if (k != null && cfg.jellyEnabled) {
+                DOWN_META.put(id, new float[]{ev.getX(idx), ev.getY(idx), SystemClock.uptimeMillis()});
+                if (k != null && cfg.jellyEnabled && !isNoGooKey(k)) {
                     GboardLiquidGlassGoo.down(root, k, rx, ry, cfg.lensEnabled, dispFactor,
                             refractionFactor, squishFactor);
                 }
             } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
                 View k = DOWN_KEYS.get(id);
+                float[] meta = DOWN_META.get(id);
+                DOWN_KEYS.remove(id);
+                DOWN_META.remove(id);
                 if (k != null) {
-                    if (cfg.jellyEnabled) {
+                    if (cfg.jellyEnabled && !isNoGooKey(k)) {
                         GboardLiquidGlassGoo.up(k);
                     }
-                    if (cfg.releaseClick) {
+                    if (cfg.releaseClick && isCleanTapRelease(root, ev, idx, meta)) {
                         performReleaseClick(k);
                     }
                 }
-                DOWN_KEYS.remove(id);
             } else if (action == MotionEvent.ACTION_MOVE) {
                 if (cfg.jellyEnabled) {
                     View touchRoot = activeTouchRoot != null && activeTouchRoot.isAttachedToWindow()
@@ -161,13 +173,53 @@ public final class GboardLiquidGlassRuntime {
                     }
                 }
                 DOWN_KEYS.clear();
+                DOWN_META.clear();
             }
         } catch (Throwable ignored) {
         }
     }
 
+    private static boolean isCleanTapRelease(View root, MotionEvent ev, int idx, float[] meta) {
+        if (meta == null) return true;
+        long held = SystemClock.uptimeMillis() - (long) meta[2];
+        if (held > 450L) return false;
+        float dx = ev.getX(idx) - meta[0];
+        float dy = ev.getY(idx) - meta[1];
+        float slop = 24f * root.getResources().getDisplayMetrics().density;
+        return (dx * dx + dy * dy) <= (slop * slop);
+    }
+
     private static void performReleaseClick(View key) {
         try {
+            Context ctx = key.getContext();
+            if (ctx != null) {
+                if (cachedVibrator == null) {
+                    cachedVibrator = (Vibrator) ctx.getApplicationContext()
+                            .getSystemService(Context.VIBRATOR_SERVICE);
+                }
+                if (cachedVibrator != null && cachedVibrator.hasVibrator()) {
+                    if (Build.VERSION.SDK_INT >= 31) {
+                        if (cachedPrimitivesReady == null) {
+                            cachedPrimitivesReady = cachedVibrator.areAllPrimitivesSupported(
+                                    VibrationEffect.Composition.PRIMITIVE_TICK);
+                        }
+                        if (cachedPrimitivesReady) {
+                            VibrationEffect effect = VibrationEffect.startComposition()
+                                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, 0.62f)
+                                    .compose();
+                            cachedVibrator.vibrate(effect);
+                            return;
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        cachedVibrator.vibrate(
+                                VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK));
+                        return;
+                    }
+                    cachedVibrator.vibrate(VibrationEffect.createOneShot(8L, 120));
+                    return;
+                }
+            }
             key.performHapticFeedback(
                     HapticFeedbackConstants.CLOCK_TICK,
                     HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
@@ -200,7 +252,7 @@ public final class GboardLiquidGlassRuntime {
         for (View k : TRACKED_SOFT_KEYS.keySet()) {
             if (k == null || k.getRootView() != root || !k.isShown()
                     || k.getWidth() <= 0 || k.getHeight() <= 0
-                    || isExcludedContainer(k) || isCandidateKey(k)
+                    || isNoGooKey(k) || isCandidateKey(k)
                     || !(k.getBackground() instanceof GboardLiquidGlassKeyDrawable)) {
                 continue;
             }
@@ -249,30 +301,36 @@ public final class GboardLiquidGlassRuntime {
             boolean dark,
             boolean hintsOn,
             float stdKeyW) {
-        if (isExcludedContainer(softKeyView)) {
-            restoreSoftKey(softKeyView);
-            return;
-        }
-        boolean candidateKey = isCandidateKey(softKeyView);
+        boolean clipboardItem = isClipboardItem(softKeyView);
+        boolean accessPointItem = !clipboardItem && isAccessPointItem(softKeyView);
+        boolean candidateKey = !clipboardItem && !accessPointItem && isCandidateKey(softKeyView);
         Target target = candidateKey
                 ? new Target(softKeyView, false, true)
                 : resolveKeycapTarget(softKeyView, context);
         if (target == null) {
             return;
         }
+        float dp = softKeyView.getResources().getDisplayMetrics().density;
         Drawable currentBg = softKeyView.getBackground();
         if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
                 && existing.matches(dark, target.actionKey, target.pillShape)
                 && !hasPaintedForeground(softKeyView)
                 && !hasPaintedInnerFills(softKeyView, context)) {
             existing.updateConfig(
-                    cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
+                    cfg.edgePct, cfg.tintPct, cfg.dispPct,
+                    cfg.lensEnabled && !clipboardItem && !accessPointItem,
+                    cfg.jellyEnabled && !clipboardItem && !accessPointItem);
+            existing.updateFineTune(cfg.thicknessPct, cfg.depthPct);
             existing.setHintsOn(hintsOn);
-            if (candidateKey) {
+            if (clipboardItem) {
+                existing.setPanelMode(14f * dp);
+            } else if (accessPointItem) {
+                existing.setAccessPointItemMode(14f * dp);
+            } else if (candidateKey) {
                 reconcileCandidatePill(softKeyView, existing);
             } else {
                 applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
-                placeHintsIfNeeded(softKeyView, existing, target, hintsOn);
+                placeHintsIfNeeded(softKeyView, existing, target, hintsOn, dark);
             }
             GboardLiquidGlassShader.trackKey(softKeyView);
             return;
@@ -299,16 +357,22 @@ public final class GboardLiquidGlassRuntime {
             }
             drawable = new GboardLiquidGlassKeyDrawable(
                     softKeyView, softKeyView, dark, target.actionKey, target.pillShape,
-                    cfg.edgePct, cfg.tintPct, cfg.dispPct, cfg.lensEnabled, cfg.jellyEnabled);
+                    cfg.edgePct, cfg.tintPct, cfg.dispPct,
+                    cfg.lensEnabled && !clipboardItem && !accessPointItem,
+                    cfg.jellyEnabled && !clipboardItem && !accessPointItem);
             softKeyView.setBackground(drawable);
         }
         drawable.updateFineTune(cfg.thicknessPct, cfg.depthPct);
         drawable.setHintsOn(hintsOn);
-        if (candidateKey) {
+        if (clipboardItem) {
+            drawable.setPanelMode(14f * dp);
+        } else if (accessPointItem) {
+            drawable.setAccessPointItemMode(14f * dp);
+        } else if (candidateKey) {
             reconcileCandidatePill(softKeyView, drawable);
         } else {
             applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
-            placeHintsIfNeeded(softKeyView, drawable, target, hintsOn);
+            placeHintsIfNeeded(softKeyView, drawable, target, hintsOn, dark);
         }
         GboardLiquidGlassShader.trackKey(softKeyView);
     }
@@ -351,7 +415,8 @@ public final class GboardLiquidGlassRuntime {
             View softKeyView,
             GboardLiquidGlassKeyDrawable drawable,
             Target target,
-            boolean hintsOn) {
+            boolean hintsOn,
+            boolean dark) {
         if (target.pillShape || !(softKeyView instanceof ViewGroup group)) return;
         RectF cap = drawable.getCapRect();
         if (cap == null || cap.isEmpty()) return;
@@ -359,10 +424,10 @@ public final class GboardLiquidGlassRuntime {
         if (hintCurrent(softKeyView, cap, radius, hintsOn)) {
             return;
         }
-        placeHints(group, cap, radius, hintsOn);
+        placeHints(group, cap, radius, hintsOn, dark);
     }
 
-    private static void placeHints(ViewGroup key, RectF cap, float radius, boolean hintsOn) {
+    private static void placeHints(ViewGroup key, RectF cap, float radius, boolean hintsOn, boolean dark) {
         float dp = key.getResources().getDisplayMetrics().density;
         boolean pending = false;
         try {
@@ -370,8 +435,8 @@ public final class GboardLiquidGlassRuntime {
             ArrayList<View> all = new ArrayList<>();
             collectAll(key, all);
             Rect vr = new Rect();
-            float e = 3.2f * dp;
-            float gap = 1.0f * dp;
+            float e = 2.1f * dp;
+            float gap = 0.8f * dp;
             RectF letter = null;
             for (int i = 0; i < all.size(); i++) {
                 View v = all.get(i);
@@ -402,8 +467,8 @@ public final class GboardLiquidGlassRuntime {
                 float ay = (t0 + rr) - rr * 0.7071f + 1.2f * dp;
                 float bestDx = ax - ink.right;
                 float bestDy = ay - ink.top;
-                float scale = 0.75f;
-                float[] scales = {0.75f, 0.66f, 0.58f};
+                float scale = 1.0f;
+                float[] scales = {1.0f, 0.92f, 0.84f};
                 for (float sc : scales) {
                     scale = sc;
                     float bx0 = ax - (ink.right - ink.left) * sc;
@@ -426,6 +491,13 @@ public final class GboardLiquidGlassRuntime {
                 }
                 if (Math.abs(t.getTranslationY() - bestDy) > 0.5f) {
                     t.setTranslationY(bestDy);
+                }
+                int curColor = t.getCurrentTextColor();
+                int alpha = (curColor >>> 24) & 0xFF;
+                if (alpha < 0xCC) {
+                    SAVED_HINT_COLORS.putIfAbsent(t, t.getTextColors());
+                    int boosted = (dark ? 0xD8FFFFFF : 0xCC000000);
+                    t.setTextColor((boosted & 0xFF000000) | (curColor & 0x00FFFFFF));
                 }
             }
         } catch (Throwable ignored) {
@@ -699,6 +771,12 @@ public final class GboardLiquidGlassRuntime {
             view.setForeground(SAVED_ORIGINAL_FOREGROUNDS.remove(view));
         }
         if (view instanceof TextView tv) {
+            if (SAVED_HINT_COLORS.containsKey(tv)) {
+                ColorStateList origColor = SAVED_HINT_COLORS.remove(tv);
+                if (origColor != null) {
+                    tv.setTextColor(origColor);
+                }
+            }
             if (tv.getTranslationX() != 0f || tv.getTranslationY() != 0f) {
                 tv.setTranslationX(0f);
                 tv.setTranslationY(0f);
@@ -729,7 +807,19 @@ public final class GboardLiquidGlassRuntime {
     }
 
     private static boolean isExcludedContainer(View softKeyView) {
+        return false;
+    }
+
+    private static boolean isClipboardItem(View softKeyView) {
         return hasSemanticToken(softKeyView, CLIPBOARD_ITEM_TAG);
+    }
+
+    private static boolean isAccessPointItem(View softKeyView) {
+        return findTaggedChild(softKeyView, ACCESS_POINT_ITEM_BG_TAG, 4) != null;
+    }
+
+    private static boolean isNoGooKey(View softKeyView) {
+        return isClipboardItem(softKeyView) || isAccessPointItem(softKeyView);
     }
 
     private static boolean isCandidateKey(View softKeyView) {
@@ -1054,7 +1144,9 @@ public final class GboardLiquidGlassRuntime {
                         GboardLiquidGlassSettings.readJellyEnabled(prefs),
                         GboardLiquidGlassSettings.readTiltLightEnabled(prefs),
                         GboardLiquidGlassSettings.readReleaseClick(prefs),
+                        GboardLiquidGlassSettings.readTranslateGlow(prefs),
                         GboardLiquidGlassSettings.readFrost(prefs),
+                        GboardLiquidGlassSettings.readBackdropOpacity(prefs),
                         GboardLiquidGlassSettings.readThickness(prefs),
                         GboardLiquidGlassSettings.readDepth(prefs),
                         GboardLiquidGlassSettings.readRefraction(prefs),
@@ -1143,6 +1235,7 @@ public final class GboardLiquidGlassRuntime {
             GboardLiquidGlassGoo.cancel(v);
             detachObservers();
             GboardLiquidGlassShader.setTiltLightActive(v.getContext(), false);
+            GboardLiquidGlassAiGlow.update(v, false);
         }
 
         private void detachObservers() {
@@ -1209,6 +1302,7 @@ public final class GboardLiquidGlassRuntime {
                         GboardLiquidGlassGoo.cancel(root);
                         restoreAllInRoot(root);
                         GboardLiquidGlassShader.setTiltLightActive(context, false);
+                        GboardLiquidGlassAiGlow.update(root, false);
                     }
                     return;
                 }
@@ -1231,6 +1325,7 @@ public final class GboardLiquidGlassRuntime {
                 for (int i = 0; i < keys.size(); i++) {
                     reconcileSoftKey(keys.get(i), context, cfg, dark, hintsOn, stdKeyW);
                 }
+                updateTranslateGlow(root, cfg.translateGlow);
             } catch (Throwable ignored) {
             }
         }
@@ -1257,6 +1352,62 @@ public final class GboardLiquidGlassRuntime {
         }
     }
 
+    private static void updateTranslateGlow(View root, boolean enabled) {
+        if (!enabled) {
+            GboardLiquidGlassAiGlow.update(root, false);
+            clearTranslateFieldStrokes(root);
+            return;
+        }
+        boolean active = hasVisibleTranslateBar(root);
+        GboardLiquidGlassAiGlow.update(root, active);
+        if (!active) {
+            clearTranslateFieldStrokes(root);
+        }
+    }
+
+    private static boolean hasVisibleTranslateBar(View v) {
+        if (v == null || !v.isShown()) return false;
+        String cls = v.getClass().getName();
+        if (cls.endsWith("TranslateLanguageBar") || cls.contains("TranslateInput")) {
+            attachTranslateFieldStrokes(v.getParent() instanceof View p ? p : v);
+            return true;
+        }
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (hasVisibleTranslateBar(group.getChildAt(i))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void attachTranslateFieldStrokes(View v) {
+        if (v == null || !v.isShown()) return;
+        if (v instanceof EditText) {
+            GboardLiquidGlassAiGlow.attachFieldStroke(v);
+            return;
+        }
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                attachTranslateFieldStrokes(group.getChildAt(i));
+            }
+        }
+    }
+
+    private static void clearTranslateFieldStrokes(View v) {
+        if (v == null) return;
+        if (v instanceof EditText) {
+            GboardLiquidGlassAiGlow.clearFieldStroke(v);
+            return;
+        }
+        if (v instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                clearTranslateFieldStrokes(group.getChildAt(i));
+            }
+        }
+    }
+
     static final class ConfigSnapshot {
         static final ConfigSnapshot DISABLED = new ConfigSnapshot(
                 false,
@@ -1267,7 +1418,9 @@ public final class GboardLiquidGlassRuntime {
                 GboardLiquidGlassSettings.DEFAULT_JELLY_ENABLED,
                 GboardLiquidGlassSettings.DEFAULT_TILT_LIGHT_ENABLED,
                 GboardLiquidGlassSettings.DEFAULT_RELEASE_CLICK,
+                GboardLiquidGlassSettings.DEFAULT_TRANSLATE_GLOW,
                 GboardLiquidGlassSettings.DEFAULT_FROST,
+                GboardLiquidGlassSettings.DEFAULT_BACKDROP_OPACITY,
                 GboardLiquidGlassSettings.DEFAULT_THICKNESS,
                 GboardLiquidGlassSettings.DEFAULT_DEPTH,
                 GboardLiquidGlassSettings.DEFAULT_REFRACTION,
@@ -1281,7 +1434,9 @@ public final class GboardLiquidGlassRuntime {
         final boolean jellyEnabled;
         final boolean tiltLightEnabled;
         final boolean releaseClick;
+        final boolean translateGlow;
         final int frostPct;
+        final int backdropOpacityPct;
         final int thicknessPct;
         final int depthPct;
         final int refractionPct;
@@ -1296,7 +1451,9 @@ public final class GboardLiquidGlassRuntime {
                 boolean jellyEnabled,
                 boolean tiltLightEnabled,
                 boolean releaseClick,
+                boolean translateGlow,
                 int frostPct,
+                int backdropOpacityPct,
                 int thicknessPct,
                 int depthPct,
                 int refractionPct,
@@ -1309,7 +1466,9 @@ public final class GboardLiquidGlassRuntime {
             this.jellyEnabled = jellyEnabled;
             this.tiltLightEnabled = tiltLightEnabled;
             this.releaseClick = releaseClick;
+            this.translateGlow = translateGlow;
             this.frostPct = frostPct;
+            this.backdropOpacityPct = backdropOpacityPct;
             this.thicknessPct = thicknessPct;
             this.depthPct = depthPct;
             this.refractionPct = refractionPct;
