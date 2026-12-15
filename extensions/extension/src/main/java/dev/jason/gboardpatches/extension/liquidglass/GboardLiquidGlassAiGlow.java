@@ -146,17 +146,20 @@ final class GboardLiquidGlassAiGlow extends View {
     static void attachFieldStroke(View editText) {
         if (editText == null || Build.VERSION.SDK_INT < 33) return;
         float dp = editText.getResources().getDisplayMetrics().density;
-        View target = editText;
-        if (editText.getParent() instanceof ViewGroup parent
-                && parent.isShown()
-                && parent.getWidth() >= editText.getWidth()
-                && parent.getHeight() > 0
-                && parent.getHeight() <= editText.getHeight() + Math.round(32f * dp)
-                && parent.getBackground() != null) {
-            target = parent;
+        if (editText.getParent() instanceof View pf
+                && pf.isShown()
+                && pf.getWidth() <= editText.getWidth() + Math.round(48f * dp)
+                && pf.getHeight() <= editText.getHeight() + Math.round(48f * dp)) {
+            if (pf.getBackground() != null && !(pf.getBackground() instanceof GboardLiquidGlassKeyDrawable)) {
+                pf.setBackground(null);
+            }
+            if (pf.getForeground() != null && !(pf.getForeground() instanceof RainbowFieldStroke)) {
+                pf.setForeground(null);
+            }
         }
-        if (!(target.getForeground() instanceof RainbowFieldStroke)) {
-            target.setForeground(new RainbowFieldStroke(target, dp));
+        killFieldOutline(editText);
+        if (!(editText.getForeground() instanceof RainbowFieldStroke)) {
+            editText.setForeground(new RainbowFieldStroke(editText, dp));
         }
     }
 
@@ -171,36 +174,43 @@ final class GboardLiquidGlassAiGlow extends View {
         }
     }
 
+    private static void killFieldOutline(View v) {
+        if (v == null) return;
+        try {
+            for (Class<?> k = v.getClass();
+                 k != null && k != android.widget.EditText.class && k != android.widget.TextView.class;
+                 k = k.getSuperclass()) {
+                for (java.lang.reflect.Field f : k.getDeclaredFields()) {
+                    if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                    Class<?> ft = f.getType();
+                    if (ft != Paint.class && !Drawable.class.isAssignableFrom(ft)) continue;
+                    f.setAccessible(true);
+                    Object o = f.get(v);
+                    if (o instanceof Paint p) {
+                        p.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.DST));
+                    } else if (o instanceof Drawable d && !(d instanceof RainbowFieldStroke)) {
+                        d.setAlpha(0);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static Rect resolveKeyboardAreaRect(View root, View host) {
-        View target = findKeyboardBaseArea(root);
-        if (target == null || !target.isShown() || target.getWidth() <= 0 || target.getHeight() <= 0) {
-            target = root;
+        if (root == null || !root.isShown() || root.getWidth() <= 0 || root.getHeight() <= 0) {
+            return null;
         }
         int[] a = new int[2];
         int[] b = new int[2];
-        target.getLocationInWindow(a);
+        root.getLocationInWindow(a);
         host.getLocationInWindow(b);
         int left = Math.max(0, a[0] - b[0]);
         int top = Math.max(0, a[1] - b[1]);
-        int right = Math.min(host.getWidth(), left + target.getWidth());
+        int right = Math.min(host.getWidth(), left + root.getWidth());
         int bottom = host.getHeight();
         if (right <= left || bottom <= top) return null;
         return new Rect(left, top, right, bottom);
-    }
-
-    private static View findKeyboardBaseArea(View v) {
-        if (v == null) return null;
-        Object tag = v.getTag();
-        if (tag instanceof String s && s.contains(".keyboard-base-area")) {
-            return v;
-        }
-        if (v instanceof ViewGroup group) {
-            for (int i = 0; i < group.getChildCount(); i++) {
-                View found = findKeyboardBaseArea(group.getChildAt(i));
-                if (found != null) return found;
-            }
-        }
-        return null;
     }
 
     private void start() {
@@ -257,41 +267,77 @@ final class GboardLiquidGlassAiGlow extends View {
         private final View host;
         private final float dp;
         private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint cometPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Matrix matrix = new android.graphics.Matrix();
+        private final android.graphics.Matrix cometMatrix = new android.graphics.Matrix();
         private final RectF rect = new RectF();
-        private final int[] colors = {
-                0xFF60A5FA, 0xFFC084FC, 0xFFF472B6, 0xFFFBBF24, 0xFF34D399, 0xFF60A5FA
-        };
         private SweepGradient sweep;
-        private int lastW;
-        private int lastH;
+        private SweepGradient sparkle;
+        private float lastW;
+        private float lastH;
+        private final long t0 = SystemClock.uptimeMillis();
 
         RainbowFieldStroke(View host, float dp) {
             this.host = host;
             this.dp = dp;
             this.strokePaint.setStyle(Paint.Style.STROKE);
-            this.strokePaint.setStrokeWidth(2.2f * dp);
+            this.strokePaint.setStrokeCap(Paint.Cap.ROUND);
+            this.cometPaint.setStyle(Paint.Style.STROKE);
+            this.cometPaint.setStrokeCap(Paint.Cap.ROUND);
+        }
+
+        private static int hue(float h, int a) {
+            float r = 0.5f + 0.5f * (float) Math.cos(6.28318 * h);
+            float g = 0.5f + 0.5f * (float) Math.cos(6.28318 * (h + 0.33f));
+            float b = 0.5f + 0.5f * (float) Math.cos(6.28318 * (h + 0.67f));
+            return android.graphics.Color.argb(a, (int) (r * 255f), (int) (g * 255f), (int) (b * 255f));
         }
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            int w = getBounds().width();
-            int h = getBounds().height();
-            if (w <= 4 || h <= 4) return;
-            if (sweep == null || lastW != w || lastH != h) {
-                lastW = w;
-                lastH = h;
-                sweep = new SweepGradient(w * 0.5f, h * 0.5f, colors, null);
+            Rect b = getBounds();
+            if (b.isEmpty() || b.width() <= 4 || b.height() <= 4) return;
+            int saved = canvas.save();
+            canvas.translate(host.getScrollX(), host.getScrollY());
+            rect.set(b.left + 2f * dp, b.top + 3f * dp, b.right - 2f * dp, b.bottom - 3f * dp);
+            rect.inset(1.2f * dp, 1.2f * dp);
+            float cx = rect.centerX();
+            float cy = rect.centerY();
+            if (sweep == null || lastW != rect.width() || lastH != rect.height()) {
+                int[] cols = new int[13];
+                for (int i = 0; i < 13; i++) {
+                    cols[i] = hue(i / 12f, 255);
+                }
+                sweep = new SweepGradient(cx, cy, cols, null);
+                sparkle = new SweepGradient(cx, cy,
+                        new int[]{0x00FFFFFF, 0x00FFFFFF, 0x55FFFFFF, 0xEEFFFFFF, 0x00FFFFFF},
+                        new float[]{0f, 0.72f, 0.90f, 0.985f, 1f});
+                lastW = rect.width();
+                lastH = rect.height();
             }
-            float phase = (SystemClock.uptimeMillis() % 3200L) / 3200f * 360f;
-            android.graphics.Matrix m = new android.graphics.Matrix();
-            m.setRotate(phase, w * 0.5f, h * 0.5f);
-            sweep.setLocalMatrix(m);
+            long t = SystemClock.uptimeMillis() - t0;
+            float base = (t % 9000L) * (360f / 9000f);
+            float pulse = 0.62f + 0.38f * (0.5f + 0.5f * (float) Math.sin(t * (6.28318 / 1600.0)));
+            matrix.setRotate(base, cx, cy);
+            sweep.setLocalMatrix(matrix);
             strokePaint.setShader(sweep);
-            rect.set(1.5f * dp, 1.5f * dp, w - 1.5f * dp, h - 1.5f * dp);
-            float r = Math.min(rect.height() * 0.5f, 22f * dp);
-            canvas.drawRoundRect(rect, r, r, strokePaint);
+            float r = rect.height() * 0.5f;
+            float[] widths = {7f, 4f, 1.8f};
+            float[] alphas = {0.16f, 0.32f, 0.95f};
+            for (int i = 0; i < 3; i++) {
+                strokePaint.setStrokeWidth(widths[i] * dp);
+                strokePaint.setAlpha((int) (255f * alphas[i] * (i == 2 ? Math.max(0.75f, pulse) : pulse)));
+                canvas.drawRoundRect(rect, r, r, strokePaint);
+            }
+            cometMatrix.setRotate((t % 2400L) * (360f / 2400f), cx, cy);
+            sparkle.setLocalMatrix(cometMatrix);
+            cometPaint.setShader(sparkle);
+            cometPaint.setStrokeWidth(3.2f * dp);
+            cometPaint.setAlpha((int) (255f * (0.55f + 0.45f * pulse)));
+            canvas.drawRoundRect(rect, r, r, cometPaint);
+            canvas.restoreToCount(saved);
             if (host.isShown()) {
-                host.postInvalidateOnAnimation();
+                invalidateSelf();
             }
         }
 

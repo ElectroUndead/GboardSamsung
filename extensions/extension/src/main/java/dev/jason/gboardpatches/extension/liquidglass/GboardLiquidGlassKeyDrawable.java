@@ -58,6 +58,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private boolean jellyEnabled;
     private boolean hintsOn;
     boolean panel;
+    private boolean popupPanel;
     float panelRadius = -1f;
     boolean round;
     boolean accessPointItem;
