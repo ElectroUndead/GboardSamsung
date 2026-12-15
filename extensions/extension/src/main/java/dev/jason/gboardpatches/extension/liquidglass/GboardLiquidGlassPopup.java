@@ -197,7 +197,7 @@ final class GboardLiquidGlassPopup {
                 cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
         float panelRadius = Math.min(18f * dp, Math.min(target.getWidth(), target.getHeight()) / 2.4f);
         kd.updateFineTune(cfg.thicknessPct, cfg.depthPct);
-        kd.setPanelMode(panelRadius);
+        kd.setPopupPanelMode(panelRadius);
         target.setBackground(kd);
 
         if (isPicker) {

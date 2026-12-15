@@ -164,6 +164,16 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
 
     void setPanelMode(float panelRadius) {
         this.panel = true;
+        this.popupPanel = false;
+        this.panelRadius = panelRadius;
+        syncCapFromBounds(getBounds());
+        paintsDirty = true;
+        invalidateSelf();
+    }
+
+    void setPopupPanelMode(float panelRadius) {
+        this.panel = true;
+        this.popupPanel = true;
         this.panelRadius = panelRadius;
         syncCapFromBounds(getBounds());
         paintsDirty = true;
@@ -361,7 +371,11 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         }
         float radius = resolveCornerRadius();
         if (panel && accentColor == 0) {
-            accentPaint.setColor(dark ? 0x7A171C26 : 0xB8FFFFFF);
+            if (popupPanel) {
+                accentPaint.setColor(dark ? 0xE61B1E26 : 0xECF2F4F8);
+            } else {
+                accentPaint.setColor(dark ? 0x7A171C26 : 0xB8FFFFFF);
+            }
             canvas.drawRoundRect(cap, radius, radius, accentPaint);
         } else if (accessPointItem && accentColor == 0) {
             accentPaint.setColor(dark ? 0x58161B25 : 0x88FFFFFF);
