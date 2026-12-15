@@ -1387,7 +1387,7 @@ public final class GboardLiquidGlassRuntime {
             if (clip) {
                 drawable.setPanelMode(14f * dp);
             } else {
-                drawable.setCandidateMode();
+                drawable.setCustomPillRect(null);
             }
             return;
         }

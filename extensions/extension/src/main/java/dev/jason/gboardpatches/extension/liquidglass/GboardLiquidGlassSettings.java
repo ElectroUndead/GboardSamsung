@@ -171,6 +171,14 @@ public final class GboardLiquidGlassSettings {
         return writeBoolean(context, PREF_KEY_TRANSLATE_GLOW, enabled);
     }
 
+    public static boolean readWarningDismissed(SharedPreferences preferences) {
+        return readBoolean(preferences, PREF_KEY_WARNING_DISMISSED, false);
+    }
+
+    public static boolean writeWarningDismissed(Context context, boolean dismissed) {
+        return writeBoolean(context, PREF_KEY_WARNING_DISMISSED, dismissed);
+    }
+
     public static int readFrost(SharedPreferences preferences) {
         return clamp(readInt(preferences, PREF_KEY_FROST, DEFAULT_FROST), MIN_PERCENT, MAX_PERCENT);
     }
