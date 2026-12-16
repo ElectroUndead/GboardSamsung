@@ -1563,6 +1563,34 @@ public final class GboardLiquidGlassRuntime {
                 && !cls.contains("AccessPoint");
     }
 
+    private static boolean containsCardView(ViewGroup group, int depth) {
+        if (depth > 5) return false;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View c = group.getChildAt(i);
+            if (c.getVisibility() != View.VISIBLE) continue;
+            if (c.getClass().getName().endsWith("CardView")) return true;
+            if (c instanceof ViewGroup sub && containsCardView(sub, depth + 1)) return true;
+        }
+        return false;
+    }
+
+    private static float offsetTopInAncestor(View child, ViewGroup ancestor) {
+        float top = 0f;
+        View cur = child;
+        int guard = 0;
+        while (cur != null && cur != ancestor && guard < 8) {
+            top += cur.getTop();
+            ViewParent p = cur.getParent();
+            if (!(p instanceof View pv)) break;
+            if (pv != ancestor) {
+                top += pv.getTranslationY();
+            }
+            cur = pv;
+            guard++;
+        }
+        return top;
+    }
+
     private static boolean containsSoftKeyView(ViewGroup group, int depth) {
         if (depth > 4) return false;
         for (int i = 0; i < group.getChildCount(); i++) {
@@ -1632,7 +1660,9 @@ public final class GboardLiquidGlassRuntime {
         if (outContentUnion != null) {
             outContentUnion.set(u);
         }
-        float targetH = Math.min(Math.max(0f, v.getHeight() - 4f * dp), 34f * dp);
+        float desiredH = Math.max(36f * dp, u.height() + 6f * dp);
+        float maxH = Math.min(v.getHeight(), 40f * dp);
+        float targetH = Math.min(maxH, desiredH);
         if (targetH < 24f * dp) {
             targetH = v.getHeight();
         }
@@ -1780,8 +1810,13 @@ public final class GboardLiquidGlassRuntime {
                 RectF pillRect = computePillRect(v, dp, contentUnion);
                 drawable.setCustomPillRect(pillRect);
                 if (v instanceof ViewGroup pillGroup) {
+                    boolean hasCardThumb = containsCardView(pillGroup, 0);
                     if (!contentUnion.isEmpty()) {
                         float dx = pillRect.centerX() - contentUnion.centerX();
+                        if (hasCardThumb && contentUnion.right + dx + 6f * dp <= pillRect.right) {
+                            float opt = Math.min(1.5f * dp, pillRect.right - 6f * dp - (contentUnion.right + dx));
+                            if (opt > 0f) dx += opt;
+                        }
                         if (Math.abs(dx) > 0.5f) {
                             for (int i = 0; i < pillGroup.getChildCount(); i++) {
                                 View ch = pillGroup.getChildAt(i);
@@ -1791,19 +1826,23 @@ public final class GboardLiquidGlassRuntime {
                             }
                         }
                     }
-                    boolean hasCardThumb = false;
-                    for (int i = 0; i < pillGroup.getChildCount(); i++) {
-                        if (pillGroup.getChildAt(i).getClass().getName().endsWith("CardView")) {
-                            hasCardThumb = true;
-                            break;
-                        }
-                    }
                     ArrayList<View> leaves = new ArrayList<>();
                     collectAll(pillGroup, leaves);
-                    float ty = hasCardThumb ? 0f : 1.0f * dp;
                     for (int i = 0; i < leaves.size(); i++) {
-                        if (leaves.get(i) instanceof TextView tv && Math.abs(tv.getTranslationY() - ty) > 0.25f) {
-                            tv.setTranslationY(ty);
+                        if (leaves.get(i) instanceof TextView tv && tv.getVisibility() == View.VISIBLE) {
+                            float tvTop = offsetTopInAncestor(tv, pillGroup) + tv.getTranslationY();
+                            Layout lay = tv.getLayout();
+                            float tvCenterY;
+                            if (lay != null && lay.getLineCount() > 0) {
+                                tvCenterY = tvTop + tv.getTotalPaddingTop()
+                                        + (lay.getLineTop(0) + lay.getLineBottom(0)) * 0.5f;
+                            } else {
+                                tvCenterY = tvTop + tv.getHeight() * 0.5f;
+                            }
+                            float dy = pillRect.centerY() - tvCenterY;
+                            if (Math.abs(dy) > 0.25f) {
+                                tv.setTranslationY(tv.getTranslationY() + dy);
+                            }
                         }
                     }
                 }
