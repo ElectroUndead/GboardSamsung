@@ -208,17 +208,15 @@ public final class GboardCursorMagnifierPopup {
     }
 
     private static void applyPopupBlurIfSupported(PopupWindow popup, int style, float dp) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || popup == null) {
             return;
         }
         try {
-            if (style == STYLE_FROSTED_GLASS) {
-                popup.setBackgroundBlurRadius(Math.round(22f * dp));
-            } else if (style == STYLE_LIQUID_GLASS) {
-                popup.setBackgroundBlurRadius(Math.round(14f * dp));
-            } else {
-                popup.setBackgroundBlurRadius(0);
-            }
+            int radius = style == STYLE_FROSTED_GLASS
+                    ? Math.round(22f * dp)
+                    : (style == STYLE_LIQUID_GLASS ? Math.round(14f * dp) : 0);
+            java.lang.reflect.Method m = PopupWindow.class.getMethod("setBackgroundBlurRadius", int.class);
+            m.invoke(popup, radius);
         } catch (Throwable ignored) {
         }
     }
