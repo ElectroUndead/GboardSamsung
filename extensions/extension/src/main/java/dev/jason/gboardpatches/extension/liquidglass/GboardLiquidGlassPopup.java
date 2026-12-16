@@ -42,11 +42,9 @@ final class GboardLiquidGlassPopup {
             Context ctx = v.getContext();
             if (ctx == null) return;
             String clsName = v.getClass().getName();
-            if (clsName.contains("InputView")
-                    || clsName.contains("KeyboardViewHolder")
-                    || clsName.contains("KeyboardHolder")
-                    || clsName.contains("DecorView")
-                    || clsName.contains("SoftInputWindow")) {
+            if (clsName.contains("DecorView")
+                    || clsName.contains("SoftInputWindow")
+                    || isInsideKeyboardHost(v)) {
                 return;
             }
             PopupState existing = STATES.get(v);
@@ -84,6 +82,7 @@ final class GboardLiquidGlassPopup {
 
     private static void stylePopup(View v) {
         if (v.getWidth() == 0 || !v.isShown() || v.getWindowVisibility() != View.VISIBLE) return;
+        if (isInsideKeyboardHost(v)) return;
         Context c = v.getContext();
         if (c == null) return;
         float guardDp = c.getResources().getDisplayMetrics().density;
@@ -262,6 +261,19 @@ final class GboardLiquidGlassPopup {
             }
         }
         return count;
+    }
+
+    private static boolean isInsideKeyboardHost(View v) {
+        for (View cur = v; cur != null; cur = cur.getParent() instanceof View p ? p : null) {
+            String n = cur.getClass().getName();
+            if (n.contains("InputView")
+                    || n.contains("KeyboardViewHolder")
+                    || n.contains("KeyboardHolder")
+                    || n.contains("ProactiveSuggestions")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean isInside(View child, View ancestor) {

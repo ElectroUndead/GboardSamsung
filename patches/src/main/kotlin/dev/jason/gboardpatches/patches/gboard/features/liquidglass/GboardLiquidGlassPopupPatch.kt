@@ -61,19 +61,17 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
             }
             val isGboardPopupView = (
                 classDef.type.startsWith("Lcom/google/android/libraries/inputmethod/popup/") ||
-                    classDef.type.startsWith("Lcom/google/android/apps/inputmethod/libs/proactivesuggestions/") ||
                     (
                         classDef.type.startsWith("Lcom/google/android/") &&
                             (
                                 classDef.type.contains("Popup") ||
-                                    classDef.type.contains("Proactive") ||
                                     classDef.type.contains("Bubble") ||
-                                    classDef.type.contains("Tooltip") ||
-                                    classDef.type.contains("Suggestion")
+                                    classDef.type.contains("Tooltip")
                             ) &&
                             !classDef.type.contains("Preference") &&
                             !classDef.type.contains("Dialog") &&
                             !classDef.type.contains("Candidates") &&
+                            !classDef.type.contains("Proactive") &&
                             !classDef.type.contains("InputView") &&
                             !classDef.type.contains("KeyboardViewHolder") &&
                             !classDef.type.contains("KeyboardHolder") &&
