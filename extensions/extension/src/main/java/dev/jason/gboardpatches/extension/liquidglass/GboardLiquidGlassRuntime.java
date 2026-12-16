@@ -1015,9 +1015,9 @@ public final class GboardLiquidGlassRuntime {
                     cy + pillH * 0.5f), 14f * dp);
             return;
         }
-        float pillW = Math.max(0f, Math.min(w - 8f * dp,
+        float pillW = Math.max(0f, Math.min(w - 2f * dp,
                 Math.max(label.getPaint().measureText(word) + 32f * dp, 56f * dp)));
-        float pillH = Math.max(8f * dp, Math.min(h - 10f * dp, 34f * dp));
+        float pillH = Math.max(8f * dp, Math.min(h - 6f * dp, 38f * dp));
         float cx = w * 0.5f;
         float cy = h * 0.5f;
         drawable.setCustomPillRect(new RectF(
@@ -1587,9 +1587,8 @@ public final class GboardLiquidGlassRuntime {
         int baseline = tv.getBaseline();
         CharSequence cs = tv.getText();
         if (lay == null || baseline < 0 || cs == null || cs.length() == 0) return;
-        String text = cs.toString();
         Rect tb = new Rect();
-        tv.getPaint().getTextBounds(text, 0, text.length(), tb);
+        tv.getPaint().getTextBounds("Ср", 0, 2, tb);
         if (tb.isEmpty()) return;
         float tvTop = offsetTopInAncestor(tv, ancestor) + tv.getTranslationY();
         float inkCenterY = tvTop + baseline + (tb.top + tb.bottom) * 0.5f;
