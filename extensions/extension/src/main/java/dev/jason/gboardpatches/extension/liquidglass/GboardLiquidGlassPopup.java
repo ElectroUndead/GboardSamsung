@@ -152,10 +152,13 @@ final class GboardLiquidGlassPopup {
                 * c.getResources().getDisplayMetrics().heightPixels;
         boolean largeContainer = v.getWidth() * v.getHeight() > screenArea * 0.35f;
         if (largeContainer) {
-            boolean stripBubble = bubble != null
-                    && bubble.getWidth() > bubble.getHeight() * 2.5f
-                    && bubble.getHeight() <= Math.round(96f * dp);
-            if (stripBubble) {
+            View strip = findStripBubble(v, 0, dp, screenArea);
+            if (strip != null) {
+                bubble = strip;
+                isHorizontalStrip = true;
+            } else if (bubble != null
+                    && bubble.getWidth() > bubble.getHeight() * 2.2f
+                    && bubble.getHeight() <= Math.round(96f * dp)) {
                 isHorizontalStrip = true;
             } else if (!v.getClass().getName().contains("DragPopupView")) {
                 return;
@@ -266,6 +269,30 @@ final class GboardLiquidGlassPopup {
             if (x == ancestor) return true;
         }
         return false;
+    }
+
+    private static View findStripBubble(View v, int depth, float dp, int screenArea) {
+        if (!(v instanceof ViewGroup g) || depth > 6) return null;
+        for (int i = 0; i < g.getChildCount(); i++) {
+            View ch = g.getChildAt(i);
+            if (ch.getVisibility() != View.VISIBLE || ch.getWidth() == 0 || ch.getHeight() == 0) continue;
+            if (ch instanceof TextView || ch instanceof ImageView || ch.getClass().getName().endsWith("SoftKeyView")) {
+                continue;
+            }
+            int cw = ch.getWidth();
+            int chH = ch.getHeight();
+            if (ch.getBackground() != null
+                    && cw > chH * 2.2f
+                    && chH >= Math.round(28f * dp)
+                    && chH <= Math.round(96f * dp)
+                    && cw * chH <= screenArea * 0.25f
+                    && !canBeMarker(ch)) {
+                return ch;
+            }
+            View nested = findStripBubble(ch, depth + 1, dp, screenArea);
+            if (nested != null) return nested;
+        }
+        return null;
     }
 
     private static View bubbleOf(View v, int depth, int rootArea) {

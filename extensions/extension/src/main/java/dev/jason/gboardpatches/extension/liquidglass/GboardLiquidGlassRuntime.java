@@ -72,6 +72,8 @@ public final class GboardLiquidGlassRuntime {
     private static final Map<View, HintSig> SAVED_HINT_SIGS = new WeakHashMap<>();
     private static final Map<TextView, ColorStateList> SAVED_HINT_COLORS = new WeakHashMap<>();
     private static final Map<View, Boolean> TRACKED_SOFT_KEYS = new WeakHashMap<>();
+    private static final Map<TextView, String> CENTERED_CAND_SIG = new WeakHashMap<>();
+    private static final Map<TextView, Float> CENTERED_CAND_TY = new WeakHashMap<>();
     private static final Map<View, RootWatcher> WATCHED_ROOTS = new WeakHashMap<>();
 
     private static Bitmap inkBitmap;
@@ -1012,9 +1014,12 @@ public final class GboardLiquidGlassRuntime {
                     cy + pillH * 0.5f), 14f * dp);
             return;
         }
+        Rect wordBounds = new Rect();
+        label.getPaint().getTextBounds(word, 0, word.length(), wordBounds);
+        float inkH = !wordBounds.isEmpty() ? wordBounds.height() : label.getTextSize();
         float pillW = Math.max(0f, Math.min(w - 2f * dp,
                 Math.max(label.getPaint().measureText(word) + 32f * dp, 56f * dp)));
-        float pillH = Math.max(8f * dp, Math.min(h - 6f * dp, 38f * dp));
+        float pillH = Math.max(30f * dp, Math.min(h - 6f * dp, Math.min(36f * dp, inkH + 20f * dp)));
         float cx = w * 0.5f;
         float cy = h * 0.5f;
         drawable.setCustomPillRect(new RectF(
@@ -1023,7 +1028,7 @@ public final class GboardLiquidGlassRuntime {
                 cx + pillW * 0.5f,
                 cy + pillH * 0.5f));
         if (softKeyView instanceof ViewGroup candGroup) {
-            centerTextInkVertically(label, candGroup, cy - 1.5f * dp);
+            centerCandidateInkExactly(label, candGroup, cy, word);
         }
     }
 
@@ -1627,6 +1632,31 @@ public final class GboardLiquidGlassRuntime {
         return k.getWidth() > k.getHeight() * 2.2f
                 && !isCandidateKey(k)
                 && !cls.contains("AccessPoint");
+    }
+
+    private static void centerCandidateInkExactly(TextView tv, ViewGroup candGroup, float cy, String word) {
+        if (tv == null || candGroup == null || tv.getVisibility() != View.VISIBLE) return;
+        String sig = word + ":" + candGroup.getWidth() + "x" + candGroup.getHeight() + ":" + Math.round(cy * 10f);
+        String prevSig = CENTERED_CAND_SIG.get(tv);
+        Float prevTy = CENTERED_CAND_TY.get(tv);
+        if (sig.equals(prevSig) && prevTy != null) {
+            if (Math.abs(tv.getTranslationY() - prevTy) > 0.25f) {
+                tv.setTranslationY(prevTy);
+            }
+            return;
+        }
+        RectF ink = renderedInk(candGroup, tv);
+        if (ink != null && !ink.isEmpty()) {
+            float dy = cy - ink.centerY();
+            float newTy = tv.getTranslationY() + dy;
+            if (Math.abs(dy) > 0.25f) {
+                tv.setTranslationY(newTy);
+            }
+            CENTERED_CAND_SIG.put(tv, sig);
+            CENTERED_CAND_TY.put(tv, newTy);
+            return;
+        }
+        centerTextInkVertically(tv, candGroup, cy);
     }
 
     private static void centerTextInkVertically(TextView tv, ViewGroup ancestor, float targetCenterY) {
