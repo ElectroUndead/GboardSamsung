@@ -212,9 +212,9 @@ public final class GboardLiquidGlassRuntime {
                                 .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, t)
                                 .compose();
                     } else if (Build.VERSION.SDK_INT >= 29) {
-                        int id = strengthPct <= 35
-                                ? VibrationEffect.EFFECT_TEXTURE_TICK
-                                : (strengthPct <= 70 ? VibrationEffect.EFFECT_TICK : VibrationEffect.EFFECT_CLICK);
+                        int id = strengthPct <= 70
+                                ? VibrationEffect.EFFECT_TICK
+                                : VibrationEffect.EFFECT_CLICK;
                         effect = VibrationEffect.createPredefined(id);
                     }
                     if (effect == null) {
