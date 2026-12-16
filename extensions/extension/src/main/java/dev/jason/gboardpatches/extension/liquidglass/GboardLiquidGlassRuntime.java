@@ -979,9 +979,27 @@ public final class GboardLiquidGlassRuntime {
         float h = softKeyView.getHeight();
         if (w <= 0f || h <= 0f) return;
         float dp = softKeyView.getResources().getDisplayMetrics().density;
-        float pillW = Math.max(0f, Math.min(w - 8f * dp,
-                Math.max(label.getPaint().measureText(word) + 32f * dp, 56f * dp)));
-        float pillH = Math.max(8f * dp, Math.min(h - 14f * dp, 38f * dp));
+        Layout lay = label.getLayout();
+        int lineCount = lay != null ? lay.getLineCount() : (word.contains("\n") ? 2 : 1);
+        float textW = 0f;
+        if (lay != null && lineCount > 0) {
+            for (int i = 0; i < lineCount; i++) {
+                float lw = lay.getLineRight(i) - lay.getLineLeft(i);
+                if (lw > textW) textW = lw;
+            }
+        }
+        if (textW <= 0f) {
+            textW = label.getPaint().measureText(word);
+        }
+        float pillW = Math.max(0f, Math.min(w - 6f * dp,
+                Math.max(textW + 28f * dp, 56f * dp)));
+        float pillH;
+        if (lineCount > 1) {
+            float textH = lay != null ? lay.getHeight() : (label.getLineHeight() * lineCount);
+            pillH = Math.max(38f * dp, Math.min(h - 2f * dp, textH + 10f * dp));
+        } else {
+            pillH = Math.max(8f * dp, Math.min(h - 14f * dp, 38f * dp));
+        }
         float cx = w * 0.5f;
         float cy = h * 0.5f;
         drawable.setCustomPillRect(new RectF(
@@ -1664,8 +1682,9 @@ public final class GboardLiquidGlassRuntime {
                             }
                         }
                     }
-                } else if (!(ch instanceof ImageView) && !isCard
-                        && ch.getBackground() == null && ch.getForeground() == null) {
+                } else if (ch instanceof ImageView iv) {
+                    if (iv.getDrawable() == null) continue;
+                } else if (!isCard) {
                     continue;
                 }
                 if (u.isEmpty()) u.set(b);
