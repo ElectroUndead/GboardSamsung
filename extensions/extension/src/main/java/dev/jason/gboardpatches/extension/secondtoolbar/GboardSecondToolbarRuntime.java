@@ -1004,7 +1004,8 @@ public final class GboardSecondToolbarRuntime {
         if (toolbarView == null || headerHolder == null) {
             return false;
         }
-        syncHeaderBackground(toolbarView, headerHolder, state != null && state.positionAbove);
+        ToolbarState current = currentActiveState();
+        syncHeaderBackground(toolbarView, headerHolder, current != null && current.positionAbove);
         boolean alignedLive = syncHeaderAlignment(
                 toolbarView, headerHolder, iconSizePx, GboardSecondToolbarConfig.DEFAULT_ALIGNMENT);
         boolean tintedLive = syncHeaderIconTint(toolbarView, headerHolder);
@@ -1030,7 +1031,7 @@ public final class GboardSecondToolbarRuntime {
         HeaderMetrics metrics = measureHeaderMetrics(
                 toolbarView.getContext(), headerHolder, iconScale, rowHeightScale);
         applyHeaderMetrics(toolbarView, metrics);
-        syncHeaderBackground(toolbarView, headerHolder);
+        syncHeaderBackground(toolbarView, headerHolder, state != null && state.positionAbove);
         boolean alignedLive = syncHeaderAlignment(
                 toolbarView, headerHolder, metrics.iconSizePx, alignmentMode, visibleCount);
         boolean tintedLive = syncHeaderIconTint(toolbarView, headerHolder);
