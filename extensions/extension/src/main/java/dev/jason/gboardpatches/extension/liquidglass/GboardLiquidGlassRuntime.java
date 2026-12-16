@@ -481,7 +481,7 @@ public final class GboardLiquidGlassRuntime {
     }
 
     private static void ensureHeaderIconContrast(View softKeyView, Target target, boolean dark) {
-        if (!target.pillShape || !target.actionKey || !isInHeader(softKeyView)
+        if (!target.pillShape || !target.actionKey || !isInHeaderOrPanel(softKeyView)
                 || !(softKeyView instanceof ViewGroup group)) {
             return;
         }
@@ -1028,7 +1028,7 @@ public final class GboardLiquidGlassRuntime {
         if (apBg != null) {
             return new Target(apBg, false, false);
         }
-        boolean headerIcon = isInHeader(softKeyView)
+        boolean headerIcon = isInHeaderOrPanel(softKeyView)
                 && mainText(softKeyView) == null
                 && softKeyView.getWidth() > 0
                 && softKeyView.getHeight() > 0
@@ -1048,7 +1048,7 @@ public final class GboardLiquidGlassRuntime {
     private static boolean isInHeader(View softKeyView) {
         ViewParent parent = softKeyView.getParent();
         int depth = 0;
-        while (parent instanceof View view && depth < 6) {
+        while (parent instanceof View view && depth < 8) {
             Object tag = view.getTag();
             if (tag instanceof String s && s.contains("keyboard-header-area")) {
                 return true;
@@ -1057,6 +1057,50 @@ public final class GboardLiquidGlassRuntime {
             depth++;
         }
         return false;
+    }
+
+    private static boolean isInHeaderOrPanel(View softKeyView) {
+        if (isInHeader(softKeyView)) {
+            return true;
+        }
+        String selfId = entryName(softKeyView);
+        if (selfId.contains("done") || selfId.contains("close")
+                || selfId.contains("back") || selfId.contains("confirm")
+                || selfId.contains("check") || selfId.contains("finish")) {
+            return true;
+        }
+        ViewParent parent = softKeyView.getParent();
+        int depth = 0;
+        while (parent instanceof View view && depth < 10) {
+            String idName = entryName(view);
+            if (idName.contains("keyboard_body") || idName.contains("keyboard_area")) {
+                return false;
+            }
+            if (idName.contains("access_points") || idName.contains("header")
+                    || idName.contains("toolbar") || idName.contains("editor")
+                    || idName.contains("customize")) {
+                return true;
+            }
+            Object tag = view.getTag();
+            if (tag instanceof String s && (s.contains("keyboard-header-area")
+                    || s.contains("access-point") || s.contains("access_point")
+                    || s.contains("toolbar"))) {
+                return true;
+            }
+            parent = view.getParent();
+            depth++;
+        }
+        return false;
+    }
+
+    private static String entryName(View view) {
+        int id = view.getId();
+        if (id == View.NO_ID) return "";
+        try {
+            return view.getResources().getResourceEntryName(id).toLowerCase(java.util.Locale.ROOT);
+        } catch (Throwable ignored) {
+            return "";
+        }
     }
 
     private static boolean isImeActionId(View view) {
@@ -1399,6 +1443,11 @@ public final class GboardLiquidGlassRuntime {
                 if (root == null || !root.isShown()) return;
                 Context context = root.getContext();
                 if (context == null) return;
+                try {
+                    dev.jason.gboardpatches.extension.accesspoint.GboardAccessPointContributionsRuntime
+                            .refreshLocalizedLabelsIfNeeded(context);
+                } catch (Throwable ignored) {
+                }
                 ConfigSnapshot cfg = getConfig(context);
                 if (!cfg.enabled) return;
                 int sig = computeTreeSig(root);
@@ -1629,7 +1678,9 @@ public final class GboardLiquidGlassRuntime {
 
     private static void reconcileExtraGlassViews(View v, ConfigSnapshot cfg, boolean dark) {
         if (v == null || !v.isShown() || v.getWidth() <= 0 || v.getHeight() <= 0) return;
-        if ("gboard-second-toolbar-surface.keyboard-header-area".equals(v.getTag())) {
+        Object tagObj = v.getTag();
+        if ("gboard-second-toolbar-row".equals(tagObj)
+                || "gboard-second-toolbar-surface.keyboard-header-area".equals(tagObj)) {
             Drawable bg = v.getBackground();
             if (bg != null) {
                 TRACKED_SOFT_KEYS.put(v, Boolean.TRUE);
@@ -1677,6 +1728,7 @@ public final class GboardLiquidGlassRuntime {
                     iv.setColorFilter(dark ? 0xFFF1F3F4 : 0xFF1F2329, android.graphics.PorterDuff.Mode.SRC_IN);
                 }
             } else if (secondToolbarBtn) {
+                drawable.setRoundAccentMode(0);
                 if (v instanceof ViewGroup btnGroup) {
                     for (int i = 0; i < btnGroup.getChildCount(); i++) {
                         View ch = btnGroup.getChildAt(i);
