@@ -1964,7 +1964,13 @@ public final class GboardLiquidGlassRuntime {
                     collectAll(pillGroup, leaves);
                     for (int i = 0; i < leaves.size(); i++) {
                         if (leaves.get(i) instanceof TextView tv && tv.getVisibility() == View.VISIBLE) {
-                            centerTextInkVertically(tv, pillGroup, pillRect.centerY());
+                            CharSequence tx = tv.getText();
+                            String word = tx != null ? tx.toString() : "";
+                            if (!word.trim().isEmpty()) {
+                                centerCandidateInkExactly(tv, pillGroup, pillRect.centerY(), word);
+                            } else {
+                                centerTextInkVertically(tv, pillGroup, pillRect.centerY());
+                            }
                         }
                     }
                 }
