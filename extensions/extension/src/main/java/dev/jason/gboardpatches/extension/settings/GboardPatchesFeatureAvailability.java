@@ -81,6 +81,10 @@ public final class GboardPatchesFeatureAvailability {
             "dev.jason.gboardpatches.feature.custom_key_sounds";
     public static final String FEATURE_WHATSAPP_ENTER_KEY =
             "dev.jason.gboardpatches.feature.whatsapp_enter_key";
+    public static final String FEATURE_CURSOR_MAGNIFIER =
+            "dev.jason.gboardpatches.feature.cursor_magnifier";
+    public static final String FEATURE_SHIFT_CASE_CYCLING =
+            "dev.jason.gboardpatches.feature.shift_case_cycling";
 
     public static final String FEATURE_LANGUAGE_MODELS = "dev.jason.gboardpatches.feature.language_models";
 

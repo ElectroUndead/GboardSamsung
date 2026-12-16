@@ -14,6 +14,8 @@ import dev.jason.gboardpatches.extension.longpressquickactions.GboardLongPressQu
 import dev.jason.gboardpatches.extension.longpressquickactions.GboardWhatsAppEnterSettingsFeature;
 import dev.jason.gboardpatches.extension.manualincognito.GboardManualIncognitoSettingsFeature;
 import dev.jason.gboardpatches.extension.ocr.GboardOcrSettingsFeature;
+import dev.jason.gboardpatches.extension.cursormagnifier.GboardCursorMagnifierSettingsFeature;
+import dev.jason.gboardpatches.extension.shiftcase.GboardShiftCaseSettingsFeature;
 import dev.jason.gboardpatches.extension.settings.GboardFeatureGroup;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesIcons;
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettingsContract;
@@ -49,6 +51,8 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                         new GboardKeypressHapticsSettingsFeature(context),
                         new GboardTextShortcutsSettingsFeature(context),
                         new GboardWhatsAppEnterSettingsFeature(context),
+                        new GboardCursorMagnifierSettingsFeature(context),
+                        new GboardShiftCaseSettingsFeature(context),
                         new GboardAutofillSettingsFeature(context),
                         new GboardOcrSettingsFeature(context)));
     }

@@ -72,6 +72,9 @@ import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplit
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardAccessPointPatch
 import dev.jason.gboardpatches.patches.gboard.features.splitkeyboard.gboardSplitKeyboardModePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.cursormagnifier.gboardCursorMagnifierFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.shiftcase.gboardShiftCaseFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
@@ -445,6 +448,40 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardWhatsAppEnterFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardCursorMagnifierPatch = gboardPublicResourcePatch(
+    featureId = "cursor_magnifier",
+    name = "Cursor Magnifier",
+    description = "Show an adaptive floating cursor magnifier pill during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes.\n" +
+        "Показывает адаптивную всплывающую лупу курсора при перемещении курсора пробелом во внешних приложениях и встроенных редакторах (Переводчик, поиск), подстраиваясь под Liquid Glass, Frosted Glass и обычную тему.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardCursorMagnifierFeatureMarkerPatch,
+        gboardSpacebarGestureBytecodePatch,
+    )
+}
+
+@Suppress("unused")
+val gboardShiftCaseCyclingPatch = gboardPublicResourcePatch(
+    featureId = "shift_case_cycling",
+    name = "Shift Case Cycling",
+    description = "Tap Shift when the cursor is at the end of or inside a word (with no selection) to capitalize it or cycle case (word -> Word -> WORD -> word).\n" +
+        "Нажатие Shift в конце или внутри слова (без выделения) делает первую букву заглавной или переключает регистр по кругу (слово -> Слово -> СЛОВО -> слово).",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardShiftCaseFeatureMarkerPatch,
+        gboardSpacebarGestureBytecodePatch,
     )
 }
 

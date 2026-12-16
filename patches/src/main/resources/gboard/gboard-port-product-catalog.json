@@ -2061,6 +2061,48 @@
           "runtime_calls": []
         }
       ]
+    },
+    {
+      "feature_id": "cursor_magnifier",
+      "public_patch_name": "Cursor Magnifier",
+      "feature_marker": "dev.jason.gboardpatches.feature.cursor_magnifier",
+      "target_family_ids": [],
+      "migration_scope": "version-neutral-extension",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/cursormagnifier/GboardCursorMagnifierFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "cursor_magnifier.resources",
+          "anchor_family_id": "resource_only",
+          "phase": "resource",
+          "order": 223,
+          "required_bindings": [],
+          "runtime_calls": []
+        }
+      ]
+    },
+    {
+      "feature_id": "shift_case_cycling",
+      "public_patch_name": "Shift Case Cycling",
+      "feature_marker": "dev.jason.gboardpatches.feature.shift_case_cycling",
+      "target_family_ids": [],
+      "migration_scope": "version-neutral-extension",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/shiftcase/GboardShiftCaseFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "shift_case_cycling.resources",
+          "anchor_family_id": "resource_only",
+          "phase": "resource",
+          "order": 224,
+          "required_bindings": [],
+          "runtime_calls": []
+        }
+      ]
     }
   ]
 }
