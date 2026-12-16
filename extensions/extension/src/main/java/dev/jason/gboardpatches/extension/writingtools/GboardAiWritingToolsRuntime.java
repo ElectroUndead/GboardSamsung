@@ -29,6 +29,7 @@ public final class GboardAiWritingToolsRuntime {
     static final String FLAG_BACKEND_TYPE = "writing_tools_v2_backend_type";
     static final String FLAG_HYBRID = "writing_tools_enable_hybrid";
     static final String FLAG_ON_DEVICE_PROOFREAD = "enable_on_device_proofread";
+    static final String FLAG_ENABLE_WRITING_TOOLS_V2 = "enable_writing_tools_v2";
     static final String FLAG_ENABLE_WRITING_TOOLS_VOICE_COMMANDS =
             "enable_writing_tools_voice_commands";
     static final String FLAG_ENABLE_MODELESS_SMART_EDIT =
@@ -152,6 +153,11 @@ public final class GboardAiWritingToolsRuntime {
                     ? backend.onDeviceProofreadEnabled
                     : originalResult;
         }
+        if (FLAG_ENABLE_WRITING_TOOLS_V2.equals(flagName)) {
+            return originalResult instanceof Boolean && backend.v2Enabled != null
+                    ? backend.v2Enabled
+                    : originalResult;
+        }
         if (FLAG_ENABLE_WRITING_TOOLS_VOICE_COMMANDS.equals(flagName)) {
             return originalResult instanceof Boolean ? Boolean.TRUE : originalResult;
         }
@@ -188,6 +194,7 @@ public final class GboardAiWritingToolsRuntime {
         return result instanceof Boolean && (isEnabledCapabilityFlag(flagName)
                 || FLAG_HYBRID.equals(flagName)
                 || FLAG_ON_DEVICE_PROOFREAD.equals(flagName)
+                || FLAG_ENABLE_WRITING_TOOLS_V2.equals(flagName)
                 || FLAG_ENABLE_WRITING_TOOLS_VOICE_COMMANDS.equals(flagName));
     }
 
@@ -204,15 +211,15 @@ public final class GboardAiWritingToolsRuntime {
 
     static BackendDecision backendDecision(String backendType) {
         if (GboardAiWritingToolsSettings.BACKEND_PRIVATE_INFERENCE_AICORE.equals(backendType)) {
-            return new BackendDecision(Long.valueOf(2L), Boolean.TRUE, Boolean.TRUE);
+            return new BackendDecision(Long.valueOf(2L), Boolean.TRUE, Boolean.TRUE, null);
         }
         if (GboardAiWritingToolsSettings.BACKEND_PRIVATE_INFERENCE_ASTREA.equals(backendType)) {
-            return new BackendDecision(Long.valueOf(3L), Boolean.TRUE, Boolean.FALSE);
+            return new BackendDecision(Long.valueOf(3L), Boolean.TRUE, Boolean.FALSE, null);
         }
         if (GboardAiWritingToolsSettings.BACKEND_GBOARD_SERVER.equals(backendType)) {
-            return new BackendDecision(Long.valueOf(1L), Boolean.FALSE, Boolean.FALSE);
+            return new BackendDecision(Long.valueOf(1L), Boolean.FALSE, Boolean.FALSE, Boolean.FALSE);
         }
-        return new BackendDecision(null, null, null);
+        return new BackendDecision(null, null, null, null);
     }
 
     public static boolean applySignalResult(Object signal, boolean originalResult) {
@@ -384,12 +391,14 @@ public final class GboardAiWritingToolsRuntime {
         final Long backendType;
         final Boolean hybridEnabled;
         final Boolean onDeviceProofreadEnabled;
+        final Boolean v2Enabled;
 
         private BackendDecision(Long backendType, Boolean hybridEnabled,
-                Boolean onDeviceProofreadEnabled) {
+                Boolean onDeviceProofreadEnabled, Boolean v2Enabled) {
             this.backendType = backendType;
             this.hybridEnabled = hybridEnabled;
             this.onDeviceProofreadEnabled = onDeviceProofreadEnabled;
+            this.v2Enabled = v2Enabled;
         }
     }
 }

@@ -316,6 +316,32 @@ public final class GboardAiWritingToolsRuntimeTest {
     }
 
     @Test
+    public void serverBackendDisablesWritingToolsV2WhilePrivateInferencePreservesIt() {
+        GboardAiWritingToolsSettings.Snapshot server = serverSettings(true);
+        Assert.assertSame(Boolean.FALSE, GboardAiWritingToolsRuntime.computeOverrideValue(
+                GboardAiWritingToolsRuntime.FLAG_ENABLE_WRITING_TOOLS_V2,
+                Boolean.TRUE,
+                server,
+                official(true, true)));
+
+        GboardAiWritingToolsSettings.Snapshot aicore = settings(
+                true, true, GboardAiWritingToolsSettings.BACKEND_PRIVATE_INFERENCE_AICORE);
+        Assert.assertSame(Boolean.TRUE, GboardAiWritingToolsRuntime.computeOverrideValue(
+                GboardAiWritingToolsRuntime.FLAG_ENABLE_WRITING_TOOLS_V2,
+                Boolean.TRUE,
+                aicore,
+                official(true, true)));
+
+        GboardAiWritingToolsSettings.Snapshot masterOff = settings(
+                false, true, GboardAiWritingToolsSettings.BACKEND_GBOARD_SERVER);
+        Assert.assertSame(Boolean.TRUE, GboardAiWritingToolsRuntime.computeOverrideValue(
+                GboardAiWritingToolsRuntime.FLAG_ENABLE_WRITING_TOOLS_V2,
+                Boolean.TRUE,
+                masterOff,
+                official(true, true)));
+    }
+
+    @Test
     public void distinctTrueBackendBooleanIsOverridden() throws Exception {
         Boolean distinctTrue = distinctBoolean(true);
         Assert.assertSame(Boolean.FALSE, GboardAiWritingToolsRuntime.computeOverrideValue(

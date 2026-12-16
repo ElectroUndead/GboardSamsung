@@ -98,6 +98,18 @@
       "options": []
     },
     {
+      "name": "Cursor Magnifier",
+      "description": "Show an adaptive floating cursor magnifier pill during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes.\nПоказывает адаптивную всплывающую лупу курсора при перемещении курсора пробелом во внешних приложениях и встроенных редакторах (Переводчик, поиск), подстраиваясь под Liquid Glass, Frosted Glass и обычную тему.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Custom App Icon",
       "description": "Replace Gboard's launcher icon with the GboardSamsung Light/Dark adaptive icon.\nЗаменяет иконку приложения на фирменную адаптивную иконку GboardSamsung (светлая и тёмная темы).",
       "use": true,
@@ -452,6 +464,18 @@
     {
       "name": "Settings Homepage Override",
       "description": "Allow switching between the new and legacy Gboard settings pages.\nПозволяет переключаться между новой и классической главной страницей настроек Gboard.",
+      "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Shift Case Cycling",
+      "description": "Tap Shift when the cursor is at the end of or inside a word (with no selection) to capitalize it or cycle case (word -> Word -> WORD -> word).\nНажатие Shift в конце или внутри слова (без выделения) делает первую букву заглавной или переключает регистр по кругу (слово -> Слово -> СЛОВО -> слово).",
       "use": true,
       "dependencies": [],
       "compatiblePackages": {
