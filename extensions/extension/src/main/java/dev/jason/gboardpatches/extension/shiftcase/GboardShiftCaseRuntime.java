@@ -3,6 +3,7 @@ package dev.jason.gboardpatches.extension.shiftcase;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.inputmethodservice.InputMethodService;
+import android.os.Build;
 import android.os.SystemClock;
 import android.text.Editable;
 import android.text.InputType;
@@ -350,19 +351,23 @@ public final class GboardShiftCaseRuntime {
     }
 
     private static float getRawX(MotionEvent event, int pointerIndex) {
-        try {
-            return event.getRawX(pointerIndex);
-        } catch (Throwable ignored) {
-            return event.getRawX();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                return event.getRawX(pointerIndex);
+            } catch (Throwable ignored) {
+            }
         }
+        return event.getRawX();
     }
 
     private static float getRawY(MotionEvent event, int pointerIndex) {
-        try {
-            return event.getRawY(pointerIndex);
-        } catch (Throwable ignored) {
-            return event.getRawY();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                return event.getRawY(pointerIndex);
+            } catch (Throwable ignored) {
+            }
         }
+        return event.getRawY();
     }
 
     private static void dispatchSyntheticCancel(View holder, MotionEvent sourceEvent) {
