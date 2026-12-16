@@ -983,6 +983,8 @@ object GboardPublishedPatchCatalog {
         gboardSwipeDismissPatch,
         gboardSpacebarLogoPatch,
         gboardSamsungSpacebarGesturesPatch,
+        gboardCursorMagnifierPatch,
+        gboardShiftCaseCyclingPatch,
         gboardToolbarRoundChipsPatch,
         gboardTextShortcutsPatch,
         gboardSmoothSuggestionsPatch,
