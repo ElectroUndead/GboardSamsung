@@ -17,7 +17,10 @@ import android.content.res.ColorStateList;
 import android.os.Build;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
+import android.os.VibrationAttributes;
 import android.os.Vibrator;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
 import android.text.Layout;
 import android.text.TextUtils;
 import android.util.SparseArray;
@@ -65,6 +68,7 @@ public final class GboardLiquidGlassRuntime {
     private static final Map<View, Drawable> SAVED_ORIGINAL_BACKGROUNDS = new WeakHashMap<>();
     private static final Map<View, Drawable> SAVED_ORIGINAL_FOREGROUNDS = new WeakHashMap<>();
     private static final Map<ImageView, Drawable> SAVED_ORIGINAL_IMAGE_DRAWABLES = new WeakHashMap<>();
+    private static final Map<ImageView, ColorFilter> SAVED_ORIGINAL_IMAGE_FILTERS = new WeakHashMap<>();
     private static final Map<View, HintSig> SAVED_HINT_SIGS = new WeakHashMap<>();
     private static final Map<TextView, ColorStateList> SAVED_HINT_COLORS = new WeakHashMap<>();
     private static final Map<View, Boolean> TRACKED_SOFT_KEYS = new WeakHashMap<>();
@@ -199,31 +203,44 @@ public final class GboardLiquidGlassRuntime {
                             .getSystemService(Context.VIBRATOR_SERVICE);
                 }
                 if (cachedVibrator != null && cachedVibrator.hasVibrator()) {
+                    VibrationEffect effect = null;
                     if (Build.VERSION.SDK_INT >= 31) {
                         if (cachedPrimitivesReady == null) {
                             cachedPrimitivesReady = cachedVibrator.areAllPrimitivesSupported(
-                                    VibrationEffect.Composition.PRIMITIVE_TICK);
+                                    VibrationEffect.Composition.PRIMITIVE_CLICK);
                         }
                         if (cachedPrimitivesReady) {
-                            VibrationEffect effect = VibrationEffect.startComposition()
-                                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, 0.62f)
+                            effect = VibrationEffect.startComposition()
+                                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, 0.85f)
                                     .compose();
-                            cachedVibrator.vibrate(effect);
-                            return;
+                        } else if (cachedVibrator.areAllPrimitivesSupported(
+                                VibrationEffect.Composition.PRIMITIVE_TICK)) {
+                            effect = VibrationEffect.startComposition()
+                                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, 0.90f)
+                                    .compose();
                         }
                     }
-                    if (Build.VERSION.SDK_INT >= 29) {
-                        cachedVibrator.vibrate(
-                                VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK));
-                        return;
+                    if (effect == null && Build.VERSION.SDK_INT >= 29) {
+                        effect = VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK);
                     }
-                    cachedVibrator.vibrate(VibrationEffect.createOneShot(8L, 120));
+                    if (effect == null) {
+                        effect = VibrationEffect.createOneShot(10L, 180);
+                    }
+                    if (Build.VERSION.SDK_INT >= 33) {
+                        VibrationAttributes attrs = new VibrationAttributes.Builder()
+                                .setUsage(VibrationAttributes.USAGE_HARDWARE_FEEDBACK)
+                                .build();
+                        cachedVibrator.vibrate(effect, attrs);
+                    } else {
+                        cachedVibrator.vibrate(effect);
+                    }
                     return;
                 }
             }
             key.performHapticFeedback(
-                    HapticFeedbackConstants.CLOCK_TICK,
-                    HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                    HapticFeedbackConstants.KEYBOARD_TAP,
+                    HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING
+                            | HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         } catch (Throwable ignored) {
         }
     }
@@ -340,6 +357,7 @@ public final class GboardLiquidGlassRuntime {
             } else if (candidateKey) {
                 reconcileCandidatePill(softKeyView, existing);
             } else {
+                ensureHeaderIconContrast(softKeyView, target, dark);
                 applyEdgeKeyWidth(softKeyView, existing, target, stdKeyW);
                 nudgeMainContentY(softKeyView, target, dp);
                 placeHintsIfNeeded(softKeyView, existing, target, hintsOn, dark);
@@ -383,6 +401,7 @@ public final class GboardLiquidGlassRuntime {
         } else if (candidateKey) {
             reconcileCandidatePill(softKeyView, drawable);
         } else {
+            ensureHeaderIconContrast(softKeyView, target, dark);
             applyEdgeKeyWidth(softKeyView, drawable, target, stdKeyW);
             nudgeMainContentY(softKeyView, target, dp);
             placeHintsIfNeeded(softKeyView, drawable, target, hintsOn, dark);
@@ -458,6 +477,24 @@ public final class GboardLiquidGlassRuntime {
             drawable.setHorizontalCapOverride(left, right);
         } else {
             drawable.setHorizontalCapOverride(Float.NaN, Float.NaN);
+        }
+    }
+
+    private static void ensureHeaderIconContrast(View softKeyView, Target target, boolean dark) {
+        if (!target.pillShape || !target.actionKey || !isInHeader(softKeyView)
+                || !(softKeyView instanceof ViewGroup group)) {
+            return;
+        }
+        ArrayList<View> all = new ArrayList<>();
+        collectAll(group, all);
+        int tint = dark ? 0xFFF1F3F4 : 0xFF1F2329;
+        for (int i = 0; i < all.size(); i++) {
+            View v = all.get(i);
+            if (v instanceof ImageView iv && iv.getVisibility() == View.VISIBLE
+                    && iv.getDrawable() != null && !isBackgroundIconImage(iv)) {
+                SAVED_ORIGINAL_IMAGE_FILTERS.putIfAbsent(iv, iv.getColorFilter());
+                iv.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
+            }
         }
     }
 
@@ -868,6 +905,9 @@ public final class GboardLiquidGlassRuntime {
             if (SAVED_ORIGINAL_IMAGE_DRAWABLES.containsKey(img)) {
                 img.setImageDrawable(SAVED_ORIGINAL_IMAGE_DRAWABLES.remove(img));
             }
+            if (SAVED_ORIGINAL_IMAGE_FILTERS.containsKey(img)) {
+                img.setColorFilter(SAVED_ORIGINAL_IMAGE_FILTERS.remove(img));
+            }
             if (img.getTranslationX() != 0f || img.getTranslationY() != 0f) {
                 img.setTranslationX(0f);
                 img.setTranslationY(0f);
@@ -988,14 +1028,19 @@ public final class GboardLiquidGlassRuntime {
         if (apBg != null) {
             return new Target(apBg, false, false);
         }
+        boolean headerIcon = isInHeader(softKeyView)
+                && mainText(softKeyView) == null
+                && softKeyView.getWidth() > 0
+                && softKeyView.getHeight() > 0
+                && softKeyView.getWidth() <= softKeyView.getHeight() * 1.4f;
         View innerBgChild = findVisibleBgChild(softKeyView);
         if (innerBgChild != null) {
-            return new Target(innerBgChild, isImeAction, false);
+            return new Target(innerBgChild, isImeAction || headerIcon, headerIcon);
         }
         if (softKeyView.getBackground() != null
                 || softKeyView.getForeground() != null
                 || (softKeyView.getWidth() > 0 && softKeyView.getHeight() > 0)) {
-            return new Target(softKeyView, isImeAction, false);
+            return new Target(softKeyView, isImeAction || headerIcon, headerIcon);
         }
         return null;
     }
@@ -1518,7 +1563,7 @@ public final class GboardLiquidGlassRuntime {
             targetH = v.getHeight();
         }
         float cy = v.getHeight() * 0.5f;
-        float padX = 10f * dp;
+        float padX = Math.max(4f * dp, Math.min(10f * dp, Math.min(u.left, full.right - u.right)));
         float left = u.left - padX;
         float right = u.right + padX;
         if (right - left < targetH) {
@@ -1584,12 +1629,22 @@ public final class GboardLiquidGlassRuntime {
 
     private static void reconcileExtraGlassViews(View v, ConfigSnapshot cfg, boolean dark) {
         if (v == null || !v.isShown() || v.getWidth() <= 0 || v.getHeight() <= 0) return;
-        boolean clip = hasSemanticToken(v, CLIPBOARD_ITEM_TAG);
-        boolean trashBtn = !clip && "gboard_patches_clipboard_clear_all_btn".equals(v.getTag());
-        boolean chip = !clip && !trashBtn && (hasSemanticToken(v, ".bg-chip-item-suggestion")
+        if ("gboard-second-toolbar-surface.keyboard-header-area".equals(v.getTag())) {
+            Drawable bg = v.getBackground();
+            if (bg != null) {
+                TRACKED_SOFT_KEYS.put(v, Boolean.TRUE);
+                SAVED_ORIGINAL_BACKGROUNDS.putIfAbsent(v, bg);
+                v.setBackground(null);
+            }
+        }
+        boolean secondToolbarBtn = v.getParent() instanceof ViewGroup parentGroup
+                && "gboard-second-toolbar-buttons".equals(parentGroup.getTag());
+        boolean clip = !secondToolbarBtn && hasSemanticToken(v, CLIPBOARD_ITEM_TAG);
+        boolean trashBtn = !secondToolbarBtn && !clip && "gboard_patches_clipboard_clear_all_btn".equals(v.getTag());
+        boolean chip = !secondToolbarBtn && !clip && !trashBtn && (hasSemanticToken(v, ".bg-chip-item-suggestion")
                 || hasSemanticToken(v, ".bg-chip-item-suggestion-widget")
                 || isSuggestionPillContainer(v));
-        if (clip || chip || trashBtn) {
+        if (clip || chip || trashBtn || secondToolbarBtn) {
             TRACKED_SOFT_KEYS.put(v, Boolean.TRUE);
             Drawable currentBg = v.getBackground();
             if (currentBg != null && !(currentBg instanceof GboardLiquidGlassKeyDrawable)) {
@@ -1597,7 +1652,7 @@ public final class GboardLiquidGlassRuntime {
             } else if (currentBg == null && !SAVED_ORIGINAL_BACKGROUNDS.containsKey(v)) {
                 SAVED_ORIGINAL_BACKGROUNDS.put(v, null);
             }
-            boolean pill = chip || trashBtn;
+            boolean pill = chip || trashBtn || secondToolbarBtn;
             GboardLiquidGlassKeyDrawable drawable;
             if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
                     && existing.matches(dark, false, pill)) {
@@ -1621,9 +1676,32 @@ public final class GboardLiquidGlassRuntime {
                 if (v instanceof android.widget.ImageView iv) {
                     iv.setColorFilter(dark ? 0xFFF1F3F4 : 0xFF1F2329, android.graphics.PorterDuff.Mode.SRC_IN);
                 }
+            } else if (secondToolbarBtn) {
+                if (v instanceof ViewGroup btnGroup) {
+                    for (int i = 0; i < btnGroup.getChildCount(); i++) {
+                        View ch = btnGroup.getChildAt(i);
+                        if (ch instanceof ImageView iv && iv.getDrawable() != null) {
+                            SAVED_ORIGINAL_IMAGE_FILTERS.putIfAbsent(iv, iv.getColorFilter());
+                            iv.setColorFilter(dark ? 0xFFF1F3F4 : 0xFF1F2329, PorterDuff.Mode.SRC_IN);
+                        } else if (ch instanceof TextView tv) {
+                            SAVED_HINT_COLORS.putIfAbsent(tv, tv.getTextColors());
+                            tv.setTextColor(dark ? 0xFFF1F3F4 : 0xFF1F2329);
+                        }
+                    }
+                }
             } else {
                 stripInnerFills(v, v.getContext());
                 drawable.setCustomPillRect(computePillRect(v, dp));
+                if (v instanceof ViewGroup pillGroup) {
+                    ArrayList<View> leaves = new ArrayList<>();
+                    collectAll(pillGroup, leaves);
+                    float ty = 1.0f * dp;
+                    for (int i = 0; i < leaves.size(); i++) {
+                        if (leaves.get(i) instanceof TextView tv && Math.abs(tv.getTranslationY() - ty) > 0.25f) {
+                            tv.setTranslationY(ty);
+                        }
+                    }
+                }
             }
             return;
         }

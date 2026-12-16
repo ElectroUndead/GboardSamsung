@@ -24297,4 +24297,48 @@ Huendelea kufanya kazi: Sauti maalum, mapendekezo laini na mikato ya maandishi.<
         <translation locale="nl">Schakel sneltoetsen ook in voor Russische en andere QWERTY-indelingen.</translation>
         <translation locale="sw">Washa pia njia za mkato kwenye mipangilio ya Kirusi na QWERTY nyingine.</translation>
     </string>
+    <string name="gboard_patches_floating_web_search_tile_label">
+        <translation locale="en">Web Search</translation>
+        <translation locale="ru">Веб-поиск</translation>
+        <translation locale="uk">Вебпошук</translation>
+        <translation locale="es">Búsqueda web</translation>
+        <translation locale="pt">Pesquisa web</translation>
+        <translation locale="de">Websuche</translation>
+        <translation locale="fr">Recherche web</translation>
+        <translation locale="it">Ricerca web</translation>
+        <translation locale="pl">Szukaj w sieci</translation>
+        <translation locale="tr">Web araması</translation>
+        <translation locale="ar">بحث الويب</translation>
+        <translation locale="fa">جستجوی وب</translation>
+        <translation locale="hi">वेब खोज</translation>
+        <translation locale="zh">网页搜索</translation>
+        <translation locale="ja">ウェブ検索</translation>
+        <translation locale="ko">웹 검색</translation>
+        <translation locale="id">Cari di web</translation>
+        <translation locale="vi">Tìm trên web</translation>
+        <translation locale="nl">Zoeken op web</translation>
+        <translation locale="sw">Utafutaji wavuti</translation>
+    </string>
+    <string name="gboard_patches_manual_incognito_tile_label">
+        <translation locale="en">Incognito</translation>
+        <translation locale="ru">Инкогнито</translation>
+        <translation locale="uk">Інкогніто</translation>
+        <translation locale="es">Incógnito</translation>
+        <translation locale="pt">Anônimo</translation>
+        <translation locale="de">Inkognito</translation>
+        <translation locale="fr">Navigation privée</translation>
+        <translation locale="it">Incognito</translation>
+        <translation locale="pl">Incognito</translation>
+        <translation locale="tr">Gizli mod</translation>
+        <translation locale="ar">التصفح الخفي</translation>
+        <translation locale="fa">ناشناس</translation>
+        <translation locale="hi">गुप्त मोड</translation>
+        <translation locale="zh">无痕模式</translation>
+        <translation locale="ja">シークレット</translation>
+        <translation locale="ko">시크릿</translation>
+        <translation locale="id">Samaran</translation>
+        <translation locale="vi">Ẩn danh</translation>
+        <translation locale="nl">Incognito</translation>
+        <translation locale="sw">Hali fiche</translation>
+    </string>
 </settings-text>
