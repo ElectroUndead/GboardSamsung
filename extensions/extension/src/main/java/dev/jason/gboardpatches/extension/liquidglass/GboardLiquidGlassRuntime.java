@@ -1619,7 +1619,7 @@ public final class GboardLiquidGlassRuntime {
         return hasText && hasImage;
     }
 
-    private static RectF computePillRect(View v, float dp) {
+    private static RectF computePillRect(View v, float dp, RectF outContentUnion) {
         RectF full = new RectF(0f, 0f, v.getWidth(), v.getHeight());
         if (!(v instanceof ViewGroup group) || group.getChildCount() == 0) {
             return full;
@@ -1629,18 +1629,32 @@ public final class GboardLiquidGlassRuntime {
         if (u.isEmpty()) {
             return full;
         }
+        if (outContentUnion != null) {
+            outContentUnion.set(u);
+        }
         float targetH = Math.min(Math.max(0f, v.getHeight() - 4f * dp), 34f * dp);
         if (targetH < 24f * dp) {
             targetH = v.getHeight();
         }
         float cy = v.getHeight() * 0.5f;
-        float padX = Math.max(4f * dp, Math.min(10f * dp, Math.min(u.left, full.right - u.right)));
-        float left = u.left - padX;
-        float right = u.right + padX;
-        if (right - left < targetH) {
-            float cx = u.centerX();
-            left = cx - targetH * 0.5f;
-            right = cx + targetH * 0.5f;
+        float padX = 10f * dp;
+        float desiredW = Math.max(targetH, u.width() + 2f * padX);
+        float left;
+        float right;
+        if (desiredW >= full.width()) {
+            left = 0f;
+            right = full.width();
+        } else {
+            left = u.centerX() - desiredW * 0.5f;
+            right = u.centerX() + desiredW * 0.5f;
+            if (left < 0f) {
+                right -= left;
+                left = 0f;
+            }
+            if (right > full.width()) {
+                left -= (right - full.width());
+                right = full.width();
+            }
         }
         RectF r = new RectF(left, cy - targetH * 0.5f, right, cy + targetH * 0.5f);
         r.intersect(full);
@@ -1772,11 +1786,31 @@ public final class GboardLiquidGlassRuntime {
                 }
             } else {
                 stripInnerFills(v, v.getContext());
-                drawable.setCustomPillRect(computePillRect(v, dp));
+                RectF contentUnion = new RectF();
+                RectF pillRect = computePillRect(v, dp, contentUnion);
+                drawable.setCustomPillRect(pillRect);
                 if (v instanceof ViewGroup pillGroup) {
+                    if (!contentUnion.isEmpty()) {
+                        float dx = pillRect.centerX() - contentUnion.centerX();
+                        if (Math.abs(dx) > 0.5f) {
+                            for (int i = 0; i < pillGroup.getChildCount(); i++) {
+                                View ch = pillGroup.getChildAt(i);
+                                if (ch.getVisibility() == View.VISIBLE) {
+                                    ch.setTranslationX(ch.getTranslationX() + dx);
+                                }
+                            }
+                        }
+                    }
+                    boolean hasCardThumb = false;
+                    for (int i = 0; i < pillGroup.getChildCount(); i++) {
+                        if (pillGroup.getChildAt(i).getClass().getName().endsWith("CardView")) {
+                            hasCardThumb = true;
+                            break;
+                        }
+                    }
                     ArrayList<View> leaves = new ArrayList<>();
                     collectAll(pillGroup, leaves);
-                    float ty = 1.0f * dp;
+                    float ty = hasCardThumb ? 0f : 1.0f * dp;
                     for (int i = 0; i < leaves.size(); i++) {
                         if (leaves.get(i) instanceof TextView tv && Math.abs(tv.getTranslationY() - ty) > 0.25f) {
                             tv.setTranslationY(ty);

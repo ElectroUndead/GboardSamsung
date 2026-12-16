@@ -169,7 +169,8 @@ public final class GboardLiquidGlassSettings {
     }
 
     public static int readReleaseClickStrength(SharedPreferences preferences) {
-        return readPercent(preferences, PREF_KEY_RELEASE_CLICK_STRENGTH, DEFAULT_RELEASE_CLICK_STRENGTH, MIN_RELEASE_CLICK_STRENGTH, MAX_RELEASE_CLICK_STRENGTH);
+        return clamp(readInt(preferences, PREF_KEY_RELEASE_CLICK_STRENGTH, DEFAULT_RELEASE_CLICK_STRENGTH),
+                MIN_RELEASE_CLICK_STRENGTH, MAX_RELEASE_CLICK_STRENGTH);
     }
 
     public static boolean writeReleaseClickStrength(Context context, int value) {

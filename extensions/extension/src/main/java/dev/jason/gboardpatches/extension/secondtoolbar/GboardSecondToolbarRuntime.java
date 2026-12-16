@@ -42,6 +42,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import dev.jason.gboardpatches.extension.toolbarroundchips.GboardToolbarRoundChipsRuntime;
+import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettings;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -1090,6 +1091,14 @@ public final class GboardSecondToolbarRuntime {
 
     static void syncHeaderBackground(View toolbarView, View headerHolder) {
         if (toolbarView == null || headerHolder == null) {
+            return;
+        }
+        if (GboardLiquidGlassSettings.isEnabled(toolbarView.getContext())) {
+            toolbarView.setBackground(null);
+            View surfaceView = toolbarView.findViewWithTag(SURFACE_TAG);
+            if (surfaceView != null) {
+                surfaceView.setBackground(null);
+            }
             return;
         }
         Resources resources = toolbarView.getResources();
