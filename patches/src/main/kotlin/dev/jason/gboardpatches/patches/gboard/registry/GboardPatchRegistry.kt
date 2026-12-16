@@ -272,8 +272,8 @@ val gboardSpacebarLogoPatch = gboardPublicResourcePatch(
 val gboardSamsungSpacebarGesturesPatch = gboardPublicResourcePatch(
     featureId = "samsung_spacebar_gestures",
     name = "Samsung Spacebar Gestures",
-    description = "Enable Samsung-style spacebar gestures: swipe left/right to switch languages, long-press to move the cursor, and optionally hide the language switch key.\n" +
-        "Жесты на пробеле в стиле Samsung: свайп влево/вправо переключает язык, удержание перемещает курсор, а также доступна настройка скрытия клавиши переключения языка.",
+    description = "Enable Samsung-style spacebar gestures: swipe left/right to switch languages, long-press to move the cursor in 2D with smooth swipe acceleration and edge auto-repeat when holding near the left or right edge, and optionally hide the language switch key.\n" +
+        "Жесты на пробеле в стиле Samsung: свайп влево/вправо переключает язык, удержание открывает 2D-перемещение курсора с плавным ускорением на быстрых свайпах и авто-доездом при удержании у левого или правого края экрана, а также доступна настройка скрытия клавиши переключения языка.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -455,8 +455,8 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
 val gboardCursorMagnifierPatch = gboardPublicResourcePatch(
     featureId = "cursor_magnifier",
     name = "Cursor Magnifier",
-    description = "Show an adaptive floating cursor magnifier during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes. Also upgrades cursor movement with smooth acceleration on fast swipes and edge auto-repeat when holding at the left or right screen edge.\n" +
-        "Показывает адаптивную всплывающую лупу курсора при перемещении курсора пробелом во внешних приложениях и встроенных редакторах (Переводчик, поиск), подстраиваясь под Liquid Glass, Frosted Glass и обычную тему. Также дорабатывает передвижение курсора: добавляет плавное ускорение на быстрых свайпах и авто-доезд при удержании пальца у левого или правого края экрана.",
+    description = "Show an adaptive floating cursor magnifier during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes.\n" +
+        "Показывает адаптивную всплывающую лупу курсора при перемещении курсора пробелом во внешних приложениях и встроенных редакторах (Переводчик, поиск), подстраиваясь под Liquid Glass, Frosted Glass и обычную тему.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
