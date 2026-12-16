@@ -155,8 +155,8 @@ public final class GboardCursorMagnifierPopup {
 
             float dp = context.getResources().getDisplayMetrics().density;
             int screenW = context.getResources().getDisplayMetrics().widthPixels;
-            int pillW = Math.min(Math.round(184f * dp), Math.max(Math.round(136f * dp), screenW - Math.round(24f * dp)));
-            int pillH = Math.round(84f * dp);
+            int pillW = Math.min(Math.round(152f * dp), Math.max(Math.round(124f * dp), screenW - Math.round(24f * dp)));
+            int pillH = Math.round(92f * dp);
 
             int[] anchor = resolveAnchorPosition(holder, internalEditor, pillW, pillH, dp, lineFraction);
             PopupWindow popup = ensurePopup(context, pillW, pillH, style, dp);
@@ -511,10 +511,10 @@ public final class GboardCursorMagnifierPopup {
             float baseline = cardRect.centerY() - (fm.ascent + fm.descent) * 0.5f;
 
             // Soft fade out near the left/right edges of the rounded stadium loupe
-            float fadeEdge = cardRect.left + 10f * dp;
-            float fadeInnerL = cardRect.left + 28f * dp;
-            float fadeInnerR = cardRect.right - 28f * dp;
-            float fadeEdgeR = cardRect.right - 10f * dp;
+            float fadeEdge = cardRect.left + 8f * dp;
+            float fadeInnerL = cardRect.left + 24f * dp;
+            float fadeInnerR = cardRect.right - 24f * dp;
+            float fadeEdgeR = cardRect.right - 8f * dp;
             int transparentText = textColor & 0x00FFFFFF;
             textPaint.setShader(new LinearGradient(
                     fadeEdge, 0f, fadeEdgeR, 0f,

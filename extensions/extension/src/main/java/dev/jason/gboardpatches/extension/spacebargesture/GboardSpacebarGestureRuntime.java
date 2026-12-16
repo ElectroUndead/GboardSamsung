@@ -30,6 +30,12 @@ import java.util.WeakHashMap;
  */
 public final class GboardSpacebarGestureRuntime {
     private static final String HEADER_ID_NAME = "keyboard_header_view_holder";
+    private static final float EDGE_ENTER_DP = 16f;
+    private static final float EDGE_EXIT_DP = 24f;
+    private static final long EDGE_INITIAL_DELAY_MS = 190L;
+    private static final long EDGE_REPEAT_START_INTERVAL_MS = 75L;
+    private static final long EDGE_REPEAT_MIN_INTERVAL_MS = 42L;
+    private static final long EDGE_FAST_BURST_HOLD_MS = 700L;
     private static final Map<View, HolderSession> SESSIONS = new WeakHashMap<>();
     private static final GboardSpacebarSwipeDirectionResolver SWIPE_DIRECTION_RESOLVER =
             new GboardSpacebarSwipeDirectionResolver();
@@ -107,12 +113,14 @@ public final class GboardSpacebarGestureRuntime {
 
         if (action == MotionEvent.ACTION_POINTER_DOWN) {
             cancelPendingLongPress(session);
+            cancelEdgeAutoRepeat(session);
             session.clearActiveEditor();
             return session.state.onPointerDown();
         }
 
         if (action == MotionEvent.ACTION_CANCEL || action == MotionEvent.ACTION_UP) {
             cancelPendingLongPress(session);
+            cancelEdgeAutoRepeat(session);
             GboardSpacebarCursorOverlay.hide();
             GboardCursorMagnifierPopup.hide();
             session.clearActiveEditor();
@@ -216,6 +224,12 @@ public final class GboardSpacebarGestureRuntime {
             }
         }
 
+        if (session.state.getState() == GboardSpacebarGestureState.State.CURSOR_MODE) {
+            updateEdgeAutoRepeat(holder, session, activeService, getRawX(event, pointerIndex), density);
+        } else {
+            cancelEdgeAutoRepeat(session);
+        }
+
         if (result.verticalDpadSteps != 0) {
             EditText internalEditor = findVisibleInternalImeEditor(holder);
             if (internalEditor != null) {
@@ -255,6 +269,7 @@ public final class GboardSpacebarGestureRuntime {
 
     private static boolean abortOrReset(HolderSession session) {
         cancelPendingLongPress(session);
+        cancelEdgeAutoRepeat(session);
         GboardSpacebarCursorOverlay.hide();
         GboardCursorMagnifierPopup.hide();
         session.clearActiveEditor();
@@ -451,6 +466,104 @@ public final class GboardSpacebarGestureRuntime {
         }
     }
 
+    private static void updateEdgeAutoRepeat(
+            View holder, HolderSession session, InputMethodService service, float rawX, float density) {
+        int screenW = holder.getResources().getDisplayMetrics().widthPixels;
+        if (screenW <= 0) {
+            cancelEdgeAutoRepeat(session);
+            return;
+        }
+        float safeDensity = density > 0f ? density : 1f;
+        float enterPx = EDGE_ENTER_DP * safeDensity;
+        float exitPx = EDGE_EXIT_DP * safeDensity;
+        int currentDir = session.edgeRepeatDirection;
+        int nextDir = 0;
+        if (currentDir < 0) {
+            if (rawX <= exitPx) {
+                nextDir = -1;
+            }
+        } else if (currentDir > 0) {
+            if (rawX >= screenW - exitPx) {
+                nextDir = 1;
+            }
+        } else {
+            if (rawX <= enterPx) {
+                nextDir = -1;
+            } else if (rawX >= screenW - enterPx) {
+                nextDir = 1;
+            }
+        }
+        if (nextDir == 0) {
+            cancelEdgeAutoRepeat(session);
+            return;
+        }
+        if (nextDir == currentDir && session.pendingEdgeRepeat != null) {
+            return;
+        }
+        cancelEdgeAutoRepeat(session);
+        Handler handler = getMainHandler();
+        if (handler == null) {
+            return;
+        }
+        session.edgeRepeatDirection = nextDir;
+        session.edgeRepeatStartMs = SystemClock.uptimeMillis();
+        Runnable runnable = new Runnable() {
+            @Override
+            public void run() {
+                if (session.pendingEdgeRepeat != this
+                        || session.edgeRepeatDirection == 0
+                        || !holder.isAttachedToWindow()
+                        || !holder.isShown()
+                        || session.state.getState() != GboardSpacebarGestureState.State.CURSOR_MODE) {
+                    cancelEdgeAutoRepeat(session);
+                    return;
+                }
+                long heldMs = Math.max(0L, SystemClock.uptimeMillis() - session.edgeRepeatStartMs);
+                int steps = heldMs >= EDGE_FAST_BURST_HOLD_MS
+                        ? 2 * session.edgeRepeatDirection
+                        : session.edgeRepeatDirection;
+                EditText internalEditor = findVisibleInternalImeEditor(holder);
+                if (internalEditor != null) {
+                    GboardSpacebarCursorSender.sendHorizontalSteps(internalEditor, steps);
+                    GboardCursorMagnifierPopup.showOrUpdate(holder, service, internalEditor);
+                } else {
+                    InputMethodService ims = service != null ? service : resolveInputMethodService(holder);
+                    InputConnection connection = ims == null ? null : ims.getCurrentInputConnection();
+                    if (connection == null) {
+                        abortOrReset(session);
+                        return;
+                    }
+                    GboardSpacebarCursorSender.sendHorizontalSteps(connection, steps);
+                    GboardCursorMagnifierPopup.showOrUpdate(holder, ims, null);
+                    scheduleDelayedMagnifierRefresh(holder, session, ims);
+                }
+                float ramp = Math.min(1f, heldMs / (float) EDGE_FAST_BURST_HOLD_MS);
+                long nextDelay = Math.round(
+                        EDGE_REPEAT_START_INTERVAL_MS
+                                - ramp * (EDGE_REPEAT_START_INTERVAL_MS - EDGE_REPEAT_MIN_INTERVAL_MS));
+                Handler h = getMainHandler();
+                if (h != null && session.pendingEdgeRepeat == this) {
+                    h.postDelayed(this, nextDelay);
+                }
+            }
+        };
+        session.pendingEdgeRepeat = runnable;
+        handler.postDelayed(runnable, EDGE_INITIAL_DELAY_MS);
+    }
+
+    private static void cancelEdgeAutoRepeat(HolderSession session) {
+        session.edgeRepeatDirection = 0;
+        session.edgeRepeatStartMs = 0L;
+        Runnable runnable = session.pendingEdgeRepeat;
+        if (runnable != null) {
+            Handler handler = getMainHandler();
+            if (handler != null) {
+                handler.removeCallbacks(runnable);
+            }
+            session.pendingEdgeRepeat = null;
+        }
+    }
+
     private static Handler getMainHandler() {
         Handler handler = mainHandler;
         if (handler == null) {
@@ -465,6 +578,7 @@ public final class GboardSpacebarGestureRuntime {
 
     private static void resetSession(HolderSession session) {
         cancelPendingLongPress(session);
+        cancelEdgeAutoRepeat(session);
         GboardSpacebarCursorOverlay.hide();
         GboardCursorMagnifierPopup.hide();
         session.state.reset();
@@ -538,6 +652,9 @@ public final class GboardSpacebarGestureRuntime {
     private static final class HolderSession {
         final GboardSpacebarGestureState state = new GboardSpacebarGestureState();
         Runnable pendingLongPress;
+        Runnable pendingEdgeRepeat;
+        int edgeRepeatDirection;
+        long edgeRepeatStartMs;
         long lastDownTime;
         float lastLocalX;
         float lastLocalY;

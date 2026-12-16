@@ -455,8 +455,8 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
 val gboardCursorMagnifierPatch = gboardPublicResourcePatch(
     featureId = "cursor_magnifier",
     name = "Cursor Magnifier",
-    description = "Show an adaptive floating cursor magnifier pill during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes.\n" +
-        "Показывает адаптивную всплывающую лупу курсора при перемещении курсора пробелом во внешних приложениях и встроенных редакторах (Переводчик, поиск), подстраиваясь под Liquid Glass, Frosted Glass и обычную тему.",
+    description = "Show an adaptive floating cursor magnifier during spacebar cursor control across external apps and built-in Gboard editors, matching Liquid Glass, Frosted Glass, or Stock themes. Also upgrades cursor movement with smooth acceleration on fast swipes and edge auto-repeat when holding at the left or right screen edge.\n" +
+        "Показывает адаптивную всплывающую лупу курсора при перемещении курсора пробелом во внешних приложениях и встроенных редакторах (Переводчик, поиск), подстраиваясь под Liquid Glass, Frosted Glass и обычную тему. Также дорабатывает передвижение курсора: добавляет плавное ускорение на быстрых свайпах и авто-доезд при удержании пальца у левого или правого края экрана.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
