@@ -6,6 +6,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
@@ -20,7 +21,6 @@ import android.text.Selection;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.widget.EditText;
@@ -35,10 +35,9 @@ import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 import dev.jason.gboardpatches.extension.textshortcuts.GboardTextShortcutsRuntime;
 
 /**
- * Adaptive floating cursor magnifier shown during spacebar cursor control.
- * Supports both external InputConnection editors and internal Gboard EditText fields
- * (Translate, Emoji/GIF search), automatically adapts to Liquid Glass, Frosted Glass,
- * and Stock themes (dark and light), and is strictly disabled on password fields.
+ * Adaptive floating cursor magnifier loupe shown during spacebar cursor control.
+ * Matches the compact rounded stadium loupe style with large magnified text,
+ * glowing centered blue caret, edge fade, and horizontal cursor tracking.
  */
 public final class GboardCursorMagnifierPopup {
     public static final int STYLE_STOCK = 0;
@@ -107,6 +106,7 @@ public final class GboardCursorMagnifierPopup {
         }
         try {
             WindowText windowText = null;
+            float lineFraction = 0.5f;
             if (internalEditor != null) {
                 if (isPasswordInputType(internalEditor.getInputType())) {
                     hide();
@@ -137,6 +137,12 @@ public final class GboardCursorMagnifierPopup {
                     return;
                 }
                 windowText = buildWindowText(before, after);
+                int beforeLineLen = currentLineLength(before, true);
+                int afterLineLen = currentLineLength(after, false);
+                int totalLineLen = beforeLineLen + afterLineLen;
+                if (totalLineLen > 0) {
+                    lineFraction = Math.max(0f, Math.min(1f, beforeLineLen / (float) totalLineLen));
+                }
             } else {
                 return;
             }
@@ -149,10 +155,10 @@ public final class GboardCursorMagnifierPopup {
 
             float dp = context.getResources().getDisplayMetrics().density;
             int screenW = context.getResources().getDisplayMetrics().widthPixels;
-            int pillW = Math.min(Math.round(280f * dp), Math.max(Math.round(136f * dp), screenW - Math.round(32f * dp)));
-            int pillH = Math.round(48f * dp);
+            int pillW = Math.min(Math.round(148f * dp), Math.max(Math.round(118f * dp), screenW - Math.round(24f * dp)));
+            int pillH = Math.round(72f * dp);
 
-            int[] anchor = resolveAnchorPosition(holder, internalEditor, pillW, pillH, dp);
+            int[] anchor = resolveAnchorPosition(holder, internalEditor, pillW, pillH, dp, lineFraction);
             PopupWindow popup = ensurePopup(context, pillW, pillH, style, dp);
             MagnifierView magView = viewRef.get();
             if (magView == null) {
@@ -168,6 +174,19 @@ public final class GboardCursorMagnifierPopup {
             }
         } catch (Throwable ignored) {
         }
+    }
+
+    private static int currentLineLength(CharSequence text, boolean fromEnd) {
+        if (text == null || text.length() == 0) {
+            return 0;
+        }
+        String s = text.toString().replace("\r", "");
+        if (fromEnd) {
+            int idx = s.lastIndexOf('\n');
+            return idx >= 0 ? s.length() - idx - 1 : s.length();
+        }
+        int idx = s.indexOf('\n');
+        return idx >= 0 ? idx : s.length();
     }
 
     public static void hide() {
@@ -213,8 +232,8 @@ public final class GboardCursorMagnifierPopup {
         }
         try {
             int radius = style == STYLE_FROSTED_GLASS
-                    ? Math.round(22f * dp)
-                    : (style == STYLE_LIQUID_GLASS ? Math.round(14f * dp) : 0);
+                    ? Math.round(24f * dp)
+                    : (style == STYLE_LIQUID_GLASS ? Math.round(18f * dp) : 0);
             java.lang.reflect.Method m = PopupWindow.class.getMethod("setBackgroundBlurRadius", int.class);
             m.invoke(popup, radius);
         } catch (Throwable ignored) {
@@ -222,10 +241,11 @@ public final class GboardCursorMagnifierPopup {
     }
 
     private static int[] resolveAnchorPosition(
-            View holder, EditText internalEditor, int pillW, int pillH, float dp) {
+            View holder, EditText internalEditor, int pillW, int pillH, float dp, float lineFraction) {
         int screenW = holder.getResources().getDisplayMetrics().widthPixels;
         int minTop = Math.round(28f * dp);
-        int gap = Math.round(10f * dp);
+        int gap = Math.round(8f * dp);
+        int marginX = Math.round(6f * dp);
 
         if (internalEditor != null && internalEditor.isShown() && internalEditor.getWidth() > 0) {
             int[] edLoc = new int[2];
@@ -239,7 +259,7 @@ public final class GboardCursorMagnifierPopup {
                         + layout.getPrimaryHorizontal(sel) - internalEditor.getScrollX();
                 x = Math.round(cursorX - pillW * 0.5f);
             }
-            x = Math.max(Math.round(12f * dp), Math.min(screenW - pillW - Math.round(12f * dp), x));
+            x = Math.max(marginX, Math.min(screenW - pillW - marginX, x));
             int y = Math.max(minTop, edLoc[1] - pillH - gap);
             return new int[]{x, y};
         }
@@ -250,8 +270,10 @@ public final class GboardCursorMagnifierPopup {
                 : holder;
         int[] loc = new int[2];
         anchorView.getLocationOnScreen(loc);
-        int x = loc[0] + (anchorView.getWidth() - pillW) / 2;
-        x = Math.max(Math.round(12f * dp), Math.min(screenW - pillW - Math.round(12f * dp), x));
+        int trackLeft = marginX;
+        int trackRight = Math.max(trackLeft, screenW - pillW - marginX);
+        int x = Math.round(trackLeft + (trackRight - trackLeft) * lineFraction);
+        x = Math.max(marginX, Math.min(screenW - pillW - marginX, x));
         int y = Math.max(minTop, loc[1] - pillH - gap);
         return new int[]{x, y};
     }
@@ -329,19 +351,19 @@ public final class GboardCursorMagnifierPopup {
             }
             cur = cur.getParent() instanceof View p ? p : null;
         }
-        return dark ? 0xFF2B2E33 : 0xFFFFFFFF;
+        return dark ? 0xE622252B : 0xF5FFFFFF;
     }
 
     private static int adjustSurfaceBrightness(int color, boolean dark) {
         float[] hsv = new float[3];
         Color.colorToHSV(color, hsv);
         if (dark) {
-            hsv[2] = Math.min(0.28f, Math.max(0.14f, hsv[2] + 0.06f));
+            hsv[2] = Math.min(0.24f, Math.max(0.11f, hsv[2] + 0.04f));
         } else {
             hsv[2] = Math.max(0.95f, hsv[2]);
-            hsv[1] = Math.min(0.08f, hsv[1]);
+            hsv[1] = Math.min(0.06f, hsv[1]);
         }
-        return Color.HSVToColor(255, hsv);
+        return Color.HSVToColor(235, hsv);
     }
 
     private static boolean isPasswordInputType(int inputType) {
@@ -362,10 +384,12 @@ public final class GboardCursorMagnifierPopup {
         private final float dp;
         private final RectF cardRect = new RectF();
         private final RectF innerRect = new RectF();
+        private final Path clipPath = new Path();
         private final Paint bgPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint specPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint caretGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint caretPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         private String left = "";
@@ -373,7 +397,7 @@ public final class GboardCursorMagnifierPopup {
         private int style = STYLE_STOCK;
         private boolean dark = true;
         private boolean amoled = false;
-        private int stockSurface = 0xFF2B2E33;
+        private int stockSurface = 0xE622252B;
 
         MagnifierView(Context context) {
             super(context);
@@ -381,11 +405,14 @@ public final class GboardCursorMagnifierPopup {
             setLayerType(LAYER_TYPE_SOFTWARE, null);
             borderPaint.setStyle(Paint.Style.STROKE);
             specPaint.setStyle(Paint.Style.STROKE);
-            textPaint.setTextSize(17.5f * dp);
+            textPaint.setTextSize(29f * dp);
             textPaint.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+            caretGlowPaint.setStyle(Paint.Style.STROKE);
+            caretGlowPaint.setStrokeCap(Paint.Cap.ROUND);
+            caretGlowPaint.setStrokeWidth(7.5f * dp);
             caretPaint.setStyle(Paint.Style.STROKE);
             caretPaint.setStrokeCap(Paint.Cap.ROUND);
-            caretPaint.setStrokeWidth(2.2f * dp);
+            caretPaint.setStrokeWidth(3.2f * dp);
         }
 
         void updateState(WindowText wt, int style, boolean dark, boolean amoled, int stockSurface) {
@@ -394,20 +421,20 @@ public final class GboardCursorMagnifierPopup {
             this.style = style;
             this.dark = dark;
             this.amoled = amoled;
-            this.stockSurface = stockSurface != 0 ? stockSurface : (dark ? 0xFF2B2E33 : 0xFFFFFFFF);
+            this.stockSurface = stockSurface != 0 ? stockSurface : (dark ? 0xE622252B : 0xF5FFFFFF);
             invalidate();
         }
 
         void animateShow() {
             animate().cancel();
             setAlpha(0f);
-            setScaleX(0.94f);
-            setScaleY(0.94f);
+            setScaleX(0.88f);
+            setScaleY(0.88f);
             animate()
                     .alpha(1f)
                     .scaleX(1f)
                     .scaleY(1f)
-                    .setDuration(115L)
+                    .setDuration(120L)
                     .start();
         }
 
@@ -421,85 +448,113 @@ public final class GboardCursorMagnifierPopup {
             cardRect.set(pad, pad, w - pad, h - pad);
             float radius = cardRect.height() * 0.5f;
 
+            int textColor;
+            int caretCore;
+            int caretGlow;
             if (style == STYLE_LIQUID_GLASS) {
-                int topColor = dark ? 0xCC3B434E : 0xD9FFFFFF;
-                int botColor = dark ? 0xCC252B33 : 0xCCF0F4FA;
+                int topColor = dark ? 0xD92B303A : 0xE6FFFFFF;
+                int botColor = dark ? 0xD91A1D24 : 0xD9EEF2F8;
                 bgPaint.setShader(new LinearGradient(
                         0f, cardRect.top, 0f, cardRect.bottom,
                         topColor, botColor, Shader.TileMode.CLAMP));
-                bgPaint.setShadowLayer(5f * dp, 0f, 2f * dp, dark ? 0x66000000 : 0x26000000);
+                bgPaint.setShadowLayer(6f * dp, 0f, 3f * dp, dark ? 0x77000000 : 0x2E000000);
                 canvas.drawRoundRect(cardRect, radius, radius, bgPaint);
 
-                borderPaint.setStrokeWidth(1.1f * dp);
-                borderPaint.setColor(dark ? 0x55FFFFFF : 0x88FFFFFF);
+                borderPaint.setStrokeWidth(1.2f * dp);
+                borderPaint.setColor(dark ? 0x66FFFFFF : 0x99FFFFFF);
                 canvas.drawRoundRect(cardRect, radius, radius, borderPaint);
 
                 innerRect.set(cardRect.left + 1.2f * dp, cardRect.top + 1.2f * dp,
                         cardRect.right - 1.2f * dp, cardRect.bottom - 1.2f * dp);
                 specPaint.setStrokeWidth(1.0f * dp);
                 specPaint.setShader(new LinearGradient(
-                        0f, innerRect.top, 0f, innerRect.top + 14f * dp,
-                        dark ? 0x55FFFFFF : 0xAAFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
+                        0f, innerRect.top, 0f, innerRect.top + 18f * dp,
+                        dark ? 0x55FFFFFF : 0xBBFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));
                 canvas.drawRoundRect(innerRect, radius - 1.2f * dp, radius - 1.2f * dp, specPaint);
 
-                textPaint.setColor(dark ? 0xFFF5F7FA : 0xFF1A1D21);
-                caretPaint.setColor(dark ? 0xFF64B5F6 : 0xFF1A73E8);
+                textColor = dark ? 0xFFF7F9FC : 0xFF14171C;
+                caretCore = dark ? 0xFF8BB0FF : 0xFF2B6EF2;
+                caretGlow = dark ? 0x807FA6FF : 0x552B6EF2;
             } else if (style == STYLE_FROSTED_GLASS) {
                 bgPaint.setShader(null);
-                bgPaint.setColor(dark ? (amoled ? 0xE60B0D10 : 0xD920242A) : 0xD9F4F6FA);
-                bgPaint.setShadowLayer(5f * dp, 0f, 2f * dp, dark ? 0x55000000 : 0x22000000);
+                bgPaint.setColor(dark ? (amoled ? 0xEA0C0E12 : 0xE01C2026) : 0xE6F4F6FA);
+                bgPaint.setShadowLayer(6f * dp, 0f, 3f * dp, dark ? 0x66000000 : 0x28000000);
                 canvas.drawRoundRect(cardRect, radius, radius, bgPaint);
 
-                borderPaint.setStrokeWidth(1.0f * dp);
-                borderPaint.setColor(dark ? 0x38FFFFFF : 0x24000000);
+                borderPaint.setStrokeWidth(1.2f * dp);
+                borderPaint.setColor(dark ? 0x55FFFFFF : 0x2E000000);
                 canvas.drawRoundRect(cardRect, radius, radius, borderPaint);
 
-                textPaint.setColor(dark ? 0xFFF1F3F4 : 0xFF1F2329);
-                caretPaint.setColor(dark ? 0xFF8AB4F8 : 0xFF1A73E8);
+                textColor = dark ? 0xFFF5F7FA : 0xFF181C22;
+                caretCore = dark ? 0xFF8BB0FF : 0xFF2B6EF2;
+                caretGlow = dark ? 0x7A7FA6FF : 0x502B6EF2;
             } else {
                 bgPaint.setShader(null);
                 bgPaint.setColor(stockSurface);
-                bgPaint.setShadowLayer(5f * dp, 0f, 2f * dp, dark ? 0x60000000 : 0x28000000);
+                bgPaint.setShadowLayer(6f * dp, 0f, 3f * dp, dark ? 0x6A000000 : 0x2C000000);
                 canvas.drawRoundRect(cardRect, radius, radius, bgPaint);
 
-                borderPaint.setStrokeWidth(1.0f * dp);
-                borderPaint.setColor(dark ? 0xFF42474F : 0xFFDADCE0);
+                borderPaint.setStrokeWidth(1.1f * dp);
+                borderPaint.setColor(dark ? 0x66FFFFFF : 0xFFD0D4DA);
                 canvas.drawRoundRect(cardRect, radius, radius, borderPaint);
 
-                textPaint.setColor(dark ? 0xFFF1F3F4 : 0xFF1F2329);
-                caretPaint.setColor(dark ? 0xFF8AB4F8 : 0xFF1A73E8);
+                textColor = dark ? 0xFFF5F7FA : 0xFF181C22;
+                caretCore = dark ? 0xFF8BB0FF : 0xFF2B6EF2;
+                caretGlow = dark ? 0x7A7FA6FF : 0x502B6EF2;
             }
-
-            float innerPadX = 16f * dp;
-            float clipLeft = cardRect.left + innerPadX;
-            float clipRight = cardRect.right - innerPadX;
-            float innerW = clipRight - clipLeft;
 
             float leftW = textPaint.measureText(left);
-            float rightW = textPaint.measureText(right);
-            float totalW = leftW + rightW;
-
-            float startX;
-            if (totalW <= innerW) {
-                startX = cardRect.centerX() - totalW * 0.5f;
-            } else {
-                startX = cardRect.centerX() - leftW;
-            }
-            float caretX = startX + leftW;
+            float caretX = cardRect.centerX();
+            float startX = caretX - leftW;
 
             Paint.FontMetrics fm = textPaint.getFontMetrics();
             float baseline = cardRect.centerY() - (fm.ascent + fm.descent) * 0.5f;
 
+            // Soft fade out near the left/right edges of the rounded stadium loupe
+            float fadeEdge = cardRect.left + 12f * dp;
+            float fadeInnerL = cardRect.left + 30f * dp;
+            float fadeInnerR = cardRect.right - 30f * dp;
+            float fadeEdgeR = cardRect.right - 12f * dp;
+            int transparentText = textColor & 0x00FFFFFF;
+            textPaint.setShader(new LinearGradient(
+                    fadeEdge, 0f, fadeEdgeR, 0f,
+                    new int[]{transparentText, textColor, textColor, transparentText},
+                    new float[]{
+                            0f,
+                            (fadeInnerL - fadeEdge) / Math.max(1f, fadeEdgeR - fadeEdge),
+                            (fadeInnerR - fadeEdge) / Math.max(1f, fadeEdgeR - fadeEdge),
+                            1f
+                    },
+                    Shader.TileMode.CLAMP));
+
+            clipPath.reset();
+            clipPath.addRoundRect(
+                    cardRect.left + 1.5f * dp,
+                    cardRect.top + 1.5f * dp,
+                    cardRect.right - 1.5f * dp,
+                    cardRect.bottom - 1.5f * dp,
+                    radius - 1.5f * dp,
+                    radius - 1.5f * dp,
+                    Path.Direction.CW);
+
             canvas.save();
-            canvas.clipRect(clipLeft - 2f * dp, cardRect.top + 2f * dp,
-                    clipRight + 2f * dp, cardRect.bottom - 2f * dp);
+            canvas.clipPath(clipPath);
             if (!left.isEmpty()) {
                 canvas.drawText(left, startX, baseline, textPaint);
             }
             if (!right.isEmpty()) {
                 canvas.drawText(right, caretX, baseline, textPaint);
             }
-            float caretHalfH = 10.5f * dp;
+            textPaint.setShader(null);
+
+            float caretHalfH = cardRect.height() * 0.34f;
+            caretGlowPaint.setColor(caretGlow);
+            caretGlowPaint.setShadowLayer(6f * dp, 0f, 0f, caretGlow);
+            canvas.drawLine(caretX, cardRect.centerY() - caretHalfH,
+                    caretX, cardRect.centerY() + caretHalfH, caretGlowPaint);
+            caretGlowPaint.clearShadowLayer();
+
+            caretPaint.setColor(caretCore);
             canvas.drawLine(caretX, cardRect.centerY() - caretHalfH,
                     caretX, cardRect.centerY() + caretHalfH, caretPaint);
             canvas.restore();

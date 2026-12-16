@@ -181,18 +181,28 @@ public final class GboardAiWritingToolsRuntimeTest {
     }
 
     @Test
-    public void serverModelPinsLeaveUnrelatedStringsAndEndpointUntouched() {
-        String[][] untouched = new String[][]{
-                {"unrelated_string", "original-value"},
-                {"writing_helper_server_target",
-                        "staging-gboard-imagen-pa.sandbox.googleapis.com"}
-        };
-        for (String[] entry : untouched) {
-            Assert.assertSame(entry[0], entry[1],
-                    GboardAiWritingToolsRuntime.computeOverrideValue(
-                            entry[0], entry[1], serverSettings(true),
-                            official(true, true)));
-        }
+    public void serverModelPinsLeaveUnrelatedStringsUntouchedAndPromoteProdHost() {
+        String unrelated = "original-value";
+        Assert.assertSame(unrelated, GboardAiWritingToolsRuntime.computeOverrideValue(
+                "unrelated_string", unrelated, serverSettings(true), official(true, true)));
+        Assert.assertEquals("gboardimagen-pa.googleapis.com",
+                GboardAiWritingToolsRuntime.computeOverrideValue(
+                        "writing_helper_server_target",
+                        "staging-gboard-imagen-pa.sandbox.googleapis.com",
+                        serverSettings(true),
+                        official(true, true)));
+        Assert.assertEquals("gboardimagen-pa.googleapis.com",
+                GboardAiWritingToolsRuntime.computeOverrideValue(
+                        "gboard_imagen_api_host",
+                        "staging-gboard-imagen-pa.sandbox.googleapis.com",
+                        serverSettings(true),
+                        official(true, true)));
+        Assert.assertEquals("*",
+                GboardAiWritingToolsRuntime.computeOverrideValue(
+                        "proofread_supported_apps", "", serverSettings(true), official(true, true)));
+        Assert.assertEquals(Long.valueOf(2000L),
+                GboardAiWritingToolsRuntime.computeOverrideValue(
+                        "writing_helper_input_words_limit", 500L, serverSettings(true), official(true, true)));
     }
 
     @Test

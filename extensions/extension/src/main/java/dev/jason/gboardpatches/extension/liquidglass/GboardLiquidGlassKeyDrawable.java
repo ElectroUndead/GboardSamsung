@@ -383,7 +383,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         float radius = resolveCornerRadius();
         if (panel && accentColor == 0) {
             if (popupPanel) {
-                accentPaint.setColor(dark ? 0xE61B1E26 : 0xECF2F4F8);
+                accentPaint.setColor(dark ? 0x521F2530 : 0x80FFFFFF);
             } else {
                 accentPaint.setColor(dark ? 0x7A171C26 : 0xB8FFFFFF);
             }
