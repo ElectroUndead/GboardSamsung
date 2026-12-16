@@ -155,8 +155,8 @@ public final class GboardCursorMagnifierPopup {
 
             float dp = context.getResources().getDisplayMetrics().density;
             int screenW = context.getResources().getDisplayMetrics().widthPixels;
-            int pillW = Math.min(Math.round(148f * dp), Math.max(Math.round(118f * dp), screenW - Math.round(24f * dp)));
-            int pillH = Math.round(72f * dp);
+            int pillW = Math.min(Math.round(184f * dp), Math.max(Math.round(136f * dp), screenW - Math.round(24f * dp)));
+            int pillH = Math.round(84f * dp);
 
             int[] anchor = resolveAnchorPosition(holder, internalEditor, pillW, pillH, dp, lineFraction);
             PopupWindow popup = ensurePopup(context, pillW, pillH, style, dp);
@@ -405,14 +405,14 @@ public final class GboardCursorMagnifierPopup {
             setLayerType(LAYER_TYPE_SOFTWARE, null);
             borderPaint.setStyle(Paint.Style.STROKE);
             specPaint.setStyle(Paint.Style.STROKE);
-            textPaint.setTextSize(29f * dp);
+            textPaint.setTextSize(35f * dp);
             textPaint.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
             caretGlowPaint.setStyle(Paint.Style.STROKE);
             caretGlowPaint.setStrokeCap(Paint.Cap.ROUND);
-            caretGlowPaint.setStrokeWidth(7.5f * dp);
+            caretGlowPaint.setStrokeWidth(8.5f * dp);
             caretPaint.setStyle(Paint.Style.STROKE);
             caretPaint.setStrokeCap(Paint.Cap.ROUND);
-            caretPaint.setStrokeWidth(3.2f * dp);
+            caretPaint.setStrokeWidth(3.4f * dp);
         }
 
         void updateState(WindowText wt, int style, boolean dark, boolean amoled, int stockSurface) {
@@ -511,10 +511,10 @@ public final class GboardCursorMagnifierPopup {
             float baseline = cardRect.centerY() - (fm.ascent + fm.descent) * 0.5f;
 
             // Soft fade out near the left/right edges of the rounded stadium loupe
-            float fadeEdge = cardRect.left + 12f * dp;
-            float fadeInnerL = cardRect.left + 30f * dp;
-            float fadeInnerR = cardRect.right - 30f * dp;
-            float fadeEdgeR = cardRect.right - 12f * dp;
+            float fadeEdge = cardRect.left + 10f * dp;
+            float fadeInnerL = cardRect.left + 28f * dp;
+            float fadeInnerR = cardRect.right - 28f * dp;
+            float fadeEdgeR = cardRect.right - 10f * dp;
             int transparentText = textColor & 0x00FFFFFF;
             textPaint.setShader(new LinearGradient(
                     fadeEdge, 0f, fadeEdgeR, 0f,
@@ -547,7 +547,7 @@ public final class GboardCursorMagnifierPopup {
             }
             textPaint.setShader(null);
 
-            float caretHalfH = cardRect.height() * 0.34f;
+            float caretHalfH = cardRect.height() * 0.35f;
             caretGlowPaint.setColor(caretGlow);
             caretGlowPaint.setShadowLayer(6f * dp, 0f, 0f, caretGlow);
             canvas.drawLine(caretX, cardRect.centerY() - caretHalfH,
