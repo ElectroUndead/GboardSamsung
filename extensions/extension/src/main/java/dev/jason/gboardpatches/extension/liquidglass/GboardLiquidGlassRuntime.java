@@ -204,9 +204,24 @@ public final class GboardLiquidGlassRuntime {
                 }
                 if (cachedVibrator != null && cachedVibrator.hasVibrator()) {
                     float t = Math.max(0.10f, Math.min(1.0f, strengthPct / 100f));
-                    long durationMs = 4L + Math.round(t * 6f);
-                    int amplitude = Math.max(25, Math.min(220, Math.round(25f + t * 195f)));
-                    VibrationEffect effect = VibrationEffect.createOneShot(durationMs, amplitude);
+                    VibrationEffect effect = null;
+                    if (Build.VERSION.SDK_INT >= 30
+                            && cachedVibrator.areAllPrimitivesSupported(
+                                    VibrationEffect.Composition.PRIMITIVE_TICK)) {
+                        effect = VibrationEffect.startComposition()
+                                .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, t)
+                                .compose();
+                    } else if (Build.VERSION.SDK_INT >= 29) {
+                        int id = strengthPct <= 35
+                                ? VibrationEffect.EFFECT_TEXTURE_TICK
+                                : (strengthPct <= 70 ? VibrationEffect.EFFECT_TICK : VibrationEffect.EFFECT_CLICK);
+                        effect = VibrationEffect.createPredefined(id);
+                    }
+                    if (effect == null) {
+                        long durationMs = 4L + Math.round(t * 6f);
+                        int amplitude = Math.max(25, Math.min(220, Math.round(25f + t * 195f)));
+                        effect = VibrationEffect.createOneShot(durationMs, amplitude);
+                    }
                     if (Build.VERSION.SDK_INT >= 33) {
                         VibrationAttributes attrs = new VibrationAttributes.Builder()
                                 .setUsage(VibrationAttributes.USAGE_TOUCH)
@@ -1002,7 +1017,7 @@ public final class GboardLiquidGlassRuntime {
         }
         float pillW = Math.max(0f, Math.min(w - 8f * dp,
                 Math.max(label.getPaint().measureText(word) + 32f * dp, 56f * dp)));
-        float pillH = Math.max(8f * dp, Math.min(h - 14f * dp, 38f * dp));
+        float pillH = Math.max(8f * dp, Math.min(h - 10f * dp, 34f * dp));
         float cx = w * 0.5f;
         float cy = h * 0.5f;
         drawable.setCustomPillRect(new RectF(
@@ -1010,6 +1025,9 @@ public final class GboardLiquidGlassRuntime {
                 cy - pillH * 0.5f,
                 cx + pillW * 0.5f,
                 cy + pillH * 0.5f));
+        if (softKeyView instanceof ViewGroup candGroup) {
+            centerTextInkVertically(label, candGroup, cy);
+        }
     }
 
     private static Target resolveKeycapTarget(View softKeyView, Context context) {
@@ -1563,6 +1581,24 @@ public final class GboardLiquidGlassRuntime {
                 && !cls.contains("AccessPoint");
     }
 
+    private static void centerTextInkVertically(TextView tv, ViewGroup ancestor, float targetCenterY) {
+        if (tv == null || ancestor == null || tv.getVisibility() != View.VISIBLE) return;
+        Layout lay = tv.getLayout();
+        int baseline = tv.getBaseline();
+        CharSequence cs = tv.getText();
+        if (lay == null || baseline < 0 || cs == null || cs.length() == 0) return;
+        String text = cs.toString();
+        Rect tb = new Rect();
+        tv.getPaint().getTextBounds(text, 0, text.length(), tb);
+        if (tb.isEmpty()) return;
+        float tvTop = offsetTopInAncestor(tv, ancestor) + tv.getTranslationY();
+        float inkCenterY = tvTop + baseline + (tb.top + tb.bottom) * 0.5f;
+        float dy = targetCenterY - inkCenterY;
+        if (Math.abs(dy) > 0.25f) {
+            tv.setTranslationY(tv.getTranslationY() + dy);
+        }
+    }
+
     private static boolean containsCardView(ViewGroup group, int depth) {
         if (depth > 5) return false;
         for (int i = 0; i < group.getChildCount(); i++) {
@@ -1830,19 +1866,7 @@ public final class GboardLiquidGlassRuntime {
                     collectAll(pillGroup, leaves);
                     for (int i = 0; i < leaves.size(); i++) {
                         if (leaves.get(i) instanceof TextView tv && tv.getVisibility() == View.VISIBLE) {
-                            float tvTop = offsetTopInAncestor(tv, pillGroup) + tv.getTranslationY();
-                            Layout lay = tv.getLayout();
-                            float tvCenterY;
-                            if (lay != null && lay.getLineCount() > 0) {
-                                tvCenterY = tvTop + tv.getTotalPaddingTop()
-                                        + (lay.getLineTop(0) + lay.getLineBottom(0)) * 0.5f;
-                            } else {
-                                tvCenterY = tvTop + tv.getHeight() * 0.5f;
-                            }
-                            float dy = pillRect.centerY() - tvCenterY;
-                            if (Math.abs(dy) > 0.25f) {
-                                tv.setTranslationY(tv.getTranslationY() + dy);
-                            }
+                            centerTextInkVertically(tv, pillGroup, pillRect.centerY());
                         }
                     }
                 }
