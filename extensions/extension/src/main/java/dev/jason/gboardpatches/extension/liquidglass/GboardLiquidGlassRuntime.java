@@ -1023,7 +1023,7 @@ public final class GboardLiquidGlassRuntime {
                 cx + pillW * 0.5f,
                 cy + pillH * 0.5f));
         if (softKeyView instanceof ViewGroup candGroup) {
-            centerTextInkVertically(label, candGroup, cy);
+            centerTextInkVertically(label, candGroup, cy - 1.5f * dp);
         }
     }
 
@@ -1636,7 +1636,11 @@ public final class GboardLiquidGlassRuntime {
         CharSequence cs = tv.getText();
         if (lay == null || baseline < 0 || cs == null || cs.length() == 0) return;
         Rect tb = new Rect();
-        tv.getPaint().getTextBounds("Ср", 0, 2, tb);
+        String word = cs.toString();
+        tv.getPaint().getTextBounds(word, 0, word.length(), tb);
+        if (tb.isEmpty()) {
+            tv.getPaint().getTextBounds("Ср", 0, 2, tb);
+        }
         if (tb.isEmpty()) return;
         float tvTop = offsetTopInAncestor(tv, ancestor) + tv.getTranslationY();
         float inkCenterY = tvTop + baseline + (tb.top + tb.bottom) * 0.5f;

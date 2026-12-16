@@ -54,10 +54,22 @@ internal val gboardLiquidGlassPopupPatch = bytecodePatch(
             if ((flags and (AccessFlags.ABSTRACT.value or AccessFlags.INTERFACE.value)) != 0) {
                 return@forEach
             }
-            if (classDef.type in EXPLICIT_POPUP_CLASSES ||
-                (classDef.type.startsWith("Lcom/google/android/libraries/inputmethod/popup/") &&
-                    isViewHierarchy(classDef.superclass))
-            ) {
+            val isGboardPopupView = (
+                classDef.type.startsWith("Lcom/google/android/libraries/inputmethod/popup/") ||
+                    classDef.type.startsWith("Lcom/google/android/apps/inputmethod/libs/proactivesuggestions/") ||
+                    (
+                        classDef.type.startsWith("Lcom/google/android/") &&
+                            (
+                                classDef.type.contains("Popup") ||
+                                    classDef.type.contains("Proactive") ||
+                                    classDef.type.contains("BubbleHint") ||
+                                    classDef.type.contains("Tooltip")
+                            ) &&
+                            !classDef.type.contains("Preference") &&
+                            !classDef.type.contains("Dialog")
+                    )
+                ) && isViewHierarchy(classDef.superclass)
+            if (classDef.type in EXPLICIT_POPUP_CLASSES || isGboardPopupView) {
                 targetTypes.add(classDef.type)
                 return@forEach
             }

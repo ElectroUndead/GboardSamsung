@@ -84,9 +84,11 @@ final class GboardLiquidGlassPopup {
 
     private static void stylePopup(View v) {
         if (v.getWidth() == 0 || !v.isShown() || v.getWindowVisibility() != View.VISIBLE) return;
-        if (countSoftKeys(v, 0) > 12) return;
         Context c = v.getContext();
         if (c == null) return;
+        float guardDp = c.getResources().getDisplayMetrics().density;
+        boolean isHorizontalStrip = v.getWidth() > v.getHeight() * 2.5f && v.getHeight() <= Math.round(96f * guardDp);
+        if (!isHorizontalStrip && countSoftKeys(v, 0) > 12) return;
         PopupState state = STATES.get(v);
         if (state == null) {
             state = new PopupState(v);
@@ -94,7 +96,7 @@ final class GboardLiquidGlassPopup {
         }
         GboardLiquidGlassRuntime.ConfigSnapshot cfg = state.getConfig(c);
         if (!cfg.enabled) {
-            state.labels.reconcile(v, 0, false);
+            state.labels.reconcile(v, 0, false, true);
             if (state.target != null) {
                 restoreMarkers(state.target);
                 if (state.target.getBackground() instanceof GboardLiquidGlassKeyDrawable) {
@@ -112,7 +114,7 @@ final class GboardLiquidGlassPopup {
         float dp = c.getResources().getDisplayMetrics().density;
         boolean isPicker = v.getClass().getName().contains("Rectangular") || countVisibleTexts(v, 0) >= 2;
         int labelColor = dark ? Color.WHITE : 0xFF111827;
-        state.labels.reconcile(v, labelColor, isPicker);
+        state.labels.reconcile(v, labelColor, isPicker, !isHorizontalStrip);
 
         String sig = dp + ":" + dark + ":" + v.getWidth() + "x" + v.getHeight();
         View curTarget = state.target;
@@ -150,16 +152,22 @@ final class GboardLiquidGlassPopup {
                 * c.getResources().getDisplayMetrics().heightPixels;
         boolean largeContainer = v.getWidth() * v.getHeight() > screenArea * 0.35f;
         if (largeContainer) {
-            if (!v.getClass().getName().contains("DragPopupView")) {
+            boolean stripBubble = bubble != null
+                    && bubble.getWidth() > bubble.getHeight() * 2.5f
+                    && bubble.getHeight() <= Math.round(96f * dp);
+            if (stripBubble) {
+                isHorizontalStrip = true;
+            } else if (!v.getClass().getName().contains("DragPopupView")) {
                 return;
-            }
-            if (bubble == null) {
-                bubble = smallestKey(v);
+            } else {
                 if (bubble == null) {
-                    bubble = smallestWithBackground(v, screenArea);
+                    bubble = smallestKey(v);
+                    if (bubble == null) {
+                        bubble = smallestWithBackground(v, screenArea);
+                    }
                 }
+                if (bubble == null) return;
             }
-            if (bubble == null) return;
         }
 
         View root = v.getRootView();
@@ -182,6 +190,9 @@ final class GboardLiquidGlassPopup {
                 state.origBg = bg;
             }
             clearAncestorFills(bubble, v);
+            if (isHorizontalStrip) {
+                stripChildBackgrounds(bubble);
+            }
         } else {
             stripPopup(v, isPicker);
         }
@@ -195,7 +206,9 @@ final class GboardLiquidGlassPopup {
         GboardLiquidGlassKeyDrawable kd = new GboardLiquidGlassKeyDrawable(
                 target, null, dark, false, false,
                 cfg.edgePct, cfg.tintPct, cfg.dispPct, false, false);
-        float panelRadius = Math.min(18f * dp, Math.min(target.getWidth(), target.getHeight()) / 2.4f);
+        float panelRadius = isHorizontalStrip
+                ? Math.min(24f * dp, Math.min(target.getWidth(), target.getHeight()) * 0.5f)
+                : Math.min(18f * dp, Math.min(target.getWidth(), target.getHeight()) / 2.4f);
         kd.updateFineTune(cfg.thicknessPct, cfg.depthPct);
         kd.setPopupPanelMode(panelRadius);
         target.setBackground(kd);
@@ -334,6 +347,13 @@ final class GboardLiquidGlassPopup {
                     ch.setBackground(null);
                 }
             }
+        }
+    }
+
+    private static void stripChildBackgrounds(View bubble) {
+        if (!(bubble instanceof ViewGroup g)) return;
+        for (int i = 0; i < g.getChildCount(); i++) {
+            stripViewTreeBackgrounds(g.getChildAt(i));
         }
     }
 
@@ -482,7 +502,7 @@ final class GboardLiquidGlassPopup {
         }
 
         private void exit() {
-            labels.reconcile(view, 0, false);
+            labels.reconcile(view, 0, false, true);
             if (target != null) {
                 restoreMarkers(target);
             }
@@ -509,10 +529,10 @@ final class GboardLiquidGlassPopup {
         private final IdentityHashMap<ImageView, Icon> icons = new IdentityHashMap<>();
         private int pass;
 
-        void reconcile(View root, int color, boolean picker) {
+        void reconcile(View root, int color, boolean picker, boolean tintImages) {
             pass++;
             if (color != 0) {
-                visit(root, color, picker);
+                visit(root, color, picker, tintImages);
             }
             Iterator<Choice> it = choices.values().iterator();
             while (it.hasNext()) {
@@ -532,7 +552,7 @@ final class GboardLiquidGlassPopup {
             }
         }
 
-        private void visit(View view, int color, boolean picker) {
+        private void visit(View view, int color, boolean picker, boolean tintImages) {
             if (view instanceof TextView text) {
                 Choice c = choices.get(text);
                 if (c == null) {
@@ -547,6 +567,7 @@ final class GboardLiquidGlassPopup {
                     text.setTextColor(color);
                 }
             } else if (view instanceof ImageView image) {
+                if (!tintImages) return;
                 Icon icon = icons.get(image);
                 if (icon == null) {
                     icon = new Icon(image);
@@ -559,7 +580,7 @@ final class GboardLiquidGlassPopup {
                 }
             } else if (view instanceof ViewGroup group && !view.getClass().getName().endsWith("CardView")) {
                 for (int i = 0; i < group.getChildCount(); i++) {
-                    visit(group.getChildAt(i), color, picker);
+                    visit(group.getChildAt(i), color, picker, tintImages);
                 }
             }
         }
