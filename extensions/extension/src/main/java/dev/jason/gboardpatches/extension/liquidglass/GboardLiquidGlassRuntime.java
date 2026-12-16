@@ -1721,16 +1721,6 @@ public final class GboardLiquidGlassRuntime {
 
     private static void reconcileExtraGlassViews(View v, ConfigSnapshot cfg, boolean dark) {
         if (v == null || !v.isShown() || v.getWidth() <= 0 || v.getHeight() <= 0) return;
-        Object tagObj = v.getTag();
-        if ("gboard-second-toolbar-row".equals(tagObj)
-                || "gboard-second-toolbar-surface.keyboard-header-area".equals(tagObj)) {
-            Drawable bg = v.getBackground();
-            if (bg != null) {
-                TRACKED_SOFT_KEYS.put(v, Boolean.TRUE);
-                SAVED_ORIGINAL_BACKGROUNDS.putIfAbsent(v, bg);
-                v.setBackground(null);
-            }
-        }
         boolean secondToolbarBtn = v.getParent() instanceof ViewGroup parentGroup
                 && "gboard-second-toolbar-buttons".equals(parentGroup.getTag());
         boolean clip = !secondToolbarBtn && hasSemanticToken(v, CLIPBOARD_ITEM_TAG);
