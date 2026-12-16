@@ -203,32 +203,10 @@ public final class GboardLiquidGlassRuntime {
                             .getSystemService(Context.VIBRATOR_SERVICE);
                 }
                 if (cachedVibrator != null && cachedVibrator.hasVibrator()) {
-                    VibrationEffect effect = null;
-                    if (Build.VERSION.SDK_INT >= 31) {
-                        if (cachedPrimitivesReady == null) {
-                            cachedPrimitivesReady = cachedVibrator.areAllPrimitivesSupported(
-                                    VibrationEffect.Composition.PRIMITIVE_CLICK);
-                        }
-                        if (cachedPrimitivesReady) {
-                            effect = VibrationEffect.startComposition()
-                                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, 0.85f)
-                                    .compose();
-                        } else if (cachedVibrator.areAllPrimitivesSupported(
-                                VibrationEffect.Composition.PRIMITIVE_TICK)) {
-                            effect = VibrationEffect.startComposition()
-                                    .addPrimitive(VibrationEffect.Composition.PRIMITIVE_TICK, 0.90f)
-                                    .compose();
-                        }
-                    }
-                    if (effect == null && Build.VERSION.SDK_INT >= 29) {
-                        effect = VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK);
-                    }
-                    if (effect == null) {
-                        effect = VibrationEffect.createOneShot(10L, 180);
-                    }
+                    VibrationEffect effect = VibrationEffect.createOneShot(15L, 210);
                     if (Build.VERSION.SDK_INT >= 33) {
                         VibrationAttributes attrs = new VibrationAttributes.Builder()
-                                .setUsage(VibrationAttributes.USAGE_HARDWARE_FEEDBACK)
+                                .setUsage(VibrationAttributes.USAGE_TOUCH)
                                 .build();
                         cachedVibrator.vibrate(effect, attrs);
                     } else {
@@ -979,29 +957,34 @@ public final class GboardLiquidGlassRuntime {
         float h = softKeyView.getHeight();
         if (w <= 0f || h <= 0f) return;
         float dp = softKeyView.getResources().getDisplayMetrics().density;
+        RectF u = new RectF();
+        if (softKeyView instanceof ViewGroup group) {
+            leafUnion(group, 0f, 0f, u, 0);
+        }
         Layout lay = label.getLayout();
         int lineCount = lay != null ? lay.getLineCount() : (word.contains("\n") ? 2 : 1);
-        float textW = 0f;
-        if (lay != null && lineCount > 0) {
-            for (int i = 0; i < lineCount; i++) {
-                float lw = lay.getLineRight(i) - lay.getLineLeft(i);
-                if (lw > textW) textW = lw;
-            }
-        }
+        float textW = !u.isEmpty() ? u.width() : 0f;
         if (textW <= 0f) {
             textW = label.getPaint().measureText(word);
         }
-        float pillW = Math.max(0f, Math.min(w - 6f * dp,
-                Math.max(textW + 28f * dp, 56f * dp)));
+        boolean multiLine = lineCount > 1 || (!u.isEmpty() && u.height() > 26f * dp);
+        float pillW = Math.max(0f, Math.min(w - 4f * dp,
+                Math.max(textW + 26f * dp, 56f * dp)));
         float pillH;
-        if (lineCount > 1) {
-            float textH = lay != null ? lay.getHeight() : (label.getLineHeight() * lineCount);
-            pillH = Math.max(38f * dp, Math.min(h - 2f * dp, textH + 10f * dp));
+        float cy = h * 0.5f;
+        if (multiLine) {
+            float contentH = !u.isEmpty() ? u.height()
+                    : (lay != null ? lay.getHeight() : (label.getLineHeight() * lineCount));
+            pillH = Math.max(38f * dp, Math.min(h - 2f * dp, contentH + 10f * dp));
+            if (!u.isEmpty()) {
+                cy = Math.max(pillH * 0.5f + dp, Math.min(h - pillH * 0.5f - dp, u.centerY()));
+            }
         } else {
             pillH = Math.max(8f * dp, Math.min(h - 14f * dp, 38f * dp));
         }
-        float cx = w * 0.5f;
-        float cy = h * 0.5f;
+        float cx = !u.isEmpty()
+                ? Math.max(pillW * 0.5f + 2f * dp, Math.min(w - pillW * 0.5f - 2f * dp, u.centerX()))
+                : w * 0.5f;
         drawable.setCustomPillRect(new RectF(
                 cx - pillW * 0.5f,
                 cy - pillH * 0.5f,
@@ -1684,6 +1667,12 @@ public final class GboardLiquidGlassRuntime {
                     }
                 } else if (ch instanceof ImageView iv) {
                     if (iv.getDrawable() == null) continue;
+                    b.left += iv.getPaddingLeft();
+                    b.right -= iv.getPaddingRight();
+                    if (b.right <= b.left) {
+                        b.left -= iv.getPaddingLeft();
+                        b.right += iv.getPaddingRight();
+                    }
                 } else if (!isCard) {
                     continue;
                 }
