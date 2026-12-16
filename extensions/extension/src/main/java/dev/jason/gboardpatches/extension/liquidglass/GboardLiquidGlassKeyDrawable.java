@@ -64,6 +64,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     boolean accessPointItem;
     private boolean hasCustomPill;
     private final RectF customPill = new RectF();
+    private float customPillRadius = -1f;
     private float customCapLeft = Float.NaN;
     private float customCapRight = Float.NaN;
 
@@ -199,16 +200,22 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     }
 
     void setCustomPillRect(RectF rect) {
+        setCustomPillRect(rect, -1f);
+    }
+
+    void setCustomPillRect(RectF rect, float cornerRadiusPx) {
         if (rect == null || rect.isEmpty()) {
             if (hasCustomPill && customPill.isEmpty()) return;
             hasCustomPill = true;
+            customPillRadius = -1f;
             customPill.setEmpty();
             cap.setEmpty();
             invalidateSelf();
             return;
         }
-        if (hasCustomPill && customPill.equals(rect)) return;
+        if (hasCustomPill && customPill.equals(rect) && Math.abs(customPillRadius - cornerRadiusPx) < 0.25f) return;
         hasCustomPill = true;
+        customPillRadius = cornerRadiusPx;
         customPill.set(rect);
         cap.set(rect);
         paintsDirty = true;
@@ -335,6 +342,9 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private float resolveCornerRadius() {
         if (cap.isEmpty()) return 0f;
         if (hasCustomPill) {
+            if (customPillRadius > 0f) {
+                return Math.min(customPillRadius, Math.min(cap.width(), cap.height()) * 0.5f);
+            }
             return cap.height() * 0.5f;
         }
         if (round || pillShape) {

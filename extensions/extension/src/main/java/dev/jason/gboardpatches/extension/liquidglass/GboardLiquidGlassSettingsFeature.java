@@ -40,6 +40,8 @@ public final class GboardLiquidGlassSettingsFeature
     private final String tiltSummary;
     private final String releaseClickTitle;
     private final String releaseClickSummary;
+    private final String releaseClickStrengthTitle;
+    private final String releaseClickStrengthSummary;
     private final String frostTitle;
     private final String frostSummary;
     private final String backdropOpacityTitle;
@@ -81,6 +83,8 @@ public final class GboardLiquidGlassSettingsFeature
         tiltSummary = text(context, R.string.gboard_patches_liquid_glass_tilt_summary);
         releaseClickTitle = text(context, R.string.gboard_patches_liquid_glass_release_click_title);
         releaseClickSummary = text(context, R.string.gboard_patches_liquid_glass_release_click_summary);
+        releaseClickStrengthTitle = text(context, R.string.gboard_patches_liquid_glass_release_click_strength_title);
+        releaseClickStrengthSummary = text(context, R.string.gboard_patches_liquid_glass_release_click_strength_summary);
         frostTitle = text(context, R.string.gboard_patches_liquid_glass_frost_title);
         frostSummary = text(context, R.string.gboard_patches_liquid_glass_frost_summary);
         backdropOpacityTitle = text(context, R.string.gboard_patches_liquid_glass_backdrop_opacity_title);
@@ -147,6 +151,7 @@ public final class GboardLiquidGlassSettingsFeature
             boolean jellyEnabled = GboardLiquidGlassSettings.readJellyEnabled(preferences);
             boolean tiltEnabled = GboardLiquidGlassSettings.readTiltLightEnabled(preferences);
             boolean releaseClick = GboardLiquidGlassSettings.readReleaseClick(preferences);
+            int releaseClickStrength = GboardLiquidGlassSettings.readReleaseClickStrength(preferences);
             int frostPct = GboardLiquidGlassSettings.readFrost(preferences);
             int backdropOpacityPct = GboardLiquidGlassSettings.readBackdropOpacity(preferences);
             int thicknessPct = GboardLiquidGlassSettings.readThickness(preferences);
@@ -194,6 +199,14 @@ public final class GboardLiquidGlassSettingsFeature
             rows.add(new GboardPatchesSettingsContract.ToggleRow(
                     releaseClickTitle, releaseClickSummary, enabled, releaseClick, value -> {
                         GboardLiquidGlassSettings.writeReleaseClick(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.SliderRow(
+                    releaseClickStrengthTitle, releaseClickStrengthSummary,
+                    GboardLiquidGlassSettings.MIN_RELEASE_CLICK_STRENGTH,
+                    GboardLiquidGlassSettings.MAX_RELEASE_CLICK_STRENGTH, 5,
+                    releaseClickStrength, enabled && releaseClick, value -> value + "%", value -> {
+                        GboardLiquidGlassSettings.writeReleaseClickStrength(context, value);
                         GboardPatchesSettingsContract.refresh(host);
                     }));
             rows.add(new GboardPatchesSettingsContract.SliderRow(

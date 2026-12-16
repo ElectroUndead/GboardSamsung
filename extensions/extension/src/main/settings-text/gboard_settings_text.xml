@@ -24341,4 +24341,48 @@ Huendelea kufanya kazi: Sauti maalum, mapendekezo laini na mikato ya maandishi.<
         <translation locale="nl">Incognito</translation>
         <translation locale="sw">Hali fiche</translation>
     </string>
+  <string name="gboard_patches_liquid_glass_release_click_strength_title">
+    <translation locale="en">Release click strength</translation>
+    <translation locale="ru">Сила щелчка</translation>
+    <translation locale="uk">Сила клацання</translation>
+    <translation locale="es">Intensidad del clic</translation>
+    <translation locale="pt">Intensidade do clique</translation>
+    <translation locale="de">Klickstarke</translation>
+    <translation locale="fr">Intensite du clic</translation>
+    <translation locale="it">Intensita del clic</translation>
+    <translation locale="pl">Sila klikniecia</translation>
+    <translation locale="tr">Tiklama gucu</translation>
+    <translation locale="ar">قوة النقر</translation>
+    <translation locale="fa">شدت کلیک</translation>
+    <translation locale="hi">क्लिक की तीव्रता</translation>
+    <translation locale="zh">松手点击强度</translation>
+    <translation locale="ja">クリックの強さ</translation>
+    <translation locale="ko">클릭 강도</translation>
+    <translation locale="id">Kekuatan klik</translation>
+    <translation locale="vi">Do manh cua tieng bam</translation>
+    <translation locale="nl">Kliksterkte</translation>
+    <translation locale="sw">Nguvu ya kubofya</translation>
+  </string>
+  <string name="gboard_patches_liquid_glass_release_click_strength_summary">
+    <translation locale="en">Adjust haptic intensity for the Liquid Glass release click</translation>
+    <translation locale="ru">Настройка мягкости и силы виброщелчка при отпускании клавиши</translation>
+    <translation locale="uk">Налаштування м'якості та сили віброклацання при відпусканні клавіші</translation>
+    <translation locale="es">Ajusta la intensidad haptica del clic al soltar la tecla</translation>
+    <translation locale="pt">Ajusta a intensidade tatil do clique ao soltar a tecla</translation>
+    <translation locale="de">Haptikstarke fur das Klick-Feedback beim Loslassen anpassen</translation>
+    <translation locale="fr">Regle l'intensite haptique du clic au relachement</translation>
+    <translation locale="it">Regola l'intensita aptica del clic al rilascio del tasto</translation>
+    <translation locale="pl">Dostosuj sile wibracji klikniecia po puszczeniu klawisza</translation>
+    <translation locale="tr">Tusu birakirken olusan dokunsal tiklama gucunu ayarlayin</translation>
+    <translation locale="ar">ضبط شدة الاهتزاز عند افلات المفتاح</translation>
+    <translation locale="fa">تنظیم شدت لرزش کلیک هنگام رها کردن کلید</translation>
+    <translation locale="hi">कुंजी छोड़ने पर हैप्टिक क्लिक की तीव्रता समायोजित करें</translation>
+    <translation locale="zh">调整松开按键时触觉反馈的强度</translation>
+    <translation locale="ja">キーを離したときの触覚クリックの強さを調整します</translation>
+    <translation locale="ko">키를 뗄 때 햅틱 클릭 강도를 조절합니다</translation>
+    <translation locale="id">Atur kekuatan getaran klik saat tombol dilepas</translation>
+    <translation locale="vi">Dieu chinh cuong do rung khi tha phim</translation>
+    <translation locale="nl">Pas de haptische sterkte van de klik bij loslaten aan</translation>
+    <translation locale="sw">Rekebisha nguvu ya mtetemo wa kubofya unapoachia kitufe</translation>
+  </string>
 </settings-text>

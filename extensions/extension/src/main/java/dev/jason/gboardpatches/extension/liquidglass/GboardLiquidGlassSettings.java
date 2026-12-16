@@ -19,6 +19,7 @@ public final class GboardLiquidGlassSettings {
     public static final String PREF_KEY_JELLY_ENABLED = "pref_liquid_glass_jelly_enabled";
     public static final String PREF_KEY_TILT_LIGHT_ENABLED = "pref_liquid_glass_tilt_light_enabled";
     public static final String PREF_KEY_RELEASE_CLICK = "pref_liquid_glass_release_click";
+    public static final String PREF_KEY_RELEASE_CLICK_STRENGTH = "pref_liquid_glass_release_click_strength";
     public static final String PREF_KEY_TRANSLATE_GLOW = "pref_liquid_glass_translate_glow";
     public static final String PREF_KEY_WARNING_DISMISSED = "pref_liquid_glass_warning_dismissed";
     private static final String PREF_KEY_TUNED_V20 = "pref_liquid_glass_tuned_v20";
@@ -37,6 +38,9 @@ public final class GboardLiquidGlassSettings {
     public static final boolean DEFAULT_JELLY_ENABLED = true;
     public static final boolean DEFAULT_TILT_LIGHT_ENABLED = false;
     public static final boolean DEFAULT_RELEASE_CLICK = false;
+    public static final int DEFAULT_RELEASE_CLICK_STRENGTH = 35;
+    public static final int MIN_RELEASE_CLICK_STRENGTH = 10;
+    public static final int MAX_RELEASE_CLICK_STRENGTH = 100;
     public static final boolean DEFAULT_TRANSLATE_GLOW = true;
     public static final int DEFAULT_FROST = 45;
     public static final int DEFAULT_BACKDROP_OPACITY = 52;
@@ -164,6 +168,14 @@ public final class GboardLiquidGlassSettings {
         return writeBoolean(context, PREF_KEY_RELEASE_CLICK, enabled);
     }
 
+    public static int readReleaseClickStrength(SharedPreferences preferences) {
+        return readPercent(preferences, PREF_KEY_RELEASE_CLICK_STRENGTH, DEFAULT_RELEASE_CLICK_STRENGTH, MIN_RELEASE_CLICK_STRENGTH, MAX_RELEASE_CLICK_STRENGTH);
+    }
+
+    public static boolean writeReleaseClickStrength(Context context, int value) {
+        return writeInt(context, PREF_KEY_RELEASE_CLICK_STRENGTH, clamp(value, MIN_RELEASE_CLICK_STRENGTH, MAX_RELEASE_CLICK_STRENGTH));
+    }
+
     public static boolean isTranslateGlowEnabled(Context context) {
         return GboardPatchesSettings.readRuntimeSetting(
                 context, GboardLiquidGlassSettings::readTranslateGlow, DEFAULT_TRANSLATE_GLOW);
@@ -251,6 +263,7 @@ public final class GboardLiquidGlassSettings {
                 .putBoolean(PREF_KEY_JELLY_ENABLED, DEFAULT_JELLY_ENABLED)
                 .putBoolean(PREF_KEY_TILT_LIGHT_ENABLED, DEFAULT_TILT_LIGHT_ENABLED)
                 .putBoolean(PREF_KEY_RELEASE_CLICK, DEFAULT_RELEASE_CLICK)
+                .putInt(PREF_KEY_RELEASE_CLICK_STRENGTH, DEFAULT_RELEASE_CLICK_STRENGTH)
                 .putBoolean(PREF_KEY_TRANSLATE_GLOW, DEFAULT_TRANSLATE_GLOW)
                 .putBoolean(PREF_KEY_WARNING_DISMISSED, false)
                 .putInt(PREF_KEY_FROST, DEFAULT_FROST)
@@ -291,6 +304,7 @@ public final class GboardLiquidGlassSettings {
         if (!preferences.contains(PREF_KEY_JELLY_ENABLED)) { editor.putBoolean(PREF_KEY_JELLY_ENABLED, DEFAULT_JELLY_ENABLED); changed = true; }
         if (!preferences.contains(PREF_KEY_TILT_LIGHT_ENABLED)) { editor.putBoolean(PREF_KEY_TILT_LIGHT_ENABLED, DEFAULT_TILT_LIGHT_ENABLED); changed = true; }
         if (!preferences.contains(PREF_KEY_RELEASE_CLICK)) { editor.putBoolean(PREF_KEY_RELEASE_CLICK, DEFAULT_RELEASE_CLICK); changed = true; }
+        if (!preferences.contains(PREF_KEY_RELEASE_CLICK_STRENGTH)) { editor.putInt(PREF_KEY_RELEASE_CLICK_STRENGTH, DEFAULT_RELEASE_CLICK_STRENGTH); changed = true; }
         if (!preferences.contains(PREF_KEY_TRANSLATE_GLOW)) { editor.putBoolean(PREF_KEY_TRANSLATE_GLOW, DEFAULT_TRANSLATE_GLOW)
                 .putBoolean(PREF_KEY_WARNING_DISMISSED, false); changed = true; }
         if (!preferences.contains(PREF_KEY_FROST)) { editor.putInt(PREF_KEY_FROST, DEFAULT_FROST); changed = true; }

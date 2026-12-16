@@ -151,7 +151,7 @@ public final class GboardLiquidGlassRuntime {
                         GboardLiquidGlassGoo.up(k);
                     }
                     if (cfg.releaseClick && isCleanTapRelease(root, ev, idx, meta)) {
-                        performReleaseClick(k);
+                        performReleaseClick(k, cfg.releaseClickStrength);
                     }
                 }
             } else if (action == MotionEvent.ACTION_MOVE) {
@@ -194,7 +194,7 @@ public final class GboardLiquidGlassRuntime {
         return (dx * dx + dy * dy) <= (slop * slop);
     }
 
-    private static void performReleaseClick(View key) {
+    private static void performReleaseClick(View key, int strengthPct) {
         try {
             Context ctx = key.getContext();
             if (ctx != null) {
@@ -203,7 +203,10 @@ public final class GboardLiquidGlassRuntime {
                             .getSystemService(Context.VIBRATOR_SERVICE);
                 }
                 if (cachedVibrator != null && cachedVibrator.hasVibrator()) {
-                    VibrationEffect effect = VibrationEffect.createOneShot(15L, 210);
+                    float t = Math.max(0.10f, Math.min(1.0f, strengthPct / 100f));
+                    long durationMs = 4L + Math.round(t * 6f);
+                    int amplitude = Math.max(25, Math.min(220, Math.round(25f + t * 195f)));
+                    VibrationEffect effect = VibrationEffect.createOneShot(durationMs, amplitude);
                     if (Build.VERSION.SDK_INT >= 33) {
                         VibrationAttributes attrs = new VibrationAttributes.Builder()
                                 .setUsage(VibrationAttributes.USAGE_TOUCH)
@@ -946,6 +949,20 @@ public final class GboardLiquidGlassRuntime {
         return false;
     }
 
+    private static int countVisibleTextViews(View v) {
+        if (!(v instanceof ViewGroup group)) {
+            if (v instanceof TextView tv && tv.getVisibility() == View.VISIBLE && tv.getText() != null && tv.getText().length() > 0) {
+                return 1;
+            }
+            return 0;
+        }
+        int count = 0;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            count += countVisibleTextViews(group.getChildAt(i));
+        }
+        return count;
+    }
+
     private static void reconcileCandidatePill(View softKeyView, GboardLiquidGlassKeyDrawable drawable) {
         TextView label = mainText(softKeyView);
         String word = label == null || label.getText() == null ? "" : label.getText().toString();
@@ -963,28 +980,31 @@ public final class GboardLiquidGlassRuntime {
         }
         Layout lay = label.getLayout();
         int lineCount = lay != null ? lay.getLineCount() : (word.contains("\n") ? 2 : 1);
-        float textW = !u.isEmpty() ? u.width() : 0f;
-        if (textW <= 0f) {
-            textW = label.getPaint().measureText(word);
-        }
-        boolean multiLine = lineCount > 1 || (!u.isEmpty() && u.height() > 26f * dp);
-        float pillW = Math.max(0f, Math.min(w - 4f * dp,
-                Math.max(textW + 26f * dp, 56f * dp)));
-        float pillH;
-        float cy = h * 0.5f;
+        boolean multiLine = lineCount > 1 || countVisibleTextViews(softKeyView) > 1;
         if (multiLine) {
+            float textW = !u.isEmpty() ? u.width() : label.getPaint().measureText(word);
             float contentH = !u.isEmpty() ? u.height()
                     : (lay != null ? lay.getHeight() : (label.getLineHeight() * lineCount));
-            pillH = Math.max(38f * dp, Math.min(h - 2f * dp, contentH + 10f * dp));
-            if (!u.isEmpty()) {
-                cy = Math.max(pillH * 0.5f + dp, Math.min(h - pillH * 0.5f - dp, u.centerY()));
-            }
-        } else {
-            pillH = Math.max(8f * dp, Math.min(h - 14f * dp, 38f * dp));
+            float pillW = Math.max(56f * dp, Math.min(w - 2f * dp, textW + 24f * dp));
+            float pillH = Math.max(38f * dp, Math.min(h - 2f * dp, contentH + 6f * dp));
+            float cx = !u.isEmpty()
+                    ? Math.max(pillW * 0.5f + dp, Math.min(w - pillW * 0.5f - dp, u.centerX()))
+                    : w * 0.5f;
+            float cy = !u.isEmpty()
+                    ? Math.max(pillH * 0.5f + dp, Math.min(h - pillH * 0.5f - dp, u.centerY()))
+                    : h * 0.5f;
+            drawable.setCustomPillRect(new RectF(
+                    cx - pillW * 0.5f,
+                    cy - pillH * 0.5f,
+                    cx + pillW * 0.5f,
+                    cy + pillH * 0.5f), 14f * dp);
+            return;
         }
-        float cx = !u.isEmpty()
-                ? Math.max(pillW * 0.5f + 2f * dp, Math.min(w - pillW * 0.5f - 2f * dp, u.centerX()))
-                : w * 0.5f;
+        float pillW = Math.max(0f, Math.min(w - 8f * dp,
+                Math.max(label.getPaint().measureText(word) + 32f * dp, 56f * dp)));
+        float pillH = Math.max(8f * dp, Math.min(h - 14f * dp, 38f * dp));
+        float cx = w * 0.5f;
+        float cy = h * 0.5f;
         drawable.setCustomPillRect(new RectF(
                 cx - pillW * 0.5f,
                 cy - pillH * 0.5f,
@@ -1320,6 +1340,7 @@ public final class GboardLiquidGlassRuntime {
                         GboardLiquidGlassSettings.readJellyEnabled(prefs),
                         GboardLiquidGlassSettings.readTiltLightEnabled(prefs),
                         GboardLiquidGlassSettings.readReleaseClick(prefs),
+                GboardLiquidGlassSettings.readReleaseClickStrength(prefs),
                         GboardLiquidGlassSettings.readTranslateGlow(prefs),
                         GboardLiquidGlassSettings.readFrost(prefs),
                         GboardLiquidGlassSettings.readBackdropOpacity(prefs),
@@ -1839,6 +1860,7 @@ public final class GboardLiquidGlassRuntime {
                 GboardLiquidGlassSettings.DEFAULT_JELLY_ENABLED,
                 GboardLiquidGlassSettings.DEFAULT_TILT_LIGHT_ENABLED,
                 GboardLiquidGlassSettings.DEFAULT_RELEASE_CLICK,
+                GboardLiquidGlassSettings.DEFAULT_RELEASE_CLICK_STRENGTH,
                 GboardLiquidGlassSettings.DEFAULT_TRANSLATE_GLOW,
                 GboardLiquidGlassSettings.DEFAULT_FROST,
                 GboardLiquidGlassSettings.DEFAULT_BACKDROP_OPACITY,
@@ -1855,6 +1877,7 @@ public final class GboardLiquidGlassRuntime {
         final boolean jellyEnabled;
         final boolean tiltLightEnabled;
         final boolean releaseClick;
+        final int releaseClickStrength;
         final boolean translateGlow;
         final int frostPct;
         final int backdropOpacityPct;
@@ -1872,6 +1895,7 @@ public final class GboardLiquidGlassRuntime {
                 boolean jellyEnabled,
                 boolean tiltLightEnabled,
                 boolean releaseClick,
+                int releaseClickStrength,
                 boolean translateGlow,
                 int frostPct,
                 int backdropOpacityPct,
@@ -1887,6 +1911,7 @@ public final class GboardLiquidGlassRuntime {
             this.jellyEnabled = jellyEnabled;
             this.tiltLightEnabled = tiltLightEnabled;
             this.releaseClick = releaseClick;
+            this.releaseClickStrength = releaseClickStrength;
             this.translateGlow = translateGlow;
             this.frostPct = frostPct;
             this.backdropOpacityPct = backdropOpacityPct;
