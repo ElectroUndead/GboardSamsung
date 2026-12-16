@@ -216,8 +216,6 @@ final class GboardSettingsSearchIndexData {
             {30, R.string.gboard_patches_liquid_glass_lens_title, R.string.gboard_patches_liquid_glass_lens_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_jelly_title, R.string.gboard_patches_liquid_glass_jelly_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_tilt_title, R.string.gboard_patches_liquid_glass_tilt_summary, 0},
-            {30, R.string.gboard_patches_liquid_glass_release_click_title, R.string.gboard_patches_liquid_glass_release_click_summary, 0},
-            {30, R.string.gboard_patches_liquid_glass_release_click_strength_title, R.string.gboard_patches_liquid_glass_release_click_strength_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_frost_title, R.string.gboard_patches_liquid_glass_frost_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_backdrop_opacity_title, R.string.gboard_patches_liquid_glass_backdrop_opacity_summary, 0},
             {30, R.string.gboard_patches_liquid_glass_thickness_title, R.string.gboard_patches_liquid_glass_thickness_summary, 0},

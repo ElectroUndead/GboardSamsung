@@ -77,6 +77,6 @@ public final class GboardLiquidGlassContractTest {
         GboardPatchesSettingsContract.Screen screen =
                 feature.buildScreen(new GboardPatchesSettingsTestHost(context));
         Assert.assertEquals(1, screen.getSections().size());
-        Assert.assertEquals(17, screen.getSections().get(0).getItems().size());
+        Assert.assertEquals(15, screen.getSections().get(0).getItems().size());
     }
 }

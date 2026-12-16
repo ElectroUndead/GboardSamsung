@@ -96,7 +96,7 @@ public final class GboardLiquidGlassRuntime {
             ConfigSnapshot cfg = watcher != null
                     ? watcher.getConfig(context)
                     : readConfigSnapshot(context);
-            if (!cfg.enabled || (!cfg.jellyEnabled && !cfg.releaseClick)) {
+            if (!cfg.enabled || !cfg.jellyEnabled) {
                 if (DOWN_KEYS.size() > 0) {
                     DOWN_KEYS.clear();
                     GboardLiquidGlassGoo.cancel(root);
@@ -149,9 +149,6 @@ public final class GboardLiquidGlassRuntime {
                 if (k != null) {
                     if (cfg.jellyEnabled && !isNoGooKey(k)) {
                         GboardLiquidGlassGoo.up(k);
-                    }
-                    if (cfg.releaseClick && isCleanTapRelease(root, ev, idx, meta)) {
-                        performReleaseClick(k, cfg.releaseClickStrength);
                     }
                 }
             } else if (action == MotionEvent.ACTION_MOVE) {
@@ -1032,6 +1029,9 @@ public final class GboardLiquidGlassRuntime {
 
     private static Target resolveKeycapTarget(View softKeyView, Context context) {
         boolean isImeAction = isImeActionId(softKeyView) || isActionTag(softKeyView);
+        if (isMediaTabKey(softKeyView)) {
+            return new Target(softKeyView, false, true);
+        }
         View actionHost = findTaggedChild(softKeyView, ACTION_KEY_BG_TAG, 4);
         if (actionHost != null) {
             return new Target(actionHost, true, isInHeader(softKeyView));
@@ -1072,14 +1072,15 @@ public final class GboardLiquidGlassRuntime {
                 && softKeyView.getWidth() > 0
                 && softKeyView.getHeight() > 0
                 && softKeyView.getWidth() <= softKeyView.getHeight() * 1.4f;
+        boolean accentAction = isImeAction || (headerIcon && !softKeyView.isSelected() && !softKeyView.isActivated());
         View innerBgChild = findVisibleBgChild(softKeyView);
         if (innerBgChild != null) {
-            return new Target(innerBgChild, isImeAction || headerIcon, headerIcon);
+            return new Target(innerBgChild, accentAction, headerIcon);
         }
         if (softKeyView.getBackground() != null
                 || softKeyView.getForeground() != null
                 || (softKeyView.getWidth() > 0 && softKeyView.getHeight() > 0)) {
-            return new Target(softKeyView, isImeAction || headerIcon, headerIcon);
+            return new Target(softKeyView, accentAction, headerIcon);
         }
         return null;
     }
@@ -1573,6 +1574,53 @@ public final class GboardLiquidGlassRuntime {
         }
     }
 
+    private static boolean isMediaTabKey(View v) {
+        if (v == null || isImeActionId(v)) return false;
+        String id = entryName(v);
+        if (id.contains("tab") || id.contains("category")) return true;
+        if (hasSemanticToken(v, ".bg-tab-in-keyboard") || hasSemanticToken(v, ".tab")) return true;
+        if (v.isSelected() || v.isActivated()) {
+            ViewParent p = v.getParent();
+            if (p instanceof View pv) {
+                String pId = entryName(pv);
+                if (pId.contains("tab") || pId.contains("category") || pId.contains("emoji")
+                        || pId.contains("gif") || pId.contains("sticker")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean isEmojiCategoryTab(View v) {
+        if (!(v instanceof ViewGroup || v instanceof ImageView) || !v.isClickable()) return false;
+        String cls = v.getClass().getName();
+        if (cls.contains("SoftKeyView")) return false;
+        float dp = v.getResources().getDisplayMetrics().density;
+        int w = v.getWidth();
+        int h = v.getHeight();
+        if (h < Math.round(24f * dp) || h > Math.round(52f * dp)) return false;
+        if (w < Math.round(24f * dp) || w > Math.round(h * 1.45f)) return false;
+        ViewParent p = v.getParent();
+        if (!(p instanceof View pv)) return false;
+        String pCls = pv.getClass().getName();
+        String pId = entryName(pv);
+        if (!pCls.contains("RecyclerView") && !pId.contains("category") && !pId.contains("tab")) {
+            return false;
+        }
+        if (v instanceof ImageView iv) return iv.getDrawable() != null;
+        if (v instanceof ViewGroup g) {
+            boolean hasImg = false;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View ch = g.getChildAt(i);
+                if (ch instanceof TextView) return false;
+                if (ch instanceof ImageView iv && iv.getDrawable() != null) hasImg = true;
+            }
+            return hasImg;
+        }
+        return false;
+    }
+
     private static boolean isWideHeaderKey(View k) {
         if (k == null || k.getHeight() <= 0) return false;
         String cls = k.getClass().getName();
@@ -1790,10 +1838,11 @@ public final class GboardLiquidGlassRuntime {
                 && "gboard-second-toolbar-buttons".equals(parentGroup.getTag());
         boolean clip = !secondToolbarBtn && hasSemanticToken(v, CLIPBOARD_ITEM_TAG);
         boolean trashBtn = !secondToolbarBtn && !clip && "gboard_patches_clipboard_clear_all_btn".equals(v.getTag());
-        boolean chip = !secondToolbarBtn && !clip && !trashBtn && (hasSemanticToken(v, ".bg-chip-item-suggestion")
+        boolean emojiTab = !secondToolbarBtn && !clip && !trashBtn && isEmojiCategoryTab(v);
+        boolean chip = !secondToolbarBtn && !clip && !trashBtn && !emojiTab && (hasSemanticToken(v, ".bg-chip-item-suggestion")
                 || hasSemanticToken(v, ".bg-chip-item-suggestion-widget")
                 || isSuggestionPillContainer(v));
-        if (clip || chip || trashBtn || secondToolbarBtn) {
+        if (clip || chip || trashBtn || secondToolbarBtn || emojiTab) {
             TRACKED_SOFT_KEYS.put(v, Boolean.TRUE);
             Drawable currentBg = v.getBackground();
             if (currentBg != null && !(currentBg instanceof GboardLiquidGlassKeyDrawable)) {
@@ -1801,7 +1850,7 @@ public final class GboardLiquidGlassRuntime {
             } else if (currentBg == null && !SAVED_ORIGINAL_BACKGROUNDS.containsKey(v)) {
                 SAVED_ORIGINAL_BACKGROUNDS.put(v, null);
             }
-            boolean pill = chip || trashBtn || secondToolbarBtn;
+            boolean pill = chip || trashBtn || secondToolbarBtn || emojiTab;
             GboardLiquidGlassKeyDrawable drawable;
             if (currentBg instanceof GboardLiquidGlassKeyDrawable existing
                     && existing.matches(dark, false, pill)) {
@@ -1824,6 +1873,22 @@ public final class GboardLiquidGlassRuntime {
                 drawable.setRoundAccentMode(0);
                 if (v instanceof android.widget.ImageView iv) {
                     iv.setColorFilter(dark ? 0xFFF1F3F4 : 0xFF1F2329, android.graphics.PorterDuff.Mode.SRC_IN);
+                }
+            } else if (emojiTab) {
+                stripInnerFills(v, v.getContext());
+                drawable.setRoundAccentMode(0);
+                int tint = dark ? 0xFFF1F3F4 : 0xFF1F2329;
+                if (v instanceof ImageView iv && iv.getDrawable() != null) {
+                    SAVED_ORIGINAL_IMAGE_FILTERS.putIfAbsent(iv, iv.getColorFilter());
+                    iv.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
+                } else if (v instanceof ViewGroup tabGroup) {
+                    for (int i = 0; i < tabGroup.getChildCount(); i++) {
+                        View ch = tabGroup.getChildAt(i);
+                        if (ch instanceof ImageView iv && iv.getDrawable() != null) {
+                            SAVED_ORIGINAL_IMAGE_FILTERS.putIfAbsent(iv, iv.getColorFilter());
+                            iv.setColorFilter(tint, PorterDuff.Mode.SRC_IN);
+                        }
+                    }
                 }
             } else if (secondToolbarBtn) {
                 drawable.setRoundAccentMode(0);

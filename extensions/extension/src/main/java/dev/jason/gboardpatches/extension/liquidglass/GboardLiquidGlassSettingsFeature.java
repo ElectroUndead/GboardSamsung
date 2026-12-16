@@ -150,8 +150,6 @@ public final class GboardLiquidGlassSettingsFeature
             boolean lensEnabled = GboardLiquidGlassSettings.readLensEnabled(preferences);
             boolean jellyEnabled = GboardLiquidGlassSettings.readJellyEnabled(preferences);
             boolean tiltEnabled = GboardLiquidGlassSettings.readTiltLightEnabled(preferences);
-            boolean releaseClick = GboardLiquidGlassSettings.readReleaseClick(preferences);
-            int releaseClickStrength = GboardLiquidGlassSettings.readReleaseClickStrength(preferences);
             int frostPct = GboardLiquidGlassSettings.readFrost(preferences);
             int backdropOpacityPct = GboardLiquidGlassSettings.readBackdropOpacity(preferences);
             int thicknessPct = GboardLiquidGlassSettings.readThickness(preferences);
@@ -194,19 +192,6 @@ public final class GboardLiquidGlassSettingsFeature
             rows.add(new GboardPatchesSettingsContract.ToggleRow(
                     tiltTitle, tiltSummary, enabled && Build.VERSION.SDK_INT >= 33, tiltEnabled, value -> {
                         GboardLiquidGlassSettings.writeTiltLightEnabled(context, value);
-                        GboardPatchesSettingsContract.refresh(host);
-                    }));
-            rows.add(new GboardPatchesSettingsContract.ToggleRow(
-                    releaseClickTitle, releaseClickSummary, enabled, releaseClick, value -> {
-                        GboardLiquidGlassSettings.writeReleaseClick(context, value);
-                        GboardPatchesSettingsContract.refresh(host);
-                    }));
-            rows.add(new GboardPatchesSettingsContract.SliderRow(
-                    releaseClickStrengthTitle, releaseClickStrengthSummary,
-                    GboardLiquidGlassSettings.MIN_RELEASE_CLICK_STRENGTH,
-                    GboardLiquidGlassSettings.MAX_RELEASE_CLICK_STRENGTH, 5,
-                    releaseClickStrength, enabled && releaseClick, value -> value + "%", value -> {
-                        GboardLiquidGlassSettings.writeReleaseClickStrength(context, value);
                         GboardPatchesSettingsContract.refresh(host);
                     }));
             rows.add(new GboardPatchesSettingsContract.SliderRow(
