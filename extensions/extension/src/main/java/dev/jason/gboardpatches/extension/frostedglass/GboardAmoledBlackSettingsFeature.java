@@ -1,7 +1,6 @@
 package dev.jason.gboardpatches.extension.frostedglass;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Build;
 import android.util.Log;
 
@@ -54,9 +53,10 @@ public final class GboardAmoledBlackSettingsFeature
                     entryTitle, headerBadge, entryTitle, entrySummary,
                     Collections.emptyList(), Collections.emptyList());
         }
-        SharedPreferences preferences = GboardPatchesSettings.preferences(context);
-        GboardFrostedGlassSettings.ensureDefaults(preferences);
-        boolean enabled = GboardFrostedGlassSettings.readAmoledBlackEnabled(preferences);
+        boolean enabled = GboardPatchesSettings.readRuntimeSetting(
+                context,
+                GboardFrostedGlassSettings::readAmoledBlackEnabled,
+                false);
         GboardPatchesSettingsContract.ToggleRow toggleRow =
                 new GboardPatchesSettingsContract.ToggleRow(
                         entryTitle,
