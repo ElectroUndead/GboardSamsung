@@ -2085,7 +2085,7 @@
     },
     {
       "feature_id": "top_row_number_hints",
-      "public_patch_name": "Top Row Number Hints",
+      "public_patch_name": "Hide Top Row Number Hints",
       "feature_marker": "dev.jason.gboardpatches.feature.top_row_number_hints",
       "target_family_ids": [
         "softkey.bind"

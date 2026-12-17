@@ -326,6 +326,18 @@
       "options": []
     },
     {
+      "name": "Hide Top Row Number Hints",
+      "description": "Hide 0-9 digit hints on the top letter row while keeping all other symbol hints on the keyboard unchanged.\nСкрывает мелкие подсказки цифр 0-9 в верхнем ряду букв, оставляя все остальные символы на клавиатуре без изменений.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Incognito Mode Toggle",
       "description": "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.\nДобавляет переключатель режима инкогнито на панель инструментов и позволяет настроить работу буфера обмена и голосового ввода в этом режиме.",
       "use": true,
@@ -573,18 +585,6 @@
       "name": "Toolbar Round Chips",
       "description": "Add adaptive circular backgrounds behind eligible icons in Gboard's top toolbar.\nДобавляет адаптивные круглые подложки под подходящими значками верхней панели Gboard.",
       "use": true,
-      "dependencies": [],
-      "compatiblePackages": {
-        "com.google.android.inputmethod.latin": [
-          "18.8.3.1022711984-release-arm64-v8a"
-        ]
-      },
-      "options": []
-    },
-    {
-      "name": "Top Row Number Hints",
-      "description": "Show subtle 0-9 digit hints in the top-right corner of top-row letter keys with long-press number actions without duplicating native hints.\nДобавляет аккуратные подсказки цифр в правом верхнем углу клавиш верхнего ряда там, где доступно их введение долгим нажатием, без дублирования стандартных подсказок.",
-      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [

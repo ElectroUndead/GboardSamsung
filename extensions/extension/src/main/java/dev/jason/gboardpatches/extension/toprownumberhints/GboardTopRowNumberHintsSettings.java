@@ -6,10 +6,10 @@ import android.os.SystemClock;
 
 import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 
-/** Preferences for showing digit corner hints on top-row letter keys. */
+/** Preferences for hiding native 0-9 digit corner hints on top-row letter keys. */
 public final class GboardTopRowNumberHintsSettings {
-    public static final String PREF_KEY_ENABLED = "pref_top_row_number_hints_enabled";
-    public static final boolean DEFAULT_ENABLED = true;
+    public static final String PREF_KEY_ENABLED = "pref_hide_top_row_number_hints_enabled";
+    public static final boolean DEFAULT_ENABLED = false;
 
     private static final long CACHE_TTL_MS = 1000L;
     private static volatile boolean cachedEnabled = DEFAULT_ENABLED;

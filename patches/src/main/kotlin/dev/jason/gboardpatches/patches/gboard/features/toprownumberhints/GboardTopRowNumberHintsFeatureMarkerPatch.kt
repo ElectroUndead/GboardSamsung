@@ -5,7 +5,7 @@ import dev.jason.gboardpatches.patches.gboard.features.featureflags.applyFeature
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
 
 internal val gboardTopRowNumberHintsFeatureMarkerPatch = resourcePatch(
-    description = "Marks Top Row Number Hints as patched in the target APK for the shared settings UI.",
+    description = "Marks Hide Top Row Number Hints as patched in the target APK for the shared settings UI.",
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 

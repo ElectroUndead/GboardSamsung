@@ -492,9 +492,9 @@ val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
 @Suppress("unused")
 val gboardTopRowNumberHintsPatch = gboardPublicResourcePatch(
     featureId = "top_row_number_hints",
-    name = "Top Row Number Hints",
-    description = "Show subtle 0-9 digit hints in the top-right corner of top-row letter keys with long-press number actions without duplicating native hints.\n" +
-        "Добавляет аккуратные подсказки цифр в правом верхнем углу клавиш верхнего ряда там, где доступно их введение долгим нажатием, без дублирования стандартных подсказок.",
+    name = "Hide Top Row Number Hints",
+    description = "Hide 0-9 digit hints on the top letter row while keeping all other symbol hints on the keyboard unchanged.\n" +
+        "Скрывает мелкие подсказки цифр 0-9 в верхнем ряду букв, оставляя все остальные символы на клавиатуре без изменений.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
