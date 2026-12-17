@@ -68,7 +68,7 @@ public final class GboardKeypressHapticsSettingsFeature
             boolean enabled = Boolean.TRUE.equals(setting);
             int strength = readStockVibrationStrength(context);
 
-            GboardPatchesSettingsContract.ToggleRow toggleRow =
+            GboardPatchesSettingsContract.Row toggleRow =
                     new GboardPatchesSettingsContract.ToggleRow(
                             title, support, setting != null, enabled,
                             value -> {
