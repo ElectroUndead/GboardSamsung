@@ -64,16 +64,13 @@
     {
       "name": "Circle to Search Enter Key",
       "description": "Show the Search Enter key instead of newline when typing follow-up queries in Google Circle to Search.\nПоказывает клавишу поиска (Enter) вместо переноса строки при вводе дополнительного запроса в Google Circle to Search.",
-      "compatiblePackages": [
-        {
-          "name": "com.google.android.inputmethod.latin",
-          "versions": [
-            "18.8.3.1022711984-release-arm64-v8a"
-          ]
-        }
-      ],
       "use": true,
-      "requires": [],
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
       "options": []
     },
     {
