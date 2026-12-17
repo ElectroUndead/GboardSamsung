@@ -475,6 +475,27 @@
       ]
     },
     {
+      "feature_id": "circle_to_search_enter_key",
+      "public_patch_name": "Circle to Search Enter Key",
+      "feature_marker": "dev.jason.gboardpatches.feature.circle_to_search_enter_key",
+      "target_family_ids": [],
+      "migration_scope": "version-neutral-extension",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/longpressquickactions/GboardCircleToSearchEnterFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "circle_to_search_enter_key.resources",
+          "anchor_family_id": "resource_only",
+          "phase": "resource",
+          "order": 223,
+          "required_bindings": [],
+          "runtime_calls": []
+        }
+      ]
+    },
+    {
       "feature_id": "clipboard_custom_character_limit",
       "public_patch_name": "Clipboard Custom Character Limit",
       "feature_marker": "dev.jason.gboardpatches.feature.clipboard_content_limit",
@@ -2099,27 +2120,6 @@
           "anchor_family_id": "resource_only",
           "phase": "resource",
           "order": 222,
-          "required_bindings": [],
-          "runtime_calls": []
-        }
-      ]
-    },
-    {
-      "feature_id": "circle_to_search_enter_key",
-      "public_patch_name": "Circle to Search Enter Key",
-      "feature_marker": "dev.jason.gboardpatches.feature.circle_to_search_enter_key",
-      "target_family_ids": [],
-      "migration_scope": "version-neutral-extension",
-      "consumer_files": [
-        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/longpressquickactions/GboardCircleToSearchEnterFeatureMarkerPatch.kt",
-        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
-      ],
-      "contributions": [
-        {
-          "contribution_id": "circle_to_search_enter_key.resources",
-          "anchor_family_id": "resource_only",
-          "phase": "resource",
-          "order": 223,
           "required_bindings": [],
           "runtime_calls": []
         }
