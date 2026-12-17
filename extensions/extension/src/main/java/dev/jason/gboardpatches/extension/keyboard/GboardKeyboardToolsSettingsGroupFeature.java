@@ -45,22 +45,25 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                 GboardSettingsText.get(context,
                         R.string.gboard_patches_group_keyboard_empty_summary),
                 Arrays.asList(
-                        new GboardManualIncognitoSettingsFeature(context),
-                        new GboardLongPressQuickActionsSettingsFeature(context),
-                        new GboardEditingAccessPointsSettingsFeature(context),
-                        new GboardFloatingWebSearchSettingsFeature(context),
-                        new GboardCalculatorSettingsFeature(context),
-                        new GboardSwipeDismissSettingsFeature(context),
-                        new GboardKeypressHapticsSettingsFeature(context),
-                        new GboardTextShortcutsSettingsFeature(context),
-                        new GboardWhatsAppEnterSettingsFeature(context),
-                        new GboardCursorMagnifierSettingsFeature(context),
+                        // 1. Typing & Input
                         new GboardShiftCaseSettingsFeature(context),
+                        new GboardHideLongPressAccentsSettingsFeature(context),
+                        new GboardTopRowNumberHintsSettingsFeature(context),
+                        new GboardTextShortcutsSettingsFeature(context),
+                        new GboardCursorMagnifierSettingsFeature(context),
+                        new GboardKeypressHapticsSettingsFeature(context),
+                        // 2. Enter Key & Quick Actions
+                        new GboardLongPressQuickActionsSettingsFeature(context),
+                        new GboardWhatsAppEnterSettingsFeature(context),
+                        new GboardCircleToSearchEnterSettingsFeature(context),
+                        new GboardSwipeDismissSettingsFeature(context),
+                        // 3. Tools & Shortcuts
                         new GboardAutofillSettingsFeature(context),
                         new GboardOcrSettingsFeature(context),
-                        new GboardCircleToSearchEnterSettingsFeature(context),
-                        new GboardHideLongPressAccentsSettingsFeature(context),
-                        new GboardTopRowNumberHintsSettingsFeature(context)));
+                        new GboardFloatingWebSearchSettingsFeature(context),
+                        new GboardCalculatorSettingsFeature(context),
+                        new GboardEditingAccessPointsSettingsFeature(context),
+                        new GboardManualIncognitoSettingsFeature(context)));
     }
 
     @Override
