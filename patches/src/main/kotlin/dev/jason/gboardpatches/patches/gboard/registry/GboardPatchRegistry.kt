@@ -460,9 +460,9 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
 val gboardCircleToSearchEnterKeyPatch = gboardPublicResourcePatch(
     featureId = "circle_to_search_enter_key",
     name = "Circle to Search Enter Key",
-    description = "Show the Search Enter key instead of newline when typing follow-up queries in Google Circle to Search.\n" +
-        "Показывает клавишу поиска (Enter) вместо переноса строки при вводе дополнительного запроса в Google Circle to Search.",
-    default = true,
+    description = "Replace the newline key with a familiar Search button when typing follow-up queries in Google Circle to Search so you can submit with one tap.\n" +
+        "Заменяет кнопку переноса строки на кнопку поиска при вводе уточняющего запроса в Circle to Search, чтобы отправлять запрос одним нажатием.",
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -476,8 +476,8 @@ val gboardCircleToSearchEnterKeyPatch = gboardPublicResourcePatch(
 val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
     featureId = "hide_long_press_accents",
     name = "Hide Long-Press Accents",
-    description = "Hide diacritic and accent variants from long-press popups on letter keys while keeping digits, punctuation, system actions, and Cyrillic yo/short-i.\n" +
-        "Скрывает диакритические и акцентные варианты при долгом нажатии на буквенные клавиши, сохраняя цифры, знаки препинания, системные действия и кириллические ё/й.",
+    description = "Hide diacritic and accent letter variants from long-press popups while keeping digits, punctuation, and Cyrillic yo/short-i.\n" +
+        "Скрывает дополнительные буквы с диакритическими знаками и акцентами при долгом нажатии на клавиши. Цифры, знаки препинания и русские буквы «ё» и «й» остаются на месте.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -493,8 +493,8 @@ val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
 val gboardTopRowNumberHintsPatch = gboardPublicResourcePatch(
     featureId = "top_row_number_hints",
     name = "Top Row Number Hints",
-    description = "Show subtle top-right digit hints on top-row letter keys that support 0-9 long-press actions, without duplicating native Gboard hints.\n" +
-        "Показывает аккуратные подсказки цифр в правом верхнем углу клавиш верхнего ряда с долгим нажатием 0-9 без дублирования штатных подсказок Gboard.",
+    description = "Show subtle 0-9 digit hints in the top-right corner of top-row letter keys with long-press number actions without duplicating native hints.\n" +
+        "Добавляет аккуратные подсказки цифр в правом верхнем углу клавиш верхнего ряда там, где доступно их введение долгим нажатием, без дублирования стандартных подсказок.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -527,8 +527,8 @@ val gboardCursorMagnifierPatch = gboardPublicResourcePatch(
 val gboardShiftCaseCyclingPatch = gboardPublicResourcePatch(
     featureId = "shift_case_cycling",
     name = "Shift Case Cycling",
-    description = "Tap Shift when the cursor is at the end of or inside a word (with no selection) to capitalize it or cycle case (word -> Word -> WORD -> word).\n" +
-        "Нажатие Shift в конце или внутри слова (без выделения) делает первую букву заглавной или переключает регистр по кругу (слово -> Слово -> СЛОВО -> слово).",
+    description = "Port from Microsoft SwiftKey: cycle the case of selected text by tapping Shift repeatedly (lowercase, capitalized, ALL CAPS).\n" +
+        "Перенос фичи из Microsoft SwiftKey: позволяет переключать регистр выделенного слова повторным нажатием Shift (строчные, с заглавной буквы, все заглавные).",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
