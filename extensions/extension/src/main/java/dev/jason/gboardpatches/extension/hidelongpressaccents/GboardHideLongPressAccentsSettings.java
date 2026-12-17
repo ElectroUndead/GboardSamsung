@@ -2,41 +2,72 @@ package dev.jason.gboardpatches.extension.hidelongpressaccents;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.SystemClock;
+
+import dev.jason.gboardpatches.extension.settings.GboardPatchesSettings;
 
 /** Preferences for hiding diacritic/accent long-press popup variants on letter keys. */
 public final class GboardHideLongPressAccentsSettings {
-    private static final String PREFS_NAME = "gboard_patches_hide_long_press_accents";
-    private static final String KEY_ENABLED = "enabled";
+    public static final String PREF_KEY_ENABLED = "pref_hide_long_press_accents_enabled";
+    public static final boolean DEFAULT_ENABLED = true;
 
-    private static volatile boolean cachedEnabled = true;
-    private static volatile boolean initialized;
+    private static final long CACHE_TTL_MS = 1000L;
+    private static volatile boolean cachedEnabled = DEFAULT_ENABLED;
+    private static volatile long cachedAtMs = -1L;
 
     private GboardHideLongPressAccentsSettings() {
     }
 
     public static boolean isEnabled(Context context) {
-        if (!initialized && context != null) {
-            synchronized (GboardHideLongPressAccentsSettings.class) {
-                if (!initialized) {
-                    SharedPreferences prefs = prefs(context);
-                    cachedEnabled = prefs.getBoolean(KEY_ENABLED, true);
-                    initialized = true;
-                }
+        if (context == null) {
+            return DEFAULT_ENABLED;
+        }
+        long now = SystemClock.uptimeMillis();
+        long at = cachedAtMs;
+        if (at >= 0L && (now - at) < CACHE_TTL_MS) {
+            return cachedEnabled;
+        }
+        boolean value = readEnabled(context);
+        cachedEnabled = value;
+        cachedAtMs = now;
+        return value;
+    }
+
+    public static boolean readEnabled(Context context) {
+        return GboardPatchesSettings.readRuntimeSetting(
+                context,
+                GboardHideLongPressAccentsSettings::readEnabled,
+                DEFAULT_ENABLED);
+    }
+
+    public static boolean readEnabled(SharedPreferences preferences) {
+        if (preferences == null) {
+            return DEFAULT_ENABLED;
+        }
+        try {
+            return preferences.getBoolean(PREF_KEY_ENABLED, DEFAULT_ENABLED);
+        } catch (ClassCastException ignored) {
+            return DEFAULT_ENABLED;
+        }
+    }
+
+    public static boolean writeEnabled(Context context, boolean enabled) {
+        if (context == null) {
+            return false;
+        }
+        SharedPreferences preferences = GboardPatchesSettings.preferencesOrNull(context);
+        if (preferences == null) {
+            return false;
+        }
+        try {
+            boolean saved = preferences.edit().putBoolean(PREF_KEY_ENABLED, enabled).commit();
+            if (saved) {
+                cachedEnabled = enabled;
+                cachedAtMs = SystemClock.uptimeMillis();
             }
+            return saved;
+        } catch (RuntimeException unavailable) {
+            return false;
         }
-        return cachedEnabled;
-    }
-
-    public static void writeEnabled(Context context, boolean enabled) {
-        cachedEnabled = enabled;
-        initialized = true;
-        if (context != null) {
-            prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply();
-        }
-    }
-
-    private static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext()
-                .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 }
