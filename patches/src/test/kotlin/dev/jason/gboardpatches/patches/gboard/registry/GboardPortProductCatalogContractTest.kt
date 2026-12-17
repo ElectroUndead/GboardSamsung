@@ -331,9 +331,9 @@ class GboardPortProductCatalogContractTest {
         val byFeatureId = features().associateBy { feature -> feature["feature_id"].asString }
         val registrations = GboardPublishedPatchCatalog.morpheRegistrations
 
-        assertEquals(6, SOFT_KEY_FEATURE_CONTRACTS.size)
+        assertEquals(8, SOFT_KEY_FEATURE_CONTRACTS.size)
         assertEquals(
-            7,
+            9,
             features().sumOf { feature ->
                 feature.getAsJsonArray("contributions").count { contribution ->
                     contribution.asJsonObject["anchor_family_id"].asString == "soft_key_bind"
