@@ -4956,13 +4956,32 @@ public final class GboardPatchesSettingsActivity extends Activity
             } else {
                 applySegmentPosition(rowView, index, count, advanced);
             }
-            if (item instanceof GboardPatchesSettingsContract.SearchRow) applySearchFieldStyle(rowView);
+            if (item instanceof GboardPatchesSettingsContract.SearchRow) {
+                applySearchFieldStyle(rowView);
+            } else {
+                applyCascadeEntrance(rowView, index);
+            }
             list.addView(rowView);
         }
         container.addView(list);
         return container;
     }
 
+
+    private void applyCascadeEntrance(View rowView, int index) {
+        if (rowView == null || index < 0 || index >= 10) {
+            return;
+        }
+        rowView.setAlpha(0f);
+        rowView.setTranslationY(dp(14));
+        rowView.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(index * 24L)
+                .setDuration(220L)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .start();
+    }
 
     private void runToggleInBackground(GboardPatchesSettingsContract.Row rowModel,
             boolean checked, String operationName) {
