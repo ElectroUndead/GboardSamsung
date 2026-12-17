@@ -4646,7 +4646,8 @@ public final class GboardPatchesSettingsActivity extends Activity
     private View createNavigationRow(GboardPatchesSettingsContract.NavigationRow rowModel) {
         GboardPatchesSettingsContract.RowDecoration decoration = rowModel.getDecoration();
         if (decoration != null && decoration.getEntryToggle() != null) {
-            return createSplitNavigationRow(rowModel, decoration.getEntryToggle());
+            return createSplitNavigationRow(rowModel, decoration.getEntryToggle(),
+                    decoration.hasEntrySubSettings());
         }
         LinearLayout row = buildBaseRow();
         addLeadingIcon(row, rowModel);
@@ -4680,14 +4681,47 @@ public final class GboardPatchesSettingsActivity extends Activity
     }
 
     private View createSplitNavigationRow(GboardPatchesSettingsContract.NavigationRow rowModel,
-            GboardPatchesSettingsContract.ToggleRow entryToggle) {
+            GboardPatchesSettingsContract.ToggleRow entryToggle,
+            boolean hasSubSettings) {
+        if (!hasSubSettings) {
+            // Pure toggle row: no vertical divider, no chevron, tap anywhere toggles in place.
+            LinearLayout row = buildBaseRow();
+            addLeadingIcon(row, rowModel);
+            LinearLayout textColumn = buildRowTextColumn(true);
+            TextView titleView = buildRowTitle(rowModel.getTitle(), rowModel.getDecoration());
+            TextView summaryView = buildRowSummary(rowModel.getSummary(), false);
+            textColumn.addView(titleView);
+            textColumn.addView(summaryView);
+            row.addView(textColumn);
+
+            Switch switchView = new Switch(this);
+            applyMaterialSwitchStyle(switchView);
+            switchView.setChecked(entryToggle.isChecked());
+            switchView.setEnabled(entryToggle.isEnabled());
+            switchView.setAlpha(entryToggle.isEnabled() ? 1f : DISABLED_CONTENT_ALPHA);
+            switchView.setFocusable(false);
+            switchView.setClickable(false);
+            row.addView(switchView, trailingLayoutParams(dp(8)));
+
+            row.setContentDescription(entryToggle.getTitle());
+            row.setOnClickListener(view -> {
+                if (entryToggle.isEnabled()) {
+                    switchView.toggle();
+                    runToggleInBackground(entryToggle, switchView.isChecked(),
+                            "toggle pure feature entry switch");
+                }
+            });
+            return row;
+        }
+
+        // Split row (has sub-settings inside): subtle chevron before vertical divider.
         LinearLayout row = buildBaseRow();
         row.setPadding(0, 0, 0, 0);
 
         LinearLayout navigationPart = new LinearLayout(this);
         navigationPart.setOrientation(LinearLayout.HORIZONTAL);
         navigationPart.setGravity(Gravity.CENTER_VERTICAL);
-        navigationPart.setPadding(dp(16), dp(16), 0, dp(16));
+        navigationPart.setPadding(dp(16), dp(16), dp(8), dp(16));
         navigationPart.setMinimumHeight(dp(72));
         navigationPart.setClickable(true);
         navigationPart.setFocusable(true);
@@ -4702,6 +4736,15 @@ public final class GboardPatchesSettingsActivity extends Activity
         textColumn.addView(titleView);
         textColumn.addView(summaryView);
         navigationPart.addView(textColumn);
+
+        ImageView subChevron = buildChevronView();
+        subChevron.setAlpha(rowModel.isEnabled() ? 0.65f : DISABLED_CONTENT_ALPHA);
+        LinearLayout.LayoutParams chevParams = new LinearLayout.LayoutParams(
+                dp(18), dp(18));
+        chevParams.leftMargin = dp(6);
+        chevParams.gravity = Gravity.CENTER_VERTICAL;
+        navigationPart.addView(subChevron, chevParams);
+
         navigationPart.setOnClickListener(view -> {
             if (rowModel.isEnabled()) {
                 runSafely("navigate to feature", rowModel.getAction());
@@ -4710,8 +4753,8 @@ public final class GboardPatchesSettingsActivity extends Activity
         row.addView(navigationPart);
 
         View divider = new View(this);
-        divider.setBackgroundColor(blendAlpha(palette.textSecondary, 0.3f));
-        LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(dp(1), dp(36));
+        divider.setBackgroundColor(blendAlpha(palette.textSecondary, 0.25f));
+        LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(dp(1), dp(34));
         dividerParams.gravity = Gravity.CENTER_VERTICAL;
         row.addView(divider, dividerParams);
 
@@ -4913,11 +4956,31 @@ public final class GboardPatchesSettingsActivity extends Activity
             } else {
                 applySegmentPosition(rowView, index, count, advanced);
             }
-            if (item instanceof GboardPatchesSettingsContract.SearchRow) applySearchFieldStyle(rowView);
+            if (item instanceof GboardPatchesSettingsContract.SearchRow) {
+                applySearchFieldStyle(rowView);
+            } else {
+                applyCascadeEntrance(rowView, index);
+            }
             list.addView(rowView);
         }
         container.addView(list);
         return container;
+    }
+
+
+    private void applyCascadeEntrance(View rowView, int index) {
+        if (rowView == null || index < 0 || index >= 10) {
+            return;
+        }
+        rowView.setAlpha(0f);
+        rowView.setTranslationY(dp(14));
+        rowView.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(index * 24L)
+                .setDuration(220L)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator())
+                .start();
     }
 
     private void runToggleInBackground(GboardPatchesSettingsContract.Row rowModel,

@@ -1563,26 +1563,26 @@
         <translation locale="sw">Imeshindwa kuanzisha upya Gboard. Fungua upya mipangilio ya Gboard kisha ujaribu tena.</translation>
     </string>
     <string name="gboard_patches_language_title">
-        <translation locale="en">Language</translation>
-        <translation locale="ru">Язык интерфейса</translation>
-        <translation locale="uk">Мова інтерфейсу</translation>
-        <translation locale="es">Idioma</translation>
-        <translation locale="pt">Idioma</translation>
-        <translation locale="de">Sprache</translation>
-        <translation locale="fr">Langue</translation>
-        <translation locale="it">Lingua</translation>
-        <translation locale="pl">Język</translation>
-        <translation locale="tr">Dil</translation>
-        <translation locale="ar">اللغة</translation>
-        <translation locale="fa">زبان</translation>
-        <translation locale="hi">भाषा</translation>
-        <translation locale="zh">语言</translation>
-        <translation locale="ja">言語</translation>
-        <translation locale="ko">언어</translation>
-        <translation locale="id">Bahasa</translation>
-        <translation locale="vi">Ngôn ngữ</translation>
-        <translation locale="nl">Taal</translation>
-        <translation locale="sw">Lugha</translation>
+        <translation locale="en">Language &amp; Spacebar</translation>
+        <translation locale="ru">Язык и пробел</translation>
+        <translation locale="uk">Мова і пробіл</translation>
+        <translation locale="es">Language &amp; Spacebar</translation>
+        <translation locale="pt">Language &amp; Spacebar</translation>
+        <translation locale="de">Language &amp; Spacebar</translation>
+        <translation locale="fr">Language &amp; Spacebar</translation>
+        <translation locale="it">Language &amp; Spacebar</translation>
+        <translation locale="pl">Language &amp; Spacebar</translation>
+        <translation locale="tr">Language &amp; Spacebar</translation>
+        <translation locale="ar">Language &amp; Spacebar</translation>
+        <translation locale="fa">Language &amp; Spacebar</translation>
+        <translation locale="hi">Language &amp; Spacebar</translation>
+        <translation locale="zh">Language &amp; Spacebar</translation>
+        <translation locale="ja">Language &amp; Spacebar</translation>
+        <translation locale="ko">Language &amp; Spacebar</translation>
+        <translation locale="id">Language &amp; Spacebar</translation>
+        <translation locale="vi">Language &amp; Spacebar</translation>
+        <translation locale="nl">Language &amp; Spacebar</translation>
+        <translation locale="sw">Language &amp; Spacebar</translation>
     </string>
     <string name="gboard_patches_language_summary">
         <translation locale="en" />
@@ -2135,136 +2135,136 @@
         <translation locale="sw">Ficha kitufe cha dunia/kubadilisha lugha kwenye kibodi. Unaweza kukirudisha wakati wowote bila kuathiri kubadilisha lugha.</translation>
     </string>
     <string name="gboard_patches_group_keyboard_tools_title">
-        <translation locale="en">Keyboard Tools &amp; Shortcuts</translation>
-        <translation locale="ru">Инструменты и сочетания</translation>
-        <translation locale="uk">Інструменти та швидкі дії</translation>
-        <translation locale="es">Herramientas y atajos del teclado</translation>
-        <translation locale="pt">Ferramentas e atalhos do teclado</translation>
-        <translation locale="de">Tastatur-Tools &amp; Kurzbefehle</translation>
-        <translation locale="fr">Outils et raccourcis du clavier</translation>
-        <translation locale="it">Strumenti e scorciatoie tastiera</translation>
-        <translation locale="pl">Narzędzia klawiatury i skróty</translation>
-        <translation locale="tr">Klavye Araçları ve Kısayollar</translation>
-        <translation locale="ar">أدوات لوحة المفاتيح والاختصارات</translation>
-        <translation locale="fa">ابزارها و میانبرهای صفحه‌کلید</translation>
-        <translation locale="hi">कीबोर्ड टूल और शॉर्टकट</translation>
-        <translation locale="zh">键盘工具与快捷操作</translation>
-        <translation locale="ja">キーボードツールとショートカット</translation>
-        <translation locale="ko">키보드 도구 및 단축키</translation>
-        <translation locale="id">Alat &amp; Pintasan Keyboard</translation>
-        <translation locale="vi">Công cụ &amp; Phím tắt bàn phím</translation>
-        <translation locale="nl">Toetsenbordtools en snelkoppelingen</translation>
-        <translation locale="sw">Zana na Njia za Mkato za Kibodi</translation>
+        <translation locale="en">Typing &amp; Utilities</translation>
+        <translation locale="ru">Ввод и утилиты</translation>
+        <translation locale="uk">Введення та утиліти</translation>
+        <translation locale="es">Typing &amp; Utilities</translation>
+        <translation locale="pt">Typing &amp; Utilities</translation>
+        <translation locale="de">Typing &amp; Utilities</translation>
+        <translation locale="fr">Typing &amp; Utilities</translation>
+        <translation locale="it">Typing &amp; Utilities</translation>
+        <translation locale="pl">Typing &amp; Utilities</translation>
+        <translation locale="tr">Typing &amp; Utilities</translation>
+        <translation locale="ar">Typing &amp; Utilities</translation>
+        <translation locale="fa">Typing &amp; Utilities</translation>
+        <translation locale="hi">Typing &amp; Utilities</translation>
+        <translation locale="zh">Typing &amp; Utilities</translation>
+        <translation locale="ja">Typing &amp; Utilities</translation>
+        <translation locale="ko">Typing &amp; Utilities</translation>
+        <translation locale="id">Typing &amp; Utilities</translation>
+        <translation locale="vi">Typing &amp; Utilities</translation>
+        <translation locale="nl">Typing &amp; Utilities</translation>
+        <translation locale="sw">Typing &amp; Utilities</translation>
     </string>
     <string name="gboard_patches_group_keyboard_tools_summary">
-        <translation locale="en">Incognito mode, long-press shortcuts, editing tools, quick insert, web search, and calculator.</translation>
-        <translation locale="ru">Режим инкогнито, удержание клавиш, кнопки правки, быстрая вставка, веб-поиск и калькулятор.</translation>
-        <translation locale="uk">Режим інкогніто, дії за утриманням, інструменти редагування, швидка вставка, вебпошук і калькулятор.</translation>
-        <translation locale="es">Modo incógnito, atajos de pulsación prolongada, herramientas de edición, inserción rápida, búsqueda web y calculadora.</translation>
-        <translation locale="pt">Modo anônimo, atalhos de toque longo, ferramentas de edição, inserção rápida, pesquisa na web e calculadora.</translation>
-        <translation locale="de">Inkognito-Modus, Kurzbefehle durch Gedrückthalten, Bearbeitungstasten, Schnelleinfügen, Websuche und Rechner.</translation>
-        <translation locale="fr">Mode incognito, raccourcis par appui long, boutons d’édition, insertion rapide, recherche Web et calculatrice.</translation>
-        <translation locale="it">Modalità incognito, scorciatoie a pressione prolungata, strumenti di modifica, inserimento rapido, ricerca web e calcolatrice.</translation>
-        <translation locale="pl">Tryb incognito, skróty przytrzymania, narzędzia edycji, szybkie wstawianie, wyszukiwanie w sieci i kalkulator.</translation>
-        <translation locale="tr">Gizli mod, uzun basma kısayolları, düzenleme araçları, hızlı ekleme, web araması ve hesap makinesi.</translation>
-        <translation locale="ar">الوضع المتخفي، اختصارات الضغط المطوّل، أدوات التحرير، الإدراج السريع، البحث على الويب، والآلة الحاسبة.</translation>
-        <translation locale="fa">حالت ناشناس، میانبرهای لمس طولانی، ابزارهای ویرایش، درج سریع، جستجوی وب و ماشین‌حساب.</translation>
-        <translation locale="hi">इनकॉग्निटो मोड, लॉन्ग-प्रेस शॉर्टकट, एडिटिंग टूल, क्विक इंसर्ट, वेब खोज और कैलकुलेटर।</translation>
-        <translation locale="zh">无痕模式、长按快捷键、编辑按钮、快捷插入、网页搜索与计算器。</translation>
-        <translation locale="ja">シークレットモード、長押しショートカット、編集ボタン、クイック挿入、ウェブ検索、電卓。</translation>
-        <translation locale="ko">시크릿 모드, 길게 누르기 단축키, 편집 버튼, 빠른 삽입, 웹 검색 및 계산기.</translation>
-        <translation locale="id">Mode samaran, pintasan tekan lama, tombol edit, sisip cepat, pencarian web, dan kalkulator.</translation>
-        <translation locale="vi">Chế độ ẩn danh, phím tắt nhấn giữ, nút chỉnh sửa, chèn nhanh, tìm kiếm web và máy tính.</translation>
-        <translation locale="nl">Incognitomodus, snelkoppelingen via lang indrukken, bewerkingsknoppen, snel invoegen, webzoeken en rekenmachine.</translation>
-        <translation locale="sw">Hali fiche, njia za mkato za kubonyeza kwa muda mrefu, vitufe vya kuhariri, kuingiza haraka, utafutaji wa wavuti na kikokotoo.</translation>
+        <translation locale="en">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="ru">Смена регистра, скрытие акцентов, подсказки цифр, Enter, лупа, вибрация и OCR.</translation>
+        <translation locale="uk">Зміна регістру, приховування акцентів, підказки цифр, Enter, лупа, вібрація та OCR.</translation>
+        <translation locale="es">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="pt">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="de">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="fr">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="it">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="pl">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="tr">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="ar">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="fa">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="hi">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="zh">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="ja">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="ko">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="id">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="vi">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="nl">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
+        <translation locale="sw">Shift case cycling, hide accents, number hints, Enter key, magnifier, haptics, and OCR.</translation>
     </string>
     <string name="gboard_patches_group_ai_voice_title">
         <translation locale="en">AI &amp; Voice</translation>
-        <translation locale="ru">ИИ и голосовой ввод</translation>
-        <translation locale="uk">ШІ та голосовий ввід</translation>
-        <translation locale="es">IA y voz</translation>
-        <translation locale="pt">IA e voz</translation>
-        <translation locale="de">KI &amp; Spracheingabe</translation>
-        <translation locale="fr">IA et saisie vocale</translation>
-        <translation locale="it">IA e voce</translation>
-        <translation locale="pl">AI i głos</translation>
-        <translation locale="tr">Yapay Zeka ve Ses</translation>
-        <translation locale="ar">الذكاء الاصطناعي والصوت</translation>
-        <translation locale="fa">هوش مصنوعی و صوت</translation>
-        <translation locale="hi">AI और वॉइस</translation>
-        <translation locale="zh">AI 与语音</translation>
-        <translation locale="ja">AI と音声</translation>
-        <translation locale="ko">AI 및 음성</translation>
-        <translation locale="id">AI &amp; Suara</translation>
-        <translation locale="vi">AI &amp; Giọng nói</translation>
-        <translation locale="nl">AI en spraak</translation>
-        <translation locale="sw">AI na Sauti</translation>
+        <translation locale="ru">ИИ и голос</translation>
+        <translation locale="uk">ШІ та голос</translation>
+        <translation locale="es">AI &amp; Voice</translation>
+        <translation locale="pt">AI &amp; Voice</translation>
+        <translation locale="de">AI &amp; Voice</translation>
+        <translation locale="fr">AI &amp; Voice</translation>
+        <translation locale="it">AI &amp; Voice</translation>
+        <translation locale="pl">AI &amp; Voice</translation>
+        <translation locale="tr">AI &amp; Voice</translation>
+        <translation locale="ar">AI &amp; Voice</translation>
+        <translation locale="fa">AI &amp; Voice</translation>
+        <translation locale="hi">AI &amp; Voice</translation>
+        <translation locale="zh">AI &amp; Voice</translation>
+        <translation locale="ja">AI &amp; Voice</translation>
+        <translation locale="ko">AI &amp; Voice</translation>
+        <translation locale="id">AI &amp; Voice</translation>
+        <translation locale="vi">AI &amp; Voice</translation>
+        <translation locale="nl">AI &amp; Voice</translation>
+        <translation locale="sw">AI &amp; Voice</translation>
     </string>
     <string name="gboard_patches_group_ai_voice_summary">
-        <translation locale="en">AI writing tools, advanced voice typing, and Bluetooth microphone.</translation>
-        <translation locale="ru">Инструменты письма ИИ, расширенный голосовой ввод и Bluetooth-микрофон.</translation>
-        <translation locale="uk">Інструменти письма ШІ, розширений голосовий ввід і Bluetooth-мікрофон.</translation>
-        <translation locale="es">Herramientas de escritura con IA, dictado por voz avanzado y micrófono Bluetooth.</translation>
-        <translation locale="pt">Ferramentas de escrita com IA, digitação por voz avançada e microfone Bluetooth.</translation>
-        <translation locale="de">KI-Schreibtools, erweiterte Spracheingabe und Bluetooth-Mikrofon.</translation>
-        <translation locale="fr">Outils d’écriture IA, saisie vocale avancée et micro Bluetooth.</translation>
-        <translation locale="it">Strumenti di scrittura IA, digitazione vocale avanzata e microfono Bluetooth.</translation>
-        <translation locale="pl">Narzędzia pisania AI, zaawansowane pisanie głosowe i mikrofon Bluetooth.</translation>
-        <translation locale="tr">Yapay zeka yazma araçları, gelişmiş sesle yazma ve Bluetooth mikrofon.</translation>
-        <translation locale="ar">أدوات الكتابة بالذكاء الاصطناعي، والكتابة الصوتية المتقدمة، وميكروفون Bluetooth.</translation>
-        <translation locale="fa">ابزارهای نوشتاری هوش مصنوعی، تایپ صوتی پیشرفته و میکروفون Bluetooth.</translation>
-        <translation locale="hi">AI लेखन टूल, उन्नत वॉइस टाइपिंग और Bluetooth माइक्रोफ़ोन।</translation>
-        <translation locale="zh">AI 写作工具、高级语音输入与 Bluetooth 麦克风。</translation>
-        <translation locale="ja">AI ライティングツール、高度な音声入力、Bluetooth マイク。</translation>
-        <translation locale="ko">AI 글쓰기 도구, 고급 음성 입력 및 Bluetooth 마이크.</translation>
-        <translation locale="id">Alat bantu tulis AI, dikte suara lanjutan, dan mikrofon Bluetooth.</translation>
-        <translation locale="vi">Công cụ viết AI, nhập liệu giọng nói nâng cao và micro Bluetooth.</translation>
-        <translation locale="nl">AI-schrijfhulpmiddelen, geavanceerd spraakgestuurd typen en Bluetooth-microfoon.</translation>
-        <translation locale="sw">Zana za uandishi za AI, kuandika kwa sauti kwa hali ya juu na maikrofoni ya Bluetooth.</translation>
+        <translation locale="en">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="ru">Письмо с ИИ, улучшенный голосовой ввод и Bluetooth-микрофон.</translation>
+        <translation locale="uk">Письмо з ШІ, покращене голосове введення та Bluetooth-мікрофон.</translation>
+        <translation locale="es">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="pt">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="de">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="fr">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="it">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="pl">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="tr">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="ar">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="fa">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="hi">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="zh">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="ja">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="ko">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="id">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="vi">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="nl">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
+        <translation locale="sw">AI writing tools, enhanced voice typing, and Bluetooth microphone.</translation>
     </string>
     <string name="gboard_patches_group_keyboard_layout_title">
-        <translation locale="en">Keys, Layout &amp; Symbols</translation>
-        <translation locale="ru">Клавиши, макет и символы</translation>
-        <translation locale="uk">Клавіші, макет і символи</translation>
-        <translation locale="es">Teclas, diseño y símbolos</translation>
-        <translation locale="pt">Teclas, layout e símbolos</translation>
-        <translation locale="de">Tasten, Layout &amp; Symbole</translation>
-        <translation locale="fr">Touches, disposition et symboles</translation>
-        <translation locale="it">Tasti, layout e simboli</translation>
-        <translation locale="pl">Klawisze, układ i symbole</translation>
-        <translation locale="tr">Tuşlar, Düzen ve Semboller</translation>
-        <translation locale="ar">المفاتيح والتخطيط والرموز</translation>
-        <translation locale="fa">کلیدها، چیدمان و نمادها</translation>
-        <translation locale="hi">कुंजियाँ, लेआउट और प्रतीक</translation>
-        <translation locale="zh">按键、布局与符号</translation>
-        <translation locale="ja">キー・レイアウト・記号</translation>
-        <translation locale="ko">키, 레이아웃 및 기호</translation>
-        <translation locale="id">Tombol, Tata Letak &amp; Simbol</translation>
-        <translation locale="vi">Phím, Bố cục &amp; Ký hiệu</translation>
-        <translation locale="nl">Toetsen, indeling en symbolen</translation>
-        <translation locale="sw">Vitufe, Mpangilio na Alama</translation>
+        <translation locale="en">Glass, Themes &amp; Look</translation>
+        <translation locale="ru">Стекло, темы и вид</translation>
+        <translation locale="uk">Скло, теми та вигляд</translation>
+        <translation locale="es">Glass, Themes &amp; Look</translation>
+        <translation locale="pt">Glass, Themes &amp; Look</translation>
+        <translation locale="de">Glass, Themes &amp; Look</translation>
+        <translation locale="fr">Glass, Themes &amp; Look</translation>
+        <translation locale="it">Glass, Themes &amp; Look</translation>
+        <translation locale="pl">Glass, Themes &amp; Look</translation>
+        <translation locale="tr">Glass, Themes &amp; Look</translation>
+        <translation locale="ar">Glass, Themes &amp; Look</translation>
+        <translation locale="fa">Glass, Themes &amp; Look</translation>
+        <translation locale="hi">Glass, Themes &amp; Look</translation>
+        <translation locale="zh">Glass, Themes &amp; Look</translation>
+        <translation locale="ja">Glass, Themes &amp; Look</translation>
+        <translation locale="ko">Glass, Themes &amp; Look</translation>
+        <translation locale="id">Glass, Themes &amp; Look</translation>
+        <translation locale="vi">Glass, Themes &amp; Look</translation>
+        <translation locale="nl">Glass, Themes &amp; Look</translation>
+        <translation locale="sw">Glass, Themes &amp; Look</translation>
     </string>
     <string name="gboard_patches_group_keyboard_layout_summary">
-        <translation locale="en">Expression tab order, emoji size, Access Points menu, split keyboard, rounded corners, custom themes, and frosted glass.</translation>
-        <translation locale="ru">Порядок вкладок эмодзи, размер эмодзи, стиль меню, разделённая клавиатура, скруглённые углы, свои темы и матовое стекло.</translation>
-        <translation locale="uk">Порядок вкладок вираження, розмір емодзі, меню швидкого доступу, розділена клавіатура, заокруглені кути, власні теми та матове скло.</translation>
-        <translation locale="es">Orden de pestañas de expresión, tamaño de emojis, menú de accesos, teclado dividido, esquinas redondeadas, temas personalizados y cristal esmerilado.</translation>
-        <translation locale="pt">Ordem das abas de expressão, tamanho de emojis, menu de acessos, teclado dividido, cantos arredondados, temas personalizados e vidro fosco.</translation>
-        <translation locale="de">Tab-Reihenfolge, Emoji-Größe, Schnellzugriffsmenü, geteilte Tastatur, abgerundete Ecken, eigene Designs und Milchglas.</translation>
-        <translation locale="fr">Ordre des onglets, taille des emojis, menu d’accès rapide, clavier scindé, coins arrondis, thèmes personnalisés et verre dépoli.</translation>
-        <translation locale="it">Ordine schede espressione, dimensioni emoji, menu accessi rapidi, tastiera divisa, angoli arrotondati, temi personalizzati e vetro smerigliato.</translation>
-        <translation locale="pl">Kolejność kart ekspresji, rozmiar emoji, menu punktów dostępu, dzielona klawiatura, zaokrąglone rogi, własne motywy i matowe szkło.</translation>
-        <translation locale="tr">İfade sekmesi sırası, emoji boyutu, Erişim Noktaları menüsü, bölünmüş klavye, yuvarlatılmış köşeler, özel temalar ve buzlu cam.</translation>
-        <translation locale="ar">ترتيب تبويبات التعبير، حجم الإيموجي، قائمة نقاط الوصول، لوحة المفاتيح المقسّمة، الزوايا الدائرية، المظاهر المخصصة، والزجاج المصنفر.</translation>
-        <translation locale="fa">ترتیب تب‌های ایموجی، اندازه ایموجی، منوی نقاط دسترسی، صفحه‌کلید دوتکه، گوشه‌های گرد، تم‌های سفارشی و شیشه مات.</translation>
-        <translation locale="hi">एक्सप्रेशन टैब क्रम, इमोजी आकार, एक्सेस पॉइंट मेन्यू, स्प्लिट कीबोर्ड, गोल कोने, कस्टम थीम और फ़्रॉस्टेड ग्लास।</translation>
-        <translation locale="zh">表情标签顺序、表情大小、快捷访问菜单、分体键盘、圆角面板、自定义主题与毛玻璃效果。</translation>
-        <translation locale="ja">絵文字タブの並び順、絵文字サイズ、アクセスポイントメニュー、分割キーボード、角丸パネル、カスタムテーマ、すりガラス。</translation>
-        <translation locale="ko">이모티콘 탭 순서, 이모지 크기, 액세스 포인트 메뉴, 분할 키보드, 둥근 모서리, 사용자 지정 테마 및 반투명 유리.</translation>
-        <translation locale="id">Urutan tab ekspresi, ukuran emoji, menu Akses Cepat, keyboard terpisah, sudut membulat, tema kustom, dan kaca buram.</translation>
-        <translation locale="vi">Thứ tự thẻ biểu cảm, cỡ biểu tượng cảm xúc, menu Truy cập nhanh, bàn phím tách đôi, góc bo tròn, giao diện tùy chỉnh và kính mờ.</translation>
-        <translation locale="nl">Tabvolgorde, emojigrootte, sneltoegangsmenu, gesplitst toetsenbord, afgeronde hoeken, eigen thema’s en matglas.</translation>
-        <translation locale="sw">Mpangilio wa vichupo vya hisia, ukubwa wa emoji, menyu ya Ufikiaji wa Haraka, kibodi iliyogawanywa, pembe za mviringo, mandhari maalum na kioo chenye ukungu.</translation>
+        <translation locale="en">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="ru">Liquid Glass, Translate Glow, матовое стекло, AMOLED, панели, углы и эффекты.</translation>
+        <translation locale="uk">Liquid Glass, Translate Glow, матове скло, AMOLED, панелі, кути та ефекти.</translation>
+        <translation locale="es">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="pt">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="de">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="fr">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="it">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="pl">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="tr">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="ar">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="fa">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="hi">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="zh">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="ja">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="ko">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="id">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="vi">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="nl">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
+        <translation locale="sw">Liquid Glass, Translate Glow, Frosted Glass, AMOLED, toolbars, corners, and effects.</translation>
     </string>
     <string name="gboard_patches_group_keyboard_header_summary">
         <translation locale="en" />
@@ -12765,26 +12765,26 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="sw">Kuandika kwa sauti kuna hali tatu: Kawaida, Kawaida - Vipengele vya juu (maikrofoni ya rangi), na Rambler. Kawaida - Vipengele vya juu inahitaji kipengele cha imla.</translation>
     </string>
     <string name="language_models_entry_title">
-        <translation locale="en">Dictionaries &amp; Predictions</translation>
-        <translation locale="ru">Словари и подсказки</translation>
-        <translation locale="uk">Словники та підказки</translation>
-        <translation locale="es">Diccionarios y predicciones</translation>
-        <translation locale="pt">Dicionários e previsões</translation>
-        <translation locale="de">Wörterbücher &amp; Vorschläge</translation>
-        <translation locale="fr">Dictionnaires et prédictions</translation>
-        <translation locale="it">Dizionari e previsioni</translation>
-        <translation locale="pl">Słowniki i podpowiedzi</translation>
-        <translation locale="tr">Sözlükler ve Tahminler</translation>
-        <translation locale="ar">القواميس والتنبؤات</translation>
-        <translation locale="fa">واژه‌نامه‌ها و پیش‌بینی‌ها</translation>
-        <translation locale="hi">शब्दकोश और पूर्वानुमान</translation>
-        <translation locale="zh">词典与预测</translation>
-        <translation locale="ja">辞書と予測変換</translation>
-        <translation locale="ko">사전 및 추천 단어</translation>
-        <translation locale="id">Kamus &amp; Prediksi</translation>
-        <translation locale="vi">Từ điển &amp; Dự đoán</translation>
-        <translation locale="nl">Woordenboeken en voorspellingen</translation>
-        <translation locale="sw">Kamusi na Utabiri</translation>
+        <translation locale="en">Dictionaries &amp; Models</translation>
+        <translation locale="ru">Словари и модели</translation>
+        <translation locale="uk">Словники та моделі</translation>
+        <translation locale="es">Dictionaries &amp; Models</translation>
+        <translation locale="pt">Dictionaries &amp; Models</translation>
+        <translation locale="de">Dictionaries &amp; Models</translation>
+        <translation locale="fr">Dictionaries &amp; Models</translation>
+        <translation locale="it">Dictionaries &amp; Models</translation>
+        <translation locale="pl">Dictionaries &amp; Models</translation>
+        <translation locale="tr">Dictionaries &amp; Models</translation>
+        <translation locale="ar">Dictionaries &amp; Models</translation>
+        <translation locale="fa">Dictionaries &amp; Models</translation>
+        <translation locale="hi">Dictionaries &amp; Models</translation>
+        <translation locale="zh">Dictionaries &amp; Models</translation>
+        <translation locale="ja">Dictionaries &amp; Models</translation>
+        <translation locale="ko">Dictionaries &amp; Models</translation>
+        <translation locale="id">Dictionaries &amp; Models</translation>
+        <translation locale="vi">Dictionaries &amp; Models</translation>
+        <translation locale="nl">Dictionaries &amp; Models</translation>
+        <translation locale="sw">Dictionaries &amp; Models</translation>
     </string>
     <string name="language_models_title">
         <translation locale="en">Language model versions</translation>
@@ -14305,48 +14305,48 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="sw">Ufuatiliaji asili wa upakiaji unapatikana kwa HMM, Delight, NWP na usahihishaji wa vitufe. Matoleo ya rasilimali za usahihishaji wa vitufe hutambuliwa kupitia thamani za SHA-256 zilizokaguliwa. Mozc kuu/kikagua tahajia, Sarufi, Lang-id na SAFT kwa sasa hutoa uteuzi wa usanidi bila utambuzi asili wa toleo.</translation>
     </string>
     <string name="gboard_patches_group_more_title">
-        <translation locale="en">More settings</translation>
-        <translation locale="ru">Другие настройки</translation>
-        <translation locale="uk">Інші налаштування</translation>
-        <translation locale="es">Más ajustes</translation>
-        <translation locale="pt">Mais configurações</translation>
-        <translation locale="de">Weitere Einstellungen</translation>
-        <translation locale="fr">Plus de paramètres</translation>
-        <translation locale="it">Altre impostazioni</translation>
-        <translation locale="pl">Więcej ustawień</translation>
-        <translation locale="tr">Diğer ayarlar</translation>
-        <translation locale="ar">المزيد من الإعدادات</translation>
-        <translation locale="fa">تنظیمات بیشتر</translation>
-        <translation locale="hi">अधिक सेटिंग्स</translation>
-        <translation locale="zh">更多设置</translation>
-        <translation locale="ja">その他の設定</translation>
-        <translation locale="ko">추가 설정</translation>
-        <translation locale="id">Setelan lainnya</translation>
-        <translation locale="vi">Cài đặt khác</translation>
-        <translation locale="nl">Meer instellingen</translation>
-        <translation locale="sw">Mipangilio zaidi</translation>
+        <translation locale="en">Settings &amp; Backup</translation>
+        <translation locale="ru">Настройки и бэкап</translation>
+        <translation locale="uk">Налаштування та бекап</translation>
+        <translation locale="es">Settings &amp; Backup</translation>
+        <translation locale="pt">Settings &amp; Backup</translation>
+        <translation locale="de">Settings &amp; Backup</translation>
+        <translation locale="fr">Settings &amp; Backup</translation>
+        <translation locale="it">Settings &amp; Backup</translation>
+        <translation locale="pl">Settings &amp; Backup</translation>
+        <translation locale="tr">Settings &amp; Backup</translation>
+        <translation locale="ar">Settings &amp; Backup</translation>
+        <translation locale="fa">Settings &amp; Backup</translation>
+        <translation locale="hi">Settings &amp; Backup</translation>
+        <translation locale="zh">Settings &amp; Backup</translation>
+        <translation locale="ja">Settings &amp; Backup</translation>
+        <translation locale="ko">Settings &amp; Backup</translation>
+        <translation locale="id">Settings &amp; Backup</translation>
+        <translation locale="vi">Settings &amp; Backup</translation>
+        <translation locale="nl">Settings &amp; Backup</translation>
+        <translation locale="sw">Settings &amp; Backup</translation>
     </string>
     <string name="gboard_patches_group_more_summary">
-        <translation locale="en">Settings style, backup and restore, and developer options.</translation>
-        <translation locale="ru">Стиль настроек, резервное копирование и параметры разработчика.</translation>
-        <translation locale="uk">Стиль налаштувань, резервне копіювання й відновлення та параметри розробника.</translation>
-        <translation locale="es">Estilo de configuración, copia de seguridad y restauración, y opciones para desarrolladores.</translation>
-        <translation locale="pt">Estilo das configurações, backup e restauração e opções do desenvolvedor.</translation>
-        <translation locale="de">Stil der Einstellungen, Sichern &amp; Wiederherstellen und Entwickleroptionen.</translation>
-        <translation locale="fr">Style des paramètres, sauvegarde et restauration, et options pour les développeurs.</translation>
-        <translation locale="it">Stile impostazioni, backup e ripristino e opzioni sviluppatore.</translation>
-        <translation locale="pl">Styl ustawień, kopia zapasowa i przywracanie oraz opcje programistyczne.</translation>
-        <translation locale="tr">Ayar stili, yedekleme ve geri yükleme ve geliştirici seçenekleri.</translation>
-        <translation locale="ar">نمط الإعدادات، النسخ الاحتياطي والاستعادة، وخيارات المطوّر.</translation>
-        <translation locale="fa">سبک تنظیمات، پشتیبان‌گیری و بازیابی و گزینه‌های توسعه‌دهنده.</translation>
-        <translation locale="hi">सेटिंग्स शैली, बैकअप और रीस्टोर, तथा डेवलपर विकल्प।</translation>
-        <translation locale="zh">设置样式、备份与恢复以及开发者选项。</translation>
-        <translation locale="ja">設定スタイル、バックアップと復元、開発者向けオプション。</translation>
-        <translation locale="ko">설정 스타일, 백업 및 복원, 개발자 옵션.</translation>
-        <translation locale="id">Gaya setelan, pencadangan &amp; pemulihan, serta opsi developer.</translation>
-        <translation locale="vi">Kiểu cài đặt, sao lưu &amp; khôi phục và tùy chọn nhà phát triển.</translation>
-        <translation locale="nl">Stijl van instellingen, back-up en herstel, en opties voor ontwikkelaars.</translation>
-        <translation locale="sw">Mtindo wa mipangilio, kuhifadhi nakala na kurejesha, na chaguo za wasanidi programu.</translation>
+        <translation locale="en">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="ru">Резервное копирование, бирюзовые метки, поиск и режим разработчика.</translation>
+        <translation locale="uk">Резервне копіювання, бірюзові мітки, пошук і режим розробника.</translation>
+        <translation locale="es">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="pt">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="de">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="fr">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="it">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="pl">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="tr">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="ar">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="fa">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="hi">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="zh">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="ja">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="ko">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="id">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="vi">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="nl">Backup and restore, highlight dots, search, and developer options.</translation>
+        <translation locale="sw">Backup and restore, highlight dots, search, and developer options.</translation>
     </string>
     <string name="gboard_patches_group_more_empty_title">
         <translation locale="en">No additional settings available</translation>
@@ -18413,26 +18413,26 @@ Tercihler &gt; Tuş basımında titreşim gücü.</translation>
         <translation locale="sw">Slide wave</translation>
     </string>
     <string name="gboard_patches_typing_stats_title">
-        <translation locale="en">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="ru">Статистика набора и опечатки</translation>
-        <translation locale="uk">Статистика набору та помилки</translation>
-        <translation locale="es">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="pt">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="de">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="fr">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="it">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="pl">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="tr">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="ar">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="fa">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="hi">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="zh">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="ja">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="ko">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="id">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="vi">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="nl">Typing Statistics &amp; Typo Analyze</translation>
-        <translation locale="sw">Typing Statistics &amp; Typo Analyze</translation>
+        <translation locale="en">Typing Statistics</translation>
+        <translation locale="ru">Статистика набора</translation>
+        <translation locale="uk">Статистика набору</translation>
+        <translation locale="es">Typing Statistics</translation>
+        <translation locale="pt">Typing Statistics</translation>
+        <translation locale="de">Typing Statistics</translation>
+        <translation locale="fr">Typing Statistics</translation>
+        <translation locale="it">Typing Statistics</translation>
+        <translation locale="pl">Typing Statistics</translation>
+        <translation locale="tr">Typing Statistics</translation>
+        <translation locale="ar">Typing Statistics</translation>
+        <translation locale="fa">Typing Statistics</translation>
+        <translation locale="hi">Typing Statistics</translation>
+        <translation locale="zh">Typing Statistics</translation>
+        <translation locale="ja">Typing Statistics</translation>
+        <translation locale="ko">Typing Statistics</translation>
+        <translation locale="id">Typing Statistics</translation>
+        <translation locale="vi">Typing Statistics</translation>
+        <translation locale="nl">Typing Statistics</translation>
+        <translation locale="sw">Typing Statistics</translation>
     </string>
     <string name="gboard_patches_typing_stats_summary">
         <translation locale="en">Local WPM speed, accuracy, mini-keyboard typo heatmap, and Top-3 frequent typos.</translation>
@@ -24936,26 +24936,186 @@ Huendelea kufanya kazi: Sauti maalum, mapendekezo laini na mikato ya maandishi.<
     <translation locale="sw">Top Row Number Hints (disabled by default): Added a new patch that subtly displays digits 0-9 in the top-right corner of top-row letter keys with long-press number actions. The color adapts to your active theme automatically, and native Gboard hints are never duplicated.</translation>
   </string>
   <string name="gboard_patches_whats_new_v425_fixes">
-    <translation locale="en">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="ru">Исправления, улучшения и доработки: Доработал жесты пробела: двигать курсор стало плавнее и быстрее, а зона автоматической прокрутки у краёв экрана стала чуть уже и точнее, чтобы избежать случайных срабатываний.&#10;&#10;Фикс быстрой вставки теперь работает на аналогичных кнопках во всех раскладках клавиатуры.&#10;&#10;Исправил прозрачность карточек в буфере обмена на теме матового стекла: теперь они не заливаются глухим фоном, а нормально подстраиваются под выбранную прозрачность.&#10;&#10;Снял ограничение на показ панели быстрого доступа к эмодзи (фикс по запросу из issues). Раньше эта строка с популярными и часто используемыми эмодзи появлялась только в ограниченном списке приложений, заданном Google. Теперь ограничение полностью снято: если в штатных настройках Gboard (Эмодзи, стикеры и GIF -&gt; Панель быстрого доступа к эмодзи) переключатель включён, строка будет работать в любых приложениях, включая обычные чаты, заметки и текстовые поля.&#10;&#10;Сделал локали для всех значков в меню инструментов: теперь они автоматически подстраиваются под тот язык в раскладке, с которой открыто меню значков.</translation>
-    <translation locale="uk">Виправлення, покращення та доопрацювання: Доопрацював жести пробілу: курсор рухається плавніше та швидше, а зона автопрокрутки біля країв стала вужчою й точнішою.&#10;&#10;Фікс швидкої вставки тепер працює на аналогічних кнопках в усіх розкладках.&#10;&#10;Виправив прозорість карток буфера обміну на темі матового скла.&#10;&#10;Зняв обмеження на показ панелі швидкого доступу до емодзі: якщо перемикач увімкнено у стандартних налаштуваннях Gboard, панель працює в будь-яких застосунках.&#10;&#10;Додав локалізації для всіх значків у меню інструментів: тепер вони автоматично підлаштовуються під мову розкладки, з якої відкрито меню значків.</translation>
-    <translation locale="es">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="pt">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="de">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="fr">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="it">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="pl">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="tr">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="ar">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="fa">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="hi">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="zh">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="ja">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="ko">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="id">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="vi">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="nl">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
-    <translation locale="sw">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.&#10;&#10;The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.&#10;&#10;Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.&#10;&#10;Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.&#10;&#10;Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="en">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="ru">Исправления, улучшения и доработки: Доработал жесты пробела: двигать курсор стало плавнее и быстрее, а зона автоматической прокрутки у краёв экрана стала чуть уже и точнее, чтобы избежать случайных срабатываний.
+
+Фикс быстрой вставки теперь работает на аналогичных кнопках во всех раскладках клавиатуры.
+
+Исправил прозрачность карточек в буфере обмена на теме матового стекла: теперь они не заливаются глухим фоном, а нормально подстраиваются под выбранную прозрачность.
+
+Снял ограничение на показ панели быстрого доступа к эмодзи (фикс по запросу из issues). Раньше эта строка с популярными и часто используемыми эмодзи появлялась только в ограниченном списке приложений, заданном Google. Теперь ограничение полностью снято: если в штатных настройках Gboard (Эмодзи, стикеры и GIF -&gt; Панель быстрого доступа к эмодзи) переключатель включён, строка будет работать в любых приложениях, включая обычные чаты, заметки и текстовые поля.
+
+Сделал локали для всех значков в меню инструментов: теперь они автоматически подстраиваются под тот язык в раскладке, с которой открыто меню значков.</translation>
+    <translation locale="uk">Виправлення, покращення та доопрацювання: Доопрацював жести пробілу: курсор рухається плавніше та швидше, а зона автопрокрутки біля країв стала вужчою й точнішою.
+
+Фікс швидкої вставки тепер працює на аналогічних кнопках в усіх розкладках.
+
+Виправив прозорість карток буфера обміну на темі матового скла.
+
+Зняв обмеження на показ панелі швидкого доступу до емодзі: якщо перемикач увімкнено у стандартних налаштуваннях Gboard, панель працює в будь-яких застосунках.
+
+Додав локалізації для всіх значків у меню інструментів: тепер вони автоматично підлаштовуються під мову розкладки, з якої відкрито меню значків.</translation>
+    <translation locale="es">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="pt">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="de">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="fr">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="it">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="pl">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="tr">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="ar">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="fa">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="hi">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="zh">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="ja">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="ko">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="id">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="vi">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="nl">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
+    <translation locale="sw">Fixes, improvements and refinements: Spacebar gestures were refined so moving the cursor feels smoother and faster, and the automatic edge-scroll zone is narrower and more accurate to prevent accidental triggers.
+
+The quick-paste fix now works reliably on equivalent buttons across all keyboard layouts.
+
+Fixed clipboard card transparency on the Frosted Glass theme so cards follow your chosen opacity instead of turning solid.
+
+Removed the restriction on the emoji fast-access bar (from user issues). Previously, this row of popular and frequently used emoji only appeared in a limited list of apps allowed by Google. Now the restriction is lifted: when enabled in stock Gboard settings (Emoji, stickers &amp; GIFs -&gt; Fast access bar), the row works in any app, including regular chats, notes, and text fields.
+
+Added localizations for all icons and labels in the tools menu: they now automatically adapt to the language of the keyboard layout from which you open the tools menu.</translation>
   </string>
   <string name="gboard_patches_whats_new_v425_issues">
     <translation locale="en">Handled and closed issues: Implemented and resolved: #61 (emoji fast-access bar in all apps), #64 (Circle to Search Enter key), #70 (hide long-press accents), #71 (Frosted Glass clipboard card opacity), #72 (top-row number hints). Closed as deferred or declined: #65, #73.</translation>
@@ -24978,5 +25138,49 @@ Huendelea kufanya kazi: Sauti maalum, mapendekezo laini na mikato ya maandishi.<
     <translation locale="vi">Handled and closed issues: Implemented and resolved: #61 (emoji fast-access bar in all apps), #64 (Circle to Search Enter key), #70 (hide long-press accents), #71 (Frosted Glass clipboard card opacity), #72 (top-row number hints). Closed as deferred or declined: #65, #73.</translation>
     <translation locale="nl">Handled and closed issues: Implemented and resolved: #61 (emoji fast-access bar in all apps), #64 (Circle to Search Enter key), #70 (hide long-press accents), #71 (Frosted Glass clipboard card opacity), #72 (top-row number hints). Closed as deferred or declined: #65, #73.</translation>
     <translation locale="sw">Handled and closed issues: Implemented and resolved: #61 (emoji fast-access bar in all apps), #64 (Circle to Search Enter key), #70 (hide long-press accents), #71 (Frosted Glass clipboard card opacity), #72 (top-row number hints). Closed as deferred or declined: #65, #73.</translation>
+  </string>
+<string name="gboard_patches_keypress_haptics_strength_title">
+    <translation locale="en">Vibration strength on keypress</translation>
+    <translation locale="ru">Сила вибрации при нажатии</translation>
+    <translation locale="uk">Сила вібрації під час натискання</translation>
+    <translation locale="es">Vibration strength on keypress</translation>
+    <translation locale="pt">Vibration strength on keypress</translation>
+    <translation locale="de">Vibration strength on keypress</translation>
+    <translation locale="fr">Vibration strength on keypress</translation>
+    <translation locale="it">Vibration strength on keypress</translation>
+    <translation locale="pl">Vibration strength on keypress</translation>
+    <translation locale="tr">Vibration strength on keypress</translation>
+    <translation locale="ar">Vibration strength on keypress</translation>
+    <translation locale="fa">Vibration strength on keypress</translation>
+    <translation locale="hi">Vibration strength on keypress</translation>
+    <translation locale="zh">Vibration strength on keypress</translation>
+    <translation locale="ja">Vibration strength on keypress</translation>
+    <translation locale="ko">Vibration strength on keypress</translation>
+    <translation locale="id">Vibration strength on keypress</translation>
+    <translation locale="vi">Vibration strength on keypress</translation>
+    <translation locale="nl">Vibration strength on keypress</translation>
+    <translation locale="sw">Vibration strength on keypress</translation>
+  </string>
+<string name="gboard_patches_keypress_haptics_strength_summary">
+    <translation locale="en">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="ru">Дублирует ползунок из штатных настроек Gboard</translation>
+    <translation locale="uk">Дублює повзунок зі стандартних налаштувань Gboard</translation>
+    <translation locale="es">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="pt">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="de">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="fr">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="it">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="pl">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="tr">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="ar">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="fa">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="hi">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="zh">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="ja">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="ko">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="id">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="vi">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="nl">Mirrors the slider from stock Gboard settings</translation>
+    <translation locale="sw">Mirrors the slider from stock Gboard settings</translation>
   </string>
 </settings-text>

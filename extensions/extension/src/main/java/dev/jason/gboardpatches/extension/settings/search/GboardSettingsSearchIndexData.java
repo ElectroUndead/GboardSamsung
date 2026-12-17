@@ -156,6 +156,7 @@ final class GboardSettingsSearchIndexData {
             {12, R.string.gboard_patches_cursor_magnifier_title, R.string.gboard_patches_cursor_magnifier_summary, 1},
             {12, R.string.gboard_patches_cursor_magnifier_center_title, R.string.gboard_patches_cursor_magnifier_center_summary, 0},
             {13, R.string.gboard_patches_keypress_haptics_title, R.string.gboard_patches_keypress_haptics_entry_summary, 1},
+            {13, R.string.gboard_patches_keypress_haptics_strength_title, R.string.gboard_patches_keypress_haptics_strength_summary, 0},
             {14, R.string.gboard_patches_long_press_quick_actions_title, R.string.gboard_patches_long_press_quick_actions_summary, 1},
             {14, R.string.gboard_patches_long_press_quick_actions_enabled_title, R.string.gboard_patches_long_press_quick_actions_enabled_summary, 0},
             {14, R.string.gboard_patches_long_press_quick_actions_globe_drag_title, R.string.gboard_patches_long_press_quick_actions_globe_drag_summary, 0},
