@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 
 /**
  * Strips diacritic/accent long-press popup variants on single-letter keys while preserving
- * digits, punctuation, system actions, and Cyrillic yo/short-i.
+ * digits, punctuation, system actions, icons, and Cyrillic yo/short-i.
  */
 public final class GboardHideLongPressAccentsRuntime {
     private static final String TAG = "GboardPatches";
@@ -35,6 +35,7 @@ public final class GboardHideLongPressAccentsRuntime {
             Collections.synchronizedMap(new WeakHashMap<>());
 
     private static final AtomicInteger ERROR_LOG_COUNT = new AtomicInteger();
+    private static final AtomicInteger DEBUG_MISS_LOG_COUNT = new AtomicInteger();
 
     private GboardHideLongPressAccentsRuntime() {
     }
@@ -76,6 +77,9 @@ public final class GboardHideLongPressAccentsRuntime {
                     UNPATCHED_METADATA_MARKERS.put(metadata, Boolean.TRUE);
                     return metadata;
                 }
+                String[] popupLabels = handles.extractLongPressPopupLabels(longPressAction);
+                int[] popupIcons = handles.extractLongPressPopupIcons(longPressAction);
+
                 String baseFolded = stripDiacritics(pressText).toLowerCase(Locale.ROOT);
                 boolean[] keepMask = new boolean[entries.length];
                 boolean droppedAny = false;
@@ -83,9 +87,14 @@ public final class GboardHideLongPressAccentsRuntime {
                     Object entry = entries[i];
                     boolean keep = true;
                     if (entry != null) {
-                        int keycode = handles.extractEntryCode(entry);
                         Object payload = handles.extractEntryPayload(entry);
-                        if (shouldDropAccentEntry(pressText, baseFolded, keycode, payload)) {
+                        String label = (popupLabels != null && i < popupLabels.length)
+                                ? popupLabels[i]
+                                : null;
+                        int iconRes = (popupIcons != null && i < popupIcons.length)
+                                ? popupIcons[i]
+                                : 0;
+                        if (shouldDropAccentEntry(pressText, baseFolded, payload, label, iconRes)) {
                             keep = false;
                             droppedAny = true;
                         }
@@ -93,11 +102,20 @@ public final class GboardHideLongPressAccentsRuntime {
                     keepMask[i] = keep;
                 }
                 if (!droppedAny) {
+                    if (entries.length >= 2 && DEBUG_MISS_LOG_COUNT.getAndIncrement() < 3) {
+                        Log.i(TAG, LOG_PREFIX + "no accents dropped for key='" + pressText
+                                + "' entries=" + entries.length
+                                + " labels=" + (popupLabels == null ? 0 : popupLabels.length));
+                    }
                     UNPATCHED_METADATA_MARKERS.put(metadata, Boolean.TRUE);
                     return metadata;
                 }
                 Object patched = handles.filterLongPressAction(metadata, longPressAction, keepMask);
                 if (patched == null) {
+                    if (ERROR_LOG_COUNT.getAndIncrement() < 5) {
+                        Log.w(TAG, LOG_PREFIX + "filterLongPressAction returned null for key='"
+                                + pressText + "'");
+                    }
                     UNPATCHED_METADATA_MARKERS.put(metadata, Boolean.TRUE);
                     return metadata;
                 }
@@ -135,17 +153,23 @@ public final class GboardHideLongPressAccentsRuntime {
     static boolean shouldDropAccentEntry(
             String baseText,
             String baseFolded,
-            int keycode,
-            Object payload) {
-        // Gboard uses PLAIN_TEXT_KEY_CODE (-10009) for long-press text variants (à, á, æ, etc.).
-        if ((keycode < 0 && keycode != -10009) || !(payload instanceof CharSequence cs)) {
+            Object payload,
+            String label,
+            int iconRes) {
+        // Always keep icon-only system actions (e.g. Select All, One-Handed Mode, etc.).
+        if (iconRes != 0) {
             return false;
         }
-        String candidate = cs.toString();
-        if (candidate.isEmpty() || candidate.equalsIgnoreCase(baseText)) {
+        String candidate = null;
+        if (payload instanceof CharSequence cs && cs.length() > 0) {
+            candidate = cs.toString();
+        } else if (label != null && !label.isEmpty()) {
+            candidate = label;
+        }
+        if (candidate == null || candidate.isEmpty() || candidate.equalsIgnoreCase(baseText)) {
             return false;
         }
-        // Only filter single grapheme letter variants (never digits, punctuation, or multi-char tokens).
+        // Only filter single grapheme letter variants (never digits, punctuation, or action tokens).
         if (candidate.length() > 3) {
             return false;
         }
@@ -176,11 +200,11 @@ public final class GboardHideLongPressAccentsRuntime {
         }
         char b = baseFolded.charAt(0);
         return switch (b) {
-            case 'a' -> candidateFolded.equals("\u00e6"); // æ
+            case 'a' -> candidateFolded.equals("\u00e6"); // æ, Æ
             case 'o' -> candidateFolded.equals("\u00f8") || candidateFolded.equals("\u0153"); // ø, œ
             case 'l' -> candidateFolded.equals("\u0142"); // ł
             case 'd' -> candidateFolded.equals("\u0111") || candidateFolded.equals("\u00f0"); // đ, ð
-            case 's' -> candidateFolded.equals("\u00df"); // ß
+            case 's' -> candidateFolded.equals("\u00df") || candidateFolded.equals("\u1e9e"); // ß, ẞ
             case 't' -> candidateFolded.equals("\u00fe"); // þ
             case 'n' -> candidateFolded.equals("\u014b"); // ŋ
             default -> false;
