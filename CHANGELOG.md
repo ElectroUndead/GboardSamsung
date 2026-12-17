@@ -1,3 +1,9 @@
+## [4.25.1](https://github.com/vortexnode/GboardSamsung/compare/v4.25.0...v4.25.1) (2026-12-17)
+
+### 🐛 Bug Fixes
+
+* **top-row-number-hints:** rename to Hide Top Row Number Hints and invert toggle ([#72](https://github.com/vortexnode/GboardSamsung/issues/72)) ([3b3977e](https://github.com/vortexnode/GboardSamsung/commit/3b3977e0adce0051cbfbdb6e20d3d4985df5d9aa))
+
 ## [4.25.0](https://github.com/vortexnode/GboardSamsung/compare/v4.24.0...v4.25.0) (2026-12-17)
 
 ### Features
