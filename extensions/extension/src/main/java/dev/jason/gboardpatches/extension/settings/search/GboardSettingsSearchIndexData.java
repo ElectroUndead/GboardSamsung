@@ -219,7 +219,7 @@ final class GboardSettingsSearchIndexData {
             {27, R.string.gboard_patches_frosted_glass_faq_not_working_title, 0, 0},
             {27, R.string.gboard_patches_frosted_glass_faq_flickering_title, 0, 0},
             {28, R.string.gboard_patches_amoled_black_title, R.string.gboard_patches_amoled_black_summary, 1},
-                        {29, R.string.gboard_patches_custom_theme_title, R.string.gboard_patches_custom_theme_summary, 1},
+            {29, R.string.gboard_patches_custom_theme_title, R.string.gboard_patches_custom_theme_summary, 1},
             {29, R.string.gboard_patches_custom_theme_enabled_title, R.string.gboard_patches_custom_theme_enabled_summary, 0},
             {29, R.string.gboard_patches_custom_theme_browse_title, R.string.gboard_patches_custom_theme_browse_summary, 0},
             {30, R.string.gboard_patches_custom_theme_activity_title, 0, 1},

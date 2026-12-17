@@ -136,7 +136,8 @@ public final class GboardSettingsGroupingTest {
                 "new GboardSplitKeyboardSettingsFeature(context)",
                 "new GboardSpacebarLogoSettingsFeature(context)",
                 "new GboardSymbolFooterOrderSettingsFeature(context)",
-                "new GboardFrostedGlassSettingsFeature(context)");
+                "new GboardKeyEffectsSettingsFeature(context)",
+                "new GboardCustomSoundsSettingsFeature(context)");
         Assert.assertFalse(registrySource.contains("GboardKeyboardSettingsGroupFeature"));
         String more = readSource("src/main/java/dev/jason/gboardpatches/extension/settings/GboardMoreSettingsGroupFeature.java");
         assertInOrder(more,
