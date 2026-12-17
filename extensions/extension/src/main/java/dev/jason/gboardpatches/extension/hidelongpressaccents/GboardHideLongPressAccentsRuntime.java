@@ -137,7 +137,8 @@ public final class GboardHideLongPressAccentsRuntime {
             String baseFolded,
             int keycode,
             Object payload) {
-        if (keycode < 0 || !(payload instanceof CharSequence cs)) {
+        // Gboard uses PLAIN_TEXT_KEY_CODE (-10009) for long-press text variants (à, á, æ, etc.).
+        if ((keycode < 0 && keycode != -10009) || !(payload instanceof CharSequence cs)) {
             return false;
         }
         String candidate = cs.toString();
