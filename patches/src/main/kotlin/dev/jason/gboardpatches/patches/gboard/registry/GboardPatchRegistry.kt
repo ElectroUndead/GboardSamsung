@@ -1049,6 +1049,8 @@ object GboardPublishedPatchCatalog {
         gboardAutofillToolbarButtonPatch,
         gboardWhatsAppEnterKeyPatch,
         gboardCircleToSearchEnterKeyPatch,
+        gboardHideLongPressAccentsPatch,
+        gboardTopRowNumberHintsPatch,
         gboardCustomAppIconPatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
