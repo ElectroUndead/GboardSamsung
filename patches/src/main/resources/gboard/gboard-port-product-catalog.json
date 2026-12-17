@@ -2103,6 +2103,27 @@
           "runtime_calls": []
         }
       ]
+    },
+    {
+      "feature_id": "circle_to_search_enter_key",
+      "public_patch_name": "Circle to Search Enter Key",
+      "feature_marker": "dev.jason.gboardpatches.feature.circle_to_search_enter_key",
+      "target_family_ids": [],
+      "migration_scope": "version-neutral-extension",
+      "consumer_files": [
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/features/longpressquickactions/GboardCircleToSearchEnterFeatureMarkerPatch.kt",
+        "patches/src/main/kotlin/dev/jason/gboardpatches/patches/gboard/registry/GboardPatchRegistry.kt"
+      ],
+      "contributions": [
+        {
+          "contribution_id": "circle_to_search_enter_key.resources",
+          "anchor_family_id": "resource_only",
+          "phase": "resource",
+          "order": 223,
+          "required_bindings": [],
+          "runtime_calls": []
+        }
+      ]
     }
   ]
 }

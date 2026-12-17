@@ -2,6 +2,7 @@ package dev.jason.gboardpatches.extension.cursormagnifier;
 
 import android.content.Context;
 
+import java.util.Arrays;
 import java.util.Collections;
 
 import dev.jason.gboardpatches.extension.R;
@@ -50,12 +51,19 @@ public final class GboardCursorMagnifierSettingsFeature
             GboardPatchesSettingsContract.FeatureHost host) {
         Context ctx = host.getContext();
         boolean enabled = GboardCursorMagnifierSettings.readEnabled(ctx);
+        boolean centerLocked = GboardCursorMagnifierSettings.readCenterLocked(ctx);
         GboardPatchesSettingsContract.ToggleRow toggle = new GboardPatchesSettingsContract.ToggleRow(
                 text(ctx, R.string.gboard_patches_cursor_magnifier_title),
                 text(ctx, R.string.gboard_patches_cursor_magnifier_summary),
                 true,
                 enabled,
                 value -> GboardCursorMagnifierSettings.writeEnabled(ctx, value));
+        GboardPatchesSettingsContract.ToggleRow centerToggle = new GboardPatchesSettingsContract.ToggleRow(
+                text(ctx, R.string.gboard_patches_cursor_magnifier_center_title),
+                text(ctx, R.string.gboard_patches_cursor_magnifier_center_summary),
+                true,
+                centerLocked,
+                value -> GboardCursorMagnifierSettings.writeCenterLocked(ctx, value));
         return new GboardPatchesSettingsContract.Screen(
                 text(ctx, R.string.gboard_patches_cursor_magnifier_title),
                 text(ctx, R.string.gboard_patches_header_badge),
@@ -64,7 +72,7 @@ public final class GboardCursorMagnifierSettingsFeature
                 Collections.emptyList(),
                 Collections.singletonList(new GboardPatchesSettingsContract.Section(
                         text(ctx, R.string.gboard_patches_cursor_magnifier_title),
-                        Collections.singletonList(toggle))));
+                        Arrays.asList(toggle, centerToggle))));
     }
 
     private static String text(Context context, int resId) {

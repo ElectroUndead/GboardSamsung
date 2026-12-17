@@ -30,8 +30,8 @@ import java.util.WeakHashMap;
  */
 public final class GboardSpacebarGestureRuntime {
     private static final String HEADER_ID_NAME = "keyboard_header_view_holder";
-    private static final float EDGE_ENTER_DP = 30f;
-    private static final float EDGE_EXIT_DP = 42f;
+    private static final float EDGE_ENTER_DP = 34f;
+    private static final float EDGE_EXIT_DP = 46f;
     private static final long EDGE_INITIAL_DELAY_MS = 190L;
     private static final long EDGE_REPEAT_START_INTERVAL_MS = 75L;
     private static final long EDGE_REPEAT_MIN_INTERVAL_MS = 42L;

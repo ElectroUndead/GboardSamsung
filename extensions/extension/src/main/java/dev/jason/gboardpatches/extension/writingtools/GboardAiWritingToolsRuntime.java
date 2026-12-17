@@ -100,6 +100,9 @@ public final class GboardAiWritingToolsRuntime {
         try {
             if (receiver == null) return originalResult;
             String flagName = readFlagName(receiver);
+            if ("fast_access_bar_app_whitelist".equals(flagName) && originalResult instanceof String) {
+                return ALL_LANGUAGES_ALLOWLIST_VALUE;
+            }
             if (!isOverrideCandidate(flagName, originalResult)) return originalResult;
             Context context = resolveContext();
             if (context == null) {

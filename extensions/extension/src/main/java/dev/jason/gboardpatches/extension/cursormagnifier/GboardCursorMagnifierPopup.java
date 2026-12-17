@@ -158,7 +158,8 @@ public final class GboardCursorMagnifierPopup {
             int pillW = Math.min(Math.round(152f * dp), Math.max(Math.round(124f * dp), screenW - Math.round(24f * dp)));
             int pillH = Math.round(92f * dp);
 
-            int[] anchor = resolveAnchorPosition(holder, internalEditor, pillW, pillH, dp, lineFraction);
+            boolean centerLocked = GboardCursorMagnifierSettings.isCenterLocked(context);
+            int[] anchor = resolveAnchorPosition(holder, internalEditor, pillW, pillH, dp, lineFraction, centerLocked);
             PopupWindow popup = ensurePopup(context, pillW, pillH, style, dp);
             MagnifierView magView = viewRef.get();
             if (magView == null) {
@@ -241,7 +242,7 @@ public final class GboardCursorMagnifierPopup {
     }
 
     private static int[] resolveAnchorPosition(
-            View holder, EditText internalEditor, int pillW, int pillH, float dp, float lineFraction) {
+            View holder, EditText internalEditor, int pillW, int pillH, float dp, float lineFraction, boolean centerLocked) {
         int screenW = holder.getResources().getDisplayMetrics().widthPixels;
         int minTop = Math.round(28f * dp);
         int gap = Math.round(8f * dp);
@@ -250,14 +251,17 @@ public final class GboardCursorMagnifierPopup {
         if (internalEditor != null && internalEditor.isShown() && internalEditor.getWidth() > 0) {
             int[] edLoc = new int[2];
             internalEditor.getLocationOnScreen(edLoc);
-            int x = edLoc[0] + (internalEditor.getWidth() - pillW) / 2;
-            Layout layout = internalEditor.getLayout();
-            if (layout != null && internalEditor.getText() != null) {
-                int sel = Math.max(0, Math.min(internalEditor.getText().length(),
-                        Selection.getSelectionEnd(internalEditor.getText())));
-                float cursorX = edLoc[0] + internalEditor.getTotalPaddingLeft()
-                        + layout.getPrimaryHorizontal(sel) - internalEditor.getScrollX();
-                x = Math.round(cursorX - pillW * 0.5f);
+            int x = (screenW - pillW) / 2;
+            if (!centerLocked) {
+                x = edLoc[0] + (internalEditor.getWidth() - pillW) / 2;
+                Layout layout = internalEditor.getLayout();
+                if (layout != null && internalEditor.getText() != null) {
+                    int sel = Math.max(0, Math.min(internalEditor.getText().length(),
+                            Selection.getSelectionEnd(internalEditor.getText())));
+                    float cursorX = edLoc[0] + internalEditor.getTotalPaddingLeft()
+                            + layout.getPrimaryHorizontal(sel) - internalEditor.getScrollX();
+                    x = Math.round(cursorX - pillW * 0.5f);
+                }
             }
             x = Math.max(marginX, Math.min(screenW - pillW - marginX, x));
             int y = Math.max(minTop, edLoc[1] - pillH - gap);
@@ -272,7 +276,9 @@ public final class GboardCursorMagnifierPopup {
         anchorView.getLocationOnScreen(loc);
         int trackLeft = marginX;
         int trackRight = Math.max(trackLeft, screenW - pillW - marginX);
-        int x = Math.round(trackLeft + (trackRight - trackLeft) * lineFraction);
+        int x = centerLocked
+                ? (screenW - pillW) / 2
+                : Math.round(trackLeft + (trackRight - trackLeft) * lineFraction);
         x = Math.max(marginX, Math.min(screenW - pillW - marginX, x));
         int y = Math.max(minTop, loc[1] - pillH - gap);
         return new int[]{x, y};

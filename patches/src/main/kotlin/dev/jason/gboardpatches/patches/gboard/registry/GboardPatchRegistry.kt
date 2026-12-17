@@ -77,6 +77,7 @@ import dev.jason.gboardpatches.patches.gboard.features.shiftcase.gboardShiftCase
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureBytecodePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardCircleToSearchEnterFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardCustomSoundsFeatureMarkerPatch
@@ -448,6 +449,22 @@ val gboardWhatsAppEnterKeyPatch = gboardPublicResourcePatch(
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardWhatsAppEnterFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardCircleToSearchEnterKeyPatch = gboardPublicResourcePatch(
+    featureId = "circle_to_search_enter_key",
+    name = "Circle to Search Enter Key",
+    description = "Show the Search Enter key instead of newline when typing follow-up queries in Google Circle to Search.\n" +
+        "Показывает клавишу поиска (Enter) вместо переноса строки при вводе дополнительного запроса в Google Circle to Search.",
+    default = true,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardCircleToSearchEnterFeatureMarkerPatch,
     )
 }
 
@@ -993,6 +1010,7 @@ object GboardPublishedPatchCatalog {
         gboardTypingStatsPatch,
         gboardAutofillToolbarButtonPatch,
         gboardWhatsAppEnterKeyPatch,
+        gboardCircleToSearchEnterKeyPatch,
         gboardCustomAppIconPatch,
         gboardAdvancedVoiceTypingPatch,
         gboardBluetoothMicrophonePatch,
