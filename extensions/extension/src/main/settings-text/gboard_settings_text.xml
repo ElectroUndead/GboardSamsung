@@ -14305,9 +14305,9 @@ Parantezler: () ve Geleneksel Çince Gboard tam genişlikli （） parantezlerin
         <translation locale="sw">Ufuatiliaji asili wa upakiaji unapatikana kwa HMM, Delight, NWP na usahihishaji wa vitufe. Matoleo ya rasilimali za usahihishaji wa vitufe hutambuliwa kupitia thamani za SHA-256 zilizokaguliwa. Mozc kuu/kikagua tahajia, Sarufi, Lang-id na SAFT kwa sasa hutoa uteuzi wa usanidi bila utambuzi asili wa toleo.</translation>
     </string>
     <string name="gboard_patches_group_more_title">
-        <translation locale="en">Settings &amp; Backup</translation>
-        <translation locale="ru">Настройки и бэкап</translation>
-        <translation locale="uk">Налаштування та бекап</translation>
+        <translation locale="en">Backup &amp; Other Settings</translation>
+        <translation locale="ru">Бэкап и другие настройки</translation>
+        <translation locale="uk">Бекап та інші налаштування</translation>
         <translation locale="es">Settings &amp; Backup</translation>
         <translation locale="pt">Settings &amp; Backup</translation>
         <translation locale="de">Settings &amp; Backup</translation>
@@ -23054,9 +23054,9 @@ Ukiona hitilafu au unataka kupendekeza kipengele kipya, andika kwenye GitHub Iss
         <translation locale="sw">Kipengele</translation>
     </string>
     <string name="gboard_patches_liquid_glass_title">
-        <translation locale="en">Liquid Glass Keys</translation>
-        <translation locale="ru">Жидкое стекло клавиш</translation>
-        <translation locale="uk">Рідке скло клавіш</translation>
+        <translation locale="en">Liquid Glass</translation>
+        <translation locale="ru">Жидкое стекло</translation>
+        <translation locale="uk">Рідке скло</translation>
         <translation locale="es">Teclas de cristal líquido</translation>
         <translation locale="pt">Teclas de vidro líquido</translation>
         <translation locale="de">Liquid-Glass-Tasten</translation>

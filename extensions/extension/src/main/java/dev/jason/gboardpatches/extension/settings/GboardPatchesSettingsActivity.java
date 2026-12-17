@@ -158,8 +158,8 @@ public final class GboardPatchesSettingsActivity extends Activity
     private static final long SEARCH_HIGHLIGHT_DELAY_MS = 350L;
     private static final long SEARCH_HIGHLIGHT_FADE_MS = 1400L;
     private static final int SEGMENT_OUTER_RADIUS_DP = 24;
-    private static final int SEGMENT_INNER_RADIUS_DP = 6;
-    private static final int SEGMENT_GAP_DP = 2;
+    private static final int SEGMENT_INNER_RADIUS_DP = 18;
+    private static final int SEGMENT_GAP_DP = 8;
     private static final long SEGMENT_PRESS_ANIMATION_MS = 200L;
     private static final float DISABLED_CONTENT_ALPHA = 0.38f;
     private static final float PRESSED_ACCENT_FRACTION = 0.09f;
@@ -4956,32 +4956,13 @@ public final class GboardPatchesSettingsActivity extends Activity
             } else {
                 applySegmentPosition(rowView, index, count, advanced);
             }
-            if (item instanceof GboardPatchesSettingsContract.SearchRow) {
-                applySearchFieldStyle(rowView);
-            } else {
-                applyCascadeEntrance(rowView, index);
-            }
+            if (item instanceof GboardPatchesSettingsContract.SearchRow) applySearchFieldStyle(rowView);
             list.addView(rowView);
         }
         container.addView(list);
         return container;
     }
 
-
-    private void applyCascadeEntrance(View rowView, int index) {
-        if (rowView == null || index < 0 || index >= 10) {
-            return;
-        }
-        rowView.setAlpha(0f);
-        rowView.setTranslationY(dp(14));
-        rowView.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setStartDelay(index * 24L)
-                .setDuration(220L)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator())
-                .start();
-    }
 
     private void runToggleInBackground(GboardPatchesSettingsContract.Row rowModel,
             boolean checked, String operationName) {
