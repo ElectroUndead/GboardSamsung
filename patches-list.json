@@ -314,6 +314,18 @@
       "options": []
     },
     {
+      "name": "Hide Long-Press Accents",
+      "description": "Hide diacritic and accent variants from long-press popups on letter keys while keeping digits, punctuation, system actions, and Cyrillic yo/short-i.\nСкрывает диакритические и акцентные варианты при долгом нажатии на буквенные клавиши, сохраняя цифры, знаки препинания, системные действия и кириллические ё/й.",
+      "use": false,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
       "name": "Incognito Mode Toggle",
       "description": "Add an Incognito toggle to the Access Point toolbar and configure clipboard and voice typing availability while Incognito mode is active.\nДобавляет переключатель режима инкогнито на панель инструментов и позволяет настроить работу буфера обмена и голосового ввода в этом режиме.",
       "use": true,
@@ -561,6 +573,18 @@
       "name": "Toolbar Round Chips",
       "description": "Add adaptive circular backgrounds behind eligible icons in Gboard's top toolbar.\nДобавляет адаптивные круглые подложки под подходящими значками верхней панели Gboard.",
       "use": true,
+      "dependencies": [],
+      "compatiblePackages": {
+        "com.google.android.inputmethod.latin": [
+          "18.8.3.1022711984-release-arm64-v8a"
+        ]
+      },
+      "options": []
+    },
+    {
+      "name": "Top Row Number Hints",
+      "description": "Show subtle top-right digit hints on top-row letter keys that support 0-9 long-press actions, without duplicating native Gboard hints.\nПоказывает аккуратные подсказки цифр в правом верхнем углу клавиш верхнего ряда с долгим нажатием 0-9 без дублирования штатных подсказок Gboard.",
+      "use": false,
       "dependencies": [],
       "compatiblePackages": {
         "com.google.android.inputmethod.latin": [

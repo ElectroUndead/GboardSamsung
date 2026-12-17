@@ -20,6 +20,8 @@ import dev.jason.gboardpatches.patches.gboard.features.ocr.gboardOcrFlagValuePat
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.liquidglass.gboardLiquidGlassSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboardHideLongPressAccentsSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.toprownumberhints.gboardTopRowNumberHintsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.toolbarroundchips.gboardToolbarRoundChipsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.writingtools.gboardAiWritingToolsFlagValuePatch
 import dev.jason.gboardpatches.patches.gboard.shared.GboardFlagFamilyFeature
@@ -616,6 +618,8 @@ class GboardPortProductCatalogContractTest {
             "autofill_toolbar_button" to "version-neutral-extension",
             "whatsapp_enter_key" to "version-neutral-extension",
             "circle_to_search_enter_key" to "version-neutral-extension",
+            "hide_long_press_accents" to "version-sensitive",
+            "top_row_number_hints" to "version-sensitive",
             "cursor_magnifier" to "version-neutral-extension",
             "shift_case_cycling" to "version-neutral-extension",
             "second_toolbar_row" to "version-sensitive",
@@ -788,6 +792,22 @@ class GboardPortProductCatalogContractTest {
                 "gboardToolbarRoundChipsSoftKeyPatch",
                 FEATURE_ROOT +
                     "toolbarroundchips/GboardToolbarRoundChipsSoftKeyPatch.kt",
+            ),
+            SoftKeyFeatureContract(
+                "hide_long_press_accents",
+                GboardSoftKeyFamilyFeature.HIDE_LONG_PRESS_ACCENTS,
+                gboardHideLongPressAccentsSoftKeyPatch,
+                "gboardHideLongPressAccentsSoftKeyPatch",
+                FEATURE_ROOT +
+                    "hidelongpressaccents/GboardHideLongPressAccentsSoftKeyPatch.kt",
+            ),
+            SoftKeyFeatureContract(
+                "top_row_number_hints",
+                GboardSoftKeyFamilyFeature.TOP_ROW_NUMBER_HINTS,
+                gboardTopRowNumberHintsSoftKeyPatch,
+                "gboardTopRowNumberHintsSoftKeyPatch",
+                FEATURE_ROOT +
+                    "toprownumberhints/GboardTopRowNumberHintsSoftKeyPatch.kt",
             ),
         )
     }

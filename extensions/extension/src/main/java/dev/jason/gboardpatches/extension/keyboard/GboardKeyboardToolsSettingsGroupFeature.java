@@ -12,6 +12,8 @@ import dev.jason.gboardpatches.extension.editingaccesspoints.GboardEditingAccess
 import dev.jason.gboardpatches.extension.calculator.GboardCalculatorSettingsFeature;
 import dev.jason.gboardpatches.extension.longpressquickactions.GboardLongPressQuickActionsSettingsFeature;
 import dev.jason.gboardpatches.extension.longpressquickactions.GboardCircleToSearchEnterSettingsFeature;
+import dev.jason.gboardpatches.extension.hidelongpressaccents.GboardHideLongPressAccentsSettingsFeature;
+import dev.jason.gboardpatches.extension.toprownumberhints.GboardTopRowNumberHintsSettingsFeature;
 import dev.jason.gboardpatches.extension.longpressquickactions.GboardWhatsAppEnterSettingsFeature;
 import dev.jason.gboardpatches.extension.manualincognito.GboardManualIncognitoSettingsFeature;
 import dev.jason.gboardpatches.extension.ocr.GboardOcrSettingsFeature;
@@ -56,7 +58,9 @@ public final class GboardKeyboardToolsSettingsGroupFeature
                         new GboardShiftCaseSettingsFeature(context),
                         new GboardAutofillSettingsFeature(context),
                         new GboardOcrSettingsFeature(context),
-                        new GboardCircleToSearchEnterSettingsFeature(context)));
+                        new GboardCircleToSearchEnterSettingsFeature(context),
+                        new GboardHideLongPressAccentsSettingsFeature(context),
+                        new GboardTopRowNumberHintsSettingsFeature(context)));
     }
 
     @Override

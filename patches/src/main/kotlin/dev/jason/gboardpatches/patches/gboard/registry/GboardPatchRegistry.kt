@@ -78,6 +78,10 @@ import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpa
 import dev.jason.gboardpatches.patches.gboard.features.spacebargesture.gboardSpacebarGestureResourcePatch
 import dev.jason.gboardpatches.patches.gboard.features.spacebarlogo.gboardSpacebarLogoFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardCircleToSearchEnterFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboardHideLongPressAccentsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.hidelongpressaccents.gboardHideLongPressAccentsSoftKeyPatch
+import dev.jason.gboardpatches.patches.gboard.features.toprownumberhints.gboardTopRowNumberHintsFeatureMarkerPatch
+import dev.jason.gboardpatches.patches.gboard.features.toprownumberhints.gboardTopRowNumberHintsSoftKeyPatch
 import dev.jason.gboardpatches.patches.gboard.features.longpressquickactions.gboardWhatsAppEnterFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.textshortcuts.gboardTextShortcutsFeatureMarkerPatch
 import dev.jason.gboardpatches.patches.gboard.features.keyeffects.gboardCustomSoundsFeatureMarkerPatch
@@ -465,6 +469,40 @@ val gboardCircleToSearchEnterKeyPatch = gboardPublicResourcePatch(
     dependsOn(
         gboardPatchesSettingsPatch,
         gboardCircleToSearchEnterFeatureMarkerPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardHideLongPressAccentsPatch = gboardPublicResourcePatch(
+    featureId = "hide_long_press_accents",
+    name = "Hide Long-Press Accents",
+    description = "Hide diacritic and accent variants from long-press popups on letter keys while keeping digits, punctuation, system actions, and Cyrillic yo/short-i.\n" +
+        "Скрывает диакритические и акцентные варианты при долгом нажатии на буквенные клавиши, сохраняя цифры, знаки препинания, системные действия и кириллические ё/й.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardHideLongPressAccentsFeatureMarkerPatch,
+        gboardHideLongPressAccentsSoftKeyPatch,
+    )
+}
+
+@Suppress("unused")
+val gboardTopRowNumberHintsPatch = gboardPublicResourcePatch(
+    featureId = "top_row_number_hints",
+    name = "Top Row Number Hints",
+    description = "Show subtle top-right digit hints on top-row letter keys that support 0-9 long-press actions, without duplicating native Gboard hints.\n" +
+        "Показывает аккуратные подсказки цифр в правом верхнем углу клавиш верхнего ряда с долгим нажатием 0-9 без дублирования штатных подсказок Gboard.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_GBOARD)
+
+    dependsOn(
+        gboardPatchesSettingsPatch,
+        gboardTopRowNumberHintsFeatureMarkerPatch,
+        gboardTopRowNumberHintsSoftKeyPatch,
     )
 }
 
