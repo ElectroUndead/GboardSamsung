@@ -60,10 +60,12 @@ public final class GboardLiquidGlassContractTest {
         GboardLiquidGlassSettings.writeEdgeIntensity(context, 999);
         GboardLiquidGlassSettings.writeTintIntensity(context, 1);
         GboardLiquidGlassSettings.writeDispersion(context, -50);
+        GboardLiquidGlassSettings.writeDenseGrid(context, true);
 
         Assert.assertEquals(100, GboardLiquidGlassSettings.readEdgeIntensity(prefs));
         Assert.assertEquals(20, GboardLiquidGlassSettings.readTintIntensity(prefs));
         Assert.assertEquals(0, GboardLiquidGlassSettings.readDispersion(prefs));
+        Assert.assertTrue(GboardLiquidGlassSettings.readDenseGrid(prefs));
 
         GboardLiquidGlassSettings.resetToDefaults(context);
         Assert.assertEquals(GboardLiquidGlassSettings.DEFAULT_EDGE_INTENSITY,
@@ -72,11 +74,13 @@ public final class GboardLiquidGlassContractTest {
                 GboardLiquidGlassSettings.readTintIntensity(prefs));
         Assert.assertEquals(GboardLiquidGlassSettings.DEFAULT_DISPERSION,
                 GboardLiquidGlassSettings.readDispersion(prefs));
+        Assert.assertEquals(GboardLiquidGlassSettings.DEFAULT_DENSE_GRID,
+                GboardLiquidGlassSettings.readDenseGrid(prefs));
 
         GboardLiquidGlassSettingsFeature feature = new GboardLiquidGlassSettingsFeature(context);
         GboardPatchesSettingsContract.Screen screen =
                 feature.buildScreen(new GboardPatchesSettingsTestHost(context));
         Assert.assertEquals(1, screen.getSections().size());
-        Assert.assertEquals(15, screen.getSections().get(0).getItems().size());
+        Assert.assertEquals(16, screen.getSections().get(0).getItems().size());
     }
 }

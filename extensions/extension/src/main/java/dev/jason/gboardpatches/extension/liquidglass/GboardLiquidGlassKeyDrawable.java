@@ -57,6 +57,7 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
     private boolean lensEnabled;
     private boolean jellyEnabled;
     private boolean hintsOn;
+    private boolean denseGrid;
     boolean panel;
     private boolean popupPanel;
     float panelRadius = -1f;
@@ -229,6 +230,14 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         invalidateSelf();
     }
 
+    void setDenseGrid(boolean denseGrid) {
+        if (this.denseGrid == denseGrid) return;
+        this.denseGrid = denseGrid;
+        syncCapFromBounds(getBounds());
+        paintsDirty = true;
+        invalidateSelf();
+    }
+
     void hide(boolean hide) {
         if (this.hidden == hide) return;
         this.hidden = hide;
@@ -325,8 +334,12 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
             float cy = bounds.exactCenterY();
             cap.set(cx - d * 0.5f, cy - d * 0.5f, cx + d * 0.5f, cy + d * 0.5f);
         } else {
-            float ix = Math.min(3.0f * dp, bounds.width() * 0.08f);
-            float iy = Math.min(4.5f * dp, bounds.height() * 0.10f);
+            float ix = denseGrid
+                    ? Math.min(0.75f * dp, bounds.width() * 0.02f)
+                    : Math.min(3.0f * dp, bounds.width() * 0.08f);
+            float iy = denseGrid
+                    ? Math.min(1.0f * dp, bounds.height() * 0.025f)
+                    : Math.min(4.5f * dp, bounds.height() * 0.10f);
             float left = bounds.left + ix;
             float right = bounds.right - ix;
             if (!Float.isNaN(customCapLeft) && !Float.isNaN(customCapRight)
@@ -353,7 +366,9 @@ final class GboardLiquidGlassKeyDrawable extends Drawable {
         if ((panel || accessPointItem) && panelRadius > 0f) {
             return Math.min(panelRadius, Math.min(cap.width(), cap.height()) * 0.45f);
         }
-        float cornerDp = hintsOn ? 9.0f : 11.5f;
+        float cornerDp = denseGrid
+                ? (hintsOn ? 6.0f : 7.5f)
+                : (hintsOn ? 9.0f : 11.5f);
         return Math.min(cornerDp * dp, Math.min(cap.width(), cap.height()) * 0.34f);
     }
 
