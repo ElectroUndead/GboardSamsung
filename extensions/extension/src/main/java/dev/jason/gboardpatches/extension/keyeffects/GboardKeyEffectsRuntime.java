@@ -19,7 +19,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassRuntime;
-import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassSettings;
+import dev.jason.gboardpatches.extension.liquidglass.GboardLiquidGlassKeyDrawable;
 
 import java.lang.ref.WeakReference;
 import java.util.Locale;
@@ -65,8 +65,7 @@ public final class GboardKeyEffectsRuntime {
     private static void onTouchDown(InputMethodService ims, MotionEvent event) {
         if (ims == null || event == null) return;
         try {
-            boolean effectsOn = GboardKeyEffectsSettings.isEffectsMasterEnabled(ims)
-                    && !GboardLiquidGlassSettings.isEnabled(ims);
+            boolean effectsOn = GboardKeyEffectsSettings.isEffectsMasterEnabled(ims);
             boolean soundOn = GboardKeyEffectsSettings.isCustomSoundEnabled(ims);
             if (!effectsOn && !soundOn) {
                 return;
@@ -130,13 +129,18 @@ public final class GboardKeyEffectsRuntime {
             if (keyColorMode != GboardKeyEffectsSettings.KEY_COLOR_OFF && hitKey != null) {
                 KeyCapTarget target = resolveKeycapTarget(hitKey);
                 if (target != null && target.view != null) {
-                    GboardKeyCapEffectDrawable capDrawable =
-                            ensureKeyCapDrawable(target.view, target.isInnerChild);
                     int step = keyColorStep++;
                     int keyPalette = GboardKeyEffectsSettings.getKeyColorPalette(ims);
                     int c1 = GboardKeyEffectsBackgroundDrawable.pickColor(ims, keyPalette, step, true);
                     int c2 = GboardKeyEffectsBackgroundDrawable.pickColor(ims, keyPalette, step + 1, true);
-                    capDrawable.trigger(keyColorMode, c1, c2, intensity);
+                    Drawable existingBg = target.view.getBackground();
+                    if (existingBg instanceof GboardLiquidGlassKeyDrawable glassDrawable) {
+                        glassDrawable.triggerKeyColorEffect(keyColorMode, c1, c2, intensity);
+                    } else {
+                        GboardKeyCapEffectDrawable capDrawable =
+                                ensureKeyCapDrawable(target.view, target.isInnerChild);
+                        capDrawable.trigger(keyColorMode, c1, c2, intensity);
+                    }
                 }
             }
         } catch (Throwable ignored) {
