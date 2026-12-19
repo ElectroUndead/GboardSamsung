@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 
 public final class VoiceRuntime {
     private static final String TAG = "GboardVoice";
@@ -39,9 +40,13 @@ public final class VoiceRuntime {
     });
 
     private static final AtomicBoolean sRecording = new AtomicBoolean(false);
+    private static final AtomicBoolean sDiscard = new AtomicBoolean(false);
+    private static final AtomicLong sSessionSeq = new AtomicLong(0L);
     private static final AtomicBoolean sSmartDictationIntercept = new AtomicBoolean(false);
     private static volatile Thread sRecordThread;
     private static volatile long sRecordStartedAt;
+    private static volatile String sLastCommittedText = "";
+    private static volatile long sLastCommitAt = 0L;
 
     private VoiceRuntime() {}
 
@@ -190,24 +195,26 @@ public final class VoiceRuntime {
         }
 
         if (!sRecording.compareAndSet(false, true)) return;
+        sDiscard.set(false);
+        final long sessionId = sSessionSeq.incrementAndGet();
         sRecordStartedAt = System.currentTimeMillis();
         toast(ctx, "Слушаю… (нажмите ещё раз для вставки)");
 
         final Context appCtx = ctx.getApplicationContext();
-        Thread t = new Thread(() -> recordLoop(appCtx), "gboard-voice-rec");
+        Thread t = new Thread(() -> recordLoop(appCtx, sessionId), "gboard-voice-rec");
         sRecordThread = t;
         t.start();
     }
 
     private static void stopAndTranscribe(boolean discard) {
         if (discard) {
-            sRecording.set(false);
-            return;
+            sDiscard.set(true);
+            sSessionSeq.incrementAndGet();
         }
         sRecording.set(false);
     }
 
-    private static void recordLoop(Context ctx) {
+    private static void recordLoop(Context ctx, long sessionId) {
         int minBuf = AudioRecord.getMinBufferSize(
                 SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT);
         int bufSize = Math.max(minBuf * 2, SAMPLE_RATE / 2);
@@ -250,7 +257,7 @@ public final class VoiceRuntime {
             }
         }
 
-        if (totalSamples < SAMPLE_RATE / 5) {
+        if (sDiscard.get() || sSessionSeq.get() != sessionId || totalSamples < SAMPLE_RATE / 5) {
             return;
         }
         float[] pcm = new float[totalSamples];
@@ -263,10 +270,12 @@ public final class VoiceRuntime {
         final float[] finalPcm = pcm;
         WORKER.execute(() -> {
             try {
+                if (sDiscard.get() || sSessionSeq.get() != sessionId) return;
                 long t0 = System.currentTimeMillis();
-                String text = transcribeWithConfiguredProvider(ctx, finalPcm);
+                String text = deduplicatePhrase(transcribeWithConfiguredProvider(ctx, finalPcm));
                 long ms = System.currentTimeMillis() - t0;
                 Log.i(TAG, "Transcribed in " + ms + "ms: " + text);
+                if (sDiscard.get() || sSessionSeq.get() != sessionId) return;
                 if (text != null && !text.isEmpty()) {
                     commitTextToEditor(text);
                 } else {
@@ -277,6 +286,32 @@ public final class VoiceRuntime {
                 toast(ctx, "Ошибка распознавания: " + t.getMessage());
             }
         });
+    }
+
+    static String deduplicatePhrase(String raw) {
+        if (raw == null) return "";
+        String t = raw.trim().replaceAll("\\s+", " ");
+        if (t.length() < 6) return t;
+        String[] words = t.split(" ");
+        if (words.length >= 2 && words.length % 2 == 0) {
+            int half = words.length / 2;
+            boolean same = true;
+            for (int i = 0; i < half; i++) {
+                if (!words[i].equalsIgnoreCase(words[i + half])) {
+                    same = false;
+                    break;
+                }
+            }
+            if (same) {
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < half; i++) {
+                    if (i > 0) sb.append(' ');
+                    sb.append(words[i]);
+                }
+                return sb.toString();
+            }
+        }
+        return t;
     }
 
     public static String transcribeWithConfiguredProvider(Context ctx, float[] pcm) throws Exception {
@@ -304,8 +339,25 @@ public final class VoiceRuntime {
             if (ims == null) return;
             InputConnection ic = ims.getCurrentInputConnection();
             if (ic == null) return;
-            String out = rawText.trim();
-            CharSequence before = ic.getTextBeforeCursor(2, 0);
+            String trimmed = rawText.trim();
+            if (trimmed.isEmpty()) return;
+
+            long now = System.currentTimeMillis();
+            if (trimmed.equalsIgnoreCase(sLastCommittedText) && (now - sLastCommitAt) < 2500L) {
+                Log.w(TAG, "Skipped duplicate commit within 2.5s: " + trimmed);
+                return;
+            }
+
+            CharSequence before = ic.getTextBeforeCursor(Math.max(2, trimmed.length() + 4), 0);
+            if (before != null) {
+                String beforeTrim = before.toString().trim();
+                if (beforeTrim.endsWith(trimmed) && (now - sLastCommitAt) < 5000L) {
+                    Log.w(TAG, "Skipped duplicate commit already present before cursor: " + trimmed);
+                    return;
+                }
+            }
+
+            String out = trimmed;
             if (before != null && before.length() > 0) {
                 char last = before.charAt(before.length() - 1);
                 if (!Character.isWhitespace(last) && last != '(' && last != '[' && last != '"') {
@@ -313,6 +365,8 @@ public final class VoiceRuntime {
                 }
             }
             ic.commitText(out, 1);
+            sLastCommittedText = trimmed;
+            sLastCommitAt = now;
         });
     }
 
