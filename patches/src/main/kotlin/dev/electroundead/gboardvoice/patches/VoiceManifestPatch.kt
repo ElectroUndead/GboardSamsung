@@ -7,7 +7,6 @@ internal val voiceManifestPatch = resourcePatch(
     description = "Register GigaAM-Dev settings/setup activities, receiver, and storage permission.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     finalize { applyVoiceManifest(this) }
 }
 

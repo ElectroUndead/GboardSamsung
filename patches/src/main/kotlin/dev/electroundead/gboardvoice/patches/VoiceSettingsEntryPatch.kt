@@ -21,7 +21,6 @@ internal val voiceSettingsEntryPatch = resourcePatch(
     description = "Add GigaAM-Dev & Cloud Voice entry to Gboard settings.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     finalize { applyVoiceSettingsEntry(this) }
 }
 

@@ -17,7 +17,6 @@ internal val voiceSignatureBypassPatch = bytecodePatch(
     description = "Bypass Gboard's internal APK certificate whitelist check.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     execute {
         val callerClass = mutableClassDefByOrNull { c ->
             c.methods.any { m -> m.implementation?.instructions?.any { it.isReference(UNRECOGNIZED_CERTS_PREFIX) } == true }

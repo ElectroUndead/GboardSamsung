@@ -27,7 +27,6 @@ internal val iosEmojiBytecodePatch = bytecodePatch(
     description = "Hook Gboard emoji rendering (EmojiView, EmojiSpan, TextViews, and glyph checker) to use Apple Color Emoji.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     dependsOn(voiceExtensionCarrierPatch)
 
     execute {
@@ -46,7 +45,6 @@ val gboardIosEmojiPatch = resourcePatch(
     default = true,
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     dependsOn(iosEmojiBytecodePatch)
 
     finalize {

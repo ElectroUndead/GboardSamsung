@@ -14,7 +14,6 @@ internal val yandexDictHookPatch = bytecodePatch(
     description = "Hook Gboard InputMethodService lifecycle and selection updates for the external YDIC offline dictionary.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     dependsOn(voiceExtensionCarrierPatch)
 
     execute {

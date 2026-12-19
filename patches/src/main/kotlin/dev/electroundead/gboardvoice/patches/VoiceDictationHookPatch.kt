@@ -24,7 +24,6 @@ internal val voiceDictationHookPatch = bytecodePatch(
     description = "Route Gboard dictation through the standalone GigaAM offline recognizer.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     dependsOn(voiceExtensionCarrierPatch)
 
     execute {

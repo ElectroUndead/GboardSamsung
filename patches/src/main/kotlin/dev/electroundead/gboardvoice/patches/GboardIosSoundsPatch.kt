@@ -16,7 +16,6 @@ val gboardIosSoundsPatch = resourcePatch(
     default = true,
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
 
     execute {
         val cl = VoiceConstants::class.java.classLoader

@@ -9,7 +9,6 @@ internal val voiceFeatureMarkerPatch = resourcePatch(
     description = "Mark the Gboard GigaAM-Dev & Cloud Voice feature.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     finalize { applyFeatureMarker(this, VoiceConstants.FEATURE_MARKER) }
 }
 
@@ -36,7 +35,6 @@ val gboardVoiceInputPatch = resourcePatch(
         required = false,
     )
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     dependsOn(
         voiceExtensionCarrierPatch,
         voiceSignatureBypassPatch,

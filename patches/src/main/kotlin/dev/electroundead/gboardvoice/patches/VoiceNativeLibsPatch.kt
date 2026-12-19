@@ -16,7 +16,6 @@ internal val voiceNativeLibsPatch = resourcePatch(
     description = "Bundle stripped arm64-v8a transcribe.cpp native libraries for GigaAM-Dev.",
 ) {
     compatibleWith(VoiceConstants.STOCK)
-    compatibleWith(VoiceConstants.PATCHED)
     finalize { copyVoiceNativeLibs(this) }
 }
 
