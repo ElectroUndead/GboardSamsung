@@ -1,10 +1,15 @@
 package dev.electroundead.gboardvoice;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -13,12 +18,11 @@ import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -35,9 +39,33 @@ public final class VoiceSettingsActivity extends Activity {
     private static final int REQ_EXPORT_JSON = 201;
     private static final int REQ_IMPORT_JSON = 202;
     private static final int REQ_IMPORT_YDIC = 203;
-    private TextView dictStatusView;
 
+    private static final String[][] PROVIDERS = {
+            {VoiceSettings.PROVIDER_GIGAAM_DEV, "GigaAM-Dev (офлайн)"},
+            {VoiceSettings.PROVIDER_ELEVENLABS, "ElevenLabs Scribe v2"},
+            {VoiceSettings.PROVIDER_DEEPGRAM, "Deepgram Nova-3"},
+            {VoiceSettings.PROVIDER_GROQ, "Groq Whisper v3 Turbo"},
+            {VoiceSettings.PROVIDER_STOCK, "Штатный Gboard"}
+    };
+
+    // Adaptive DayNight palette matching GboardSamsung One UI / Material 3 style
+    private boolean isDark;
+    private int colorBg;
+    private int colorCard;
+    private int colorDivider;
+    private int colorTextPrimary;
+    private int colorTextSecondary;
+    private int colorAccent;
+    private int colorOk;
+    private int colorWarn;
+    private int colorRipple;
+    private int colorBtnSecondary;
+
+    private TextView providerValueView;
+    private TextView variantValueView;
+    private TextView cloudSummaryView;
     private TextView modelStatusView;
+    private TextView dictStatusView;
     private ProgressBar downloadProgress;
     private Button downloadBtn;
     private Button delBtn;
@@ -47,189 +75,230 @@ public final class VoiceSettingsActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setTitle("GigaAM-Dev и облачный голос");
+        requestWindowFeature(Window.FEATURE_NO_TITLE);
+        initPalette();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(colorBg);
+            getWindow().setNavigationBarColor(colorBg);
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !isDark) {
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        }
         buildUi();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        refreshProviderLabel();
+        refreshVariantLabel();
+        refreshCloudSummary();
         refreshModelStatus();
         refreshDictStatus();
     }
 
-    private void buildUi() {
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(Color.parseColor("#121316"));
+    private void initPalette() {
+        int night = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        isDark = (night == Configuration.UI_MODE_NIGHT_YES);
+        if (isDark) {
+            colorBg = Color.parseColor("#0B0D12");
+            colorCard = Color.parseColor("#171A21");
+            colorDivider = Color.parseColor("#252A34");
+            colorTextPrimary = Color.parseColor("#F1F3F4");
+            colorTextSecondary = Color.parseColor("#9AA0A6");
+            colorAccent = Color.parseColor("#4C8DF6");
+            colorOk = Color.parseColor("#81C995");
+            colorWarn = Color.parseColor("#F28B82");
+            colorRipple = Color.parseColor("#26FFFFFF");
+            colorBtnSecondary = Color.parseColor("#2A2F3A");
+        } else {
+            colorBg = Color.parseColor("#F2F4F7");
+            colorCard = Color.parseColor("#FFFFFF");
+            colorDivider = Color.parseColor("#E6EAF0");
+            colorTextPrimary = Color.parseColor("#111318");
+            colorTextSecondary = Color.parseColor("#5F6368");
+            colorAccent = Color.parseColor("#1A73E8");
+            colorOk = Color.parseColor("#188038");
+            colorWarn = Color.parseColor("#D93025");
+            colorRipple = Color.parseColor("#1A000000");
+            colorBtnSecondary = Color.parseColor("#E8ECEF");
+        }
+    }
 
+    private void buildUi() {
+        LinearLayout outer = new LinearLayout(this);
+        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setBackgroundColor(colorBg);
+        outer.setFitsSystemWindows(true);
+
+        // Top App Bar
+        LinearLayout topBar = new LinearLayout(this);
+        topBar.setOrientation(LinearLayout.HORIZONTAL);
+        topBar.setGravity(Gravity.CENTER_VERTICAL);
+        topBar.setPadding(dp(8), dp(12), dp(16), dp(8));
+
+        TextView backBtn = new TextView(this);
+        backBtn.setText("\u2190");
+        backBtn.setTextColor(colorTextPrimary);
+        backBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        backBtn.setGravity(Gravity.CENTER);
+        backBtn.setMinimumWidth(dp(44));
+        backBtn.setMinimumHeight(dp(44));
+        backBtn.setBackground(makeRippleBg(Color.TRANSPARENT, dp(22)));
+        backBtn.setOnClickListener(v -> finish());
+        topBar.addView(backBtn);
+
+        LinearLayout titleBox = new LinearLayout(this);
+        titleBox.setOrientation(LinearLayout.VERTICAL);
+        titleBox.setPadding(dp(8), 0, 0, 0);
+        TextView title = new TextView(this);
+        title.setText("GigaAM и дополнения");
+        title.setTextColor(colorTextPrimary);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Офлайн-голос, облака, словарь YDIC и язык по приложениям");
+        subtitle.setTextColor(colorTextSecondary);
+        subtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        titleBox.addView(title);
+        titleBox.addView(subtitle);
+        topBar.addView(titleBox, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        outer.addView(topBar);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        int pad = dp(16);
-        root.setPadding(pad, pad, pad, dp(32));
+        root.setPadding(dp(14), dp(4), dp(14), dp(32));
         scroll.addView(root);
+        outer.addView(scroll, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        // Header
-        TextView title = makeHeading("Голосовой ввод Gboard");
-        TextView sub = makeCaption("GigaAM-Dev (transcribe.cpp, arm64) + ElevenLabs / Deepgram / Groq");
-        root.addView(title);
-        root.addView(sub);
+        // === SECTION 1: ГОЛОСОВОЙ ВВОД ===
+        root.addView(makeGroupLabel("Голосовой ввод"));
+        LinearLayout voiceCard = makeGroupCard();
 
-        // 1. Provider card
-        LinearLayout providerCard = makeCard();
-        providerCard.addView(makeSectionTitle("Активный движок"));
-        RadioGroup rg = new RadioGroup(this);
-        String current = VoiceSettings.getProvider(this);
-        String[][] providers = {
-                {VoiceSettings.PROVIDER_GIGAAM_DEV, "GigaAM-Dev (офлайн, на устройстве)"},
-                {VoiceSettings.PROVIDER_ELEVENLABS, "ElevenLabs Scribe v2 (облако)"},
-                {VoiceSettings.PROVIDER_DEEPGRAM, "Deepgram Nova-3 (облако)"},
-                {VoiceSettings.PROVIDER_GROQ, "Groq Whisper Large v3 Turbo (облако)"},
-                {VoiceSettings.PROVIDER_STOCK, "Штатный голосовой ввод Gboard"}
-        };
-        for (int i = 0; i < providers.length; i++) {
-            RadioButton rb = new RadioButton(this);
-            rb.setId(1000 + i);
-            rb.setText(providers[i][1]);
-            rb.setTextColor(Color.WHITE);
-            rb.setTag(providers[i][0]);
-            rb.setPadding(dp(4), dp(8), dp(4), dp(8));
-            rg.addView(rb);
-            if (providers[i][0].equals(current)) rb.setChecked(true);
-        }
-        rg.setOnCheckedChangeListener((group, checkedId) -> {
-            View v = group.findViewById(checkedId);
-            if (v != null && v.getTag() instanceof String) {
-                VoiceSettings.setProvider(this, (String) v.getTag());
-            }
-        });
-        providerCard.addView(rg);
-        root.addView(providerCard);
+        providerValueView = addMenuRow(voiceCard, "Активный движок", "", this::showProviderDialog);
+        addDivider(voiceCard);
+        variantValueView = addMenuRow(voiceCard, "Вариант модели GigaAM-Dev", "", this::showVariantDialog);
+        addDivider(voiceCard);
 
-        // 2. GigaAM-Dev model card
-        LinearLayout modelCard = makeCard();
-        modelCard.addView(makeSectionTitle("Офлайн-модель GigaAM-Dev (255 МБ)"));
-        RadioGroup vrg = new RadioGroup(this);
-        RadioButton rbDef = new RadioButton(this);
-        rbDef.setId(2001);
-        rbDef.setText("GigaAM-Dev Q8_0 (рекомендуемая)");
-        rbDef.setTextColor(Color.WHITE);
-        RadioButton rb10k = new RadioButton(this);
-        rb10k.setId(2002);
-        rb10k.setText("GigaAM-Dev 10K Q8_0 (больше IT-терминов)");
-        rb10k.setTextColor(Color.WHITE);
-        vrg.addView(rbDef);
-        vrg.addView(rb10k);
-        if (VoiceSettings.VARIANT_10K.equals(VoiceSettings.getModelVariant(this))) {
-            rb10k.setChecked(true);
-        } else {
-            rbDef.setChecked(true);
-        }
-        vrg.setOnCheckedChangeListener((g, id) -> {
-            VoiceSettings.setModelVariant(this, id == 2002 ? VoiceSettings.VARIANT_10K : VoiceSettings.VARIANT_DEFAULT);
-            TranscribeNative.unload();
-            refreshModelStatus();
-        });
-        modelCard.addView(vrg);
+        // Model status + progress + action buttons inside card
+        LinearLayout modelBox = new LinearLayout(this);
+        modelBox.setOrientation(LinearLayout.VERTICAL);
+        modelBox.setPadding(dp(16), dp(12), dp(16), dp(14));
 
-        Switch sharedSw = makeSwitch("Хранить модель в общей папке (/sdcard/GigaAM)", VoiceSettings.isUseSharedFolder(this));
-        sharedSw.setOnCheckedChangeListener((b, checked) -> {
-            VoiceSettings.setUseSharedFolder(this, checked);
-            if (checked && !VoiceModelManager.hasAllFilesAccess()) {
-                requestAllFilesAccess();
-            }
-            refreshModelStatus();
-        });
-        modelCard.addView(sharedSw);
-        modelCard.addView(makeCaption("Файл не пропадёт при переустановке Gboard и доступен другим приложениям"));
-
-        modelStatusView = makeCaption("");
-        modelStatusView.setPadding(0, dp(6), 0, dp(6));
-        modelCard.addView(modelStatusView);
+        modelStatusView = new TextView(this);
+        modelStatusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        modelStatusView.setPadding(0, 0, 0, dp(8));
+        modelBox.addView(modelStatusView);
 
         downloadProgress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         downloadProgress.setMax(100);
         downloadProgress.setVisibility(View.GONE);
-        modelCard.addView(downloadProgress);
+        LinearLayout.LayoutParams progLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        progLp.bottomMargin = dp(8);
+        modelBox.addView(downloadProgress, progLp);
 
         LinearLayout btnRow = new LinearLayout(this);
         btnRow.setOrientation(LinearLayout.HORIZONTAL);
-        downloadBtn = makeButton("Скачать модель", "#1A73E8");
+        downloadBtn = makePillButton("Скачать модель", true);
         downloadBtn.setOnClickListener(v -> onDownloadClicked());
-        delBtn = makeButton("Удалить", "#3C4043");
+        delBtn = makePillButton("Удалить", false);
         delBtn.setOnClickListener(v -> {
             VoiceModelManager.deleteAllModels(this);
             refreshModelStatus();
             Toast.makeText(this, "Модели удалены", Toast.LENGTH_SHORT).show();
         });
-        btnRow.addView(downloadBtn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        View spacer = new View(this);
-        btnRow.addView(spacer, new LinearLayout.LayoutParams(dp(8), 1));
-        btnRow.addView(delBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        modelCard.addView(btnRow);
-        root.addView(modelCard);
+        btnRow.addView(downloadBtn, new LinearLayout.LayoutParams(0, dp(42), 1f));
+        btnRow.addView(new View(this), new LinearLayout.LayoutParams(dp(8), 1));
+        btnRow.addView(delBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(42)));
+        modelBox.addView(btnRow);
+        voiceCard.addView(modelBox);
 
-        // 3. Cloud API keys card
-        LinearLayout cloudCard = makeCard();
-        cloudCard.addView(makeSectionTitle("Облачные API-ключи"));
-        EditText elKey = makeSecretInput("ElevenLabs API Key", VoiceSettings.getElevenLabsKey(this));
-        EditText dgKey = makeSecretInput("Deepgram API Key", VoiceSettings.getDeepgramKey(this));
-        EditText gqKey = makeSecretInput("Groq API Key", VoiceSettings.getGroqKey(this));
-        cloudCard.addView(makeCaption("ElevenLabs (Scribe v2):"));
-        cloudCard.addView(elKey);
-        cloudCard.addView(makeCaption("Deepgram (Nova-3):"));
-        cloudCard.addView(dgKey);
-        cloudCard.addView(makeCaption("Groq (Whisper Large v3 Turbo):"));
-        cloudCard.addView(gqKey);
-        Button saveKeys = makeButton("Сохранить ключи", "#1A73E8");
-        saveKeys.setOnClickListener(v -> {
-            VoiceSettings.setElevenLabsKey(this, elKey.getText().toString());
-            VoiceSettings.setDeepgramKey(this, dgKey.getText().toString());
-            VoiceSettings.setGroqKey(this, gqKey.getText().toString());
-            Toast.makeText(this, "Ключи сохранены", Toast.LENGTH_SHORT).show();
-        });
-        cloudCard.addView(saveKeys);
-        root.addView(cloudCard);
+        addDivider(voiceCard);
+        addSwitchRow(
+                voiceCard,
+                "Общая папка /sdcard/GigaAM",
+                "Файл модели сохраняется при переустановке Gboard",
+                VoiceSettings.isUseSharedFolder(this),
+                checked -> {
+                    VoiceSettings.setUseSharedFolder(this, checked);
+                    if (checked && !VoiceModelManager.hasAllFilesAccess()) {
+                        requestAllFilesAccess();
+                    }
+                    refreshModelStatus();
+                });
+        root.addView(voiceCard);
 
-        // 4. Spacebar card
-        LinearLayout spaceCard = makeCard();
-        spaceCard.addView(makeSectionTitle("Управление с клавиатуры"));
-        Switch swSpace = makeSwitch("Голосовой ввод по правой части пробела", VoiceSettings.isSpacebarVoiceEnabled(this));
-        swSpace.setOnCheckedChangeListener((b, c) -> VoiceSettings.setSpacebarVoiceEnabled(this, c));
-        Switch swHold = makeSwitch("Запись по удержанию пробела", VoiceSettings.isSpacebarHoldMode(this));
-        swHold.setOnCheckedChangeListener((b, c) -> VoiceSettings.setSpacebarHoldMode(this, c));
-        Switch swMic = makeSwitch("Скрыть микрофон в шапке клавиатуры", VoiceSettings.isHideHeaderMic(this));
-        swMic.setOnCheckedChangeListener((b, c) -> VoiceSettings.setHideHeaderMic(this, c));
-        spaceCard.addView(swSpace);
-        spaceCard.addView(swHold);
-        spaceCard.addView(makeCaption("Зажмите правую часть пробела, пока говорите. Если выключено — нажатие включает и останавливает запись."));
-        spaceCard.addView(swMic);
+        // === SECTION 2: УПРАВЛЕНИЕ С КЛАВИАТУРЫ ===
+        root.addView(makeGroupLabel("Управление с клавиатуры"));
+        LinearLayout spaceCard = makeGroupCard();
+        addSwitchRow(
+                spaceCard,
+                "Голос по правой части пробела",
+                "Быстрый запуск диктовки нажатием на правый край пробела",
+                VoiceSettings.isSpacebarVoiceEnabled(this),
+                c -> VoiceSettings.setSpacebarVoiceEnabled(this, c));
+        addDivider(spaceCard);
+        addSwitchRow(
+                spaceCard,
+                "Запись по удержанию пробела",
+                "Удерживайте пробел пока говорите; если выключено — нажатие старт/стоп",
+                VoiceSettings.isSpacebarHoldMode(this),
+                c -> VoiceSettings.setSpacebarHoldMode(this, c));
+        addDivider(spaceCard);
+        addSwitchRow(
+                spaceCard,
+                "Скрыть микрофон в шапке",
+                "Убирает штатную кнопку микрофона с верхней панели Gboard",
+                VoiceSettings.isHideHeaderMic(this),
+                c -> VoiceSettings.setHideHeaderMic(this, c));
         root.addView(spaceCard);
 
-        // 4b. External offline dictionary (YDIC) card
-        LinearLayout dictCard = makeCard();
-        dictCard.addView(makeSectionTitle("Внешний офлайн-словарь (YDIC)"));
-        Switch swDict = makeSwitch(
-                "Показывать подсказки из внешнего словаря",
-                dev.electroundead.gboardvoice.yandexdict.GboardYandexDictSettings.isEnabled(this));
-        swDict.setOnCheckedChangeListener((b, c) -> {
-            dev.electroundead.gboardvoice.yandexdict.GboardYandexDictSettings.setEnabled(this, c);
-            refreshDictStatus();
-        });
-        dictCard.addView(swDict);
-        dictCard.addView(makeCaption("Подсказки префиксов и следующего слова (биграммы/триграммы) из файла .ydic поверх полосы кандидатов Gboard."));
-        dictStatusView = makeCaption("");
-        dictStatusView.setPadding(0, dp(6), 0, dp(8));
-        dictCard.addView(dictStatusView);
+        // === SECTION 3: ОБЛАЧНЫЕ ПРОВАЙДЕРЫ ===
+        root.addView(makeGroupLabel("Облачные провайдеры"));
+        LinearLayout cloudCard = makeGroupCard();
+        cloudSummaryView = addMenuRow(
+                cloudCard,
+                "API-ключи (ElevenLabs, Deepgram, Groq)",
+                "",
+                this::showCloudKeysDialog);
+        root.addView(cloudCard);
+
+        // === SECTION 4: ДОПОЛНЕНИЯ И СЛОВАРЬ ===
+        root.addView(makeGroupLabel("Дополнения и словарь"));
+        LinearLayout extrasCard = makeGroupCard();
+
+        addSwitchRow(
+                extrasCard,
+                "Внешний офлайн-словарь (YDIC)",
+                "Подсказки префиксов и следующего слова из файла .ydic",
+                dev.electroundead.gboardvoice.yandexdict.GboardYandexDictSettings.isEnabled(this),
+                c -> {
+                    dev.electroundead.gboardvoice.yandexdict.GboardYandexDictSettings.setEnabled(this, c);
+                    refreshDictStatus();
+                });
+
+        LinearLayout dictBox = new LinearLayout(this);
+        dictBox.setOrientation(LinearLayout.VERTICAL);
+        dictBox.setPadding(dp(16), 0, dp(16), dp(14));
+        dictStatusView = new TextView(this);
+        dictStatusView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        dictStatusView.setPadding(0, 0, 0, dp(8));
+        dictBox.addView(dictStatusView);
+
         LinearLayout dRow = new LinearLayout(this);
         dRow.setOrientation(LinearLayout.HORIZONTAL);
-        Button pickDictBtn = makeButton("Выбрать .ydic файл", "#1A73E8");
+        Button pickDictBtn = makePillButton("Выбрать .ydic", true);
         pickDictBtn.setOnClickListener(v -> {
             Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             i.addCategory(Intent.CATEGORY_OPENABLE);
             i.setType("*/*");
             startActivityForResult(i, REQ_IMPORT_YDIC);
         });
-        Button delDictBtn = makeButton("Удалить", "#5F6368");
+        Button delDictBtn = makePillButton("Удалить", false);
         delDictBtn.setOnClickListener(v -> {
             File priv = dev.electroundead.gboardvoice.yandexdict.GboardYandexDictSettings.getPrivateDictFile(this);
             if (priv.exists()) priv.delete();
@@ -237,58 +306,156 @@ public final class VoiceSettingsActivity extends Activity {
             refreshDictStatus();
             Toast.makeText(this, "Локальная копия словаря удалена", Toast.LENGTH_SHORT).show();
         });
-        dRow.addView(pickDictBtn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        dRow.addView(pickDictBtn, new LinearLayout.LayoutParams(0, dp(40), 1f));
         dRow.addView(new View(this), new LinearLayout.LayoutParams(dp(8), 1));
-        dRow.addView(delDictBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        dictCard.addView(dRow);
-        root.addView(dictCard);
+        dRow.addView(delDictBtn, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(40)));
+        dictBox.addView(dRow);
+        extrasCard.addView(dictBox);
 
-        // 4c. Per-app keyboard language card
-        LinearLayout appLangCard = makeCard();
-        appLangCard.addView(makeSectionTitle("Язык клавиатуры по приложениям"));
-        appLangCard.addView(makeCaption("Автоматически переключает раскладку Gboard при открытии выбранного приложения (например, русский в мессенджерах, английский в терминале)."));
-        Button openAppLangBtn = makeButton("Настроить языки приложений", "#1A73E8");
-        openAppLangBtn.setOnClickListener(v -> {
-            try {
-                Intent i = new Intent();
-                i.setClassName(getPackageName(), "dev.electroundead.gboardvoice.applanguage.AppLanguageActivity");
-                startActivity(i);
-            } catch (Throwable t) {
-                Toast.makeText(this, "Патч «Per-app keyboard language» не применён", Toast.LENGTH_SHORT).show();
-            }
-        });
-        appLangCard.addView(openAppLangBtn);
-        root.addView(appLangCard);
+        addDivider(extrasCard);
+        addMenuRow(
+                extrasCard,
+                "Язык клавиатуры по приложениям",
+                "Автопереключение раскладки для выбранных приложений",
+                () -> {
+                    try {
+                        Intent i = new Intent();
+                        i.setClassName(getPackageName(), "dev.electroundead.gboardvoice.applanguage.AppLanguageActivity");
+                        startActivity(i);
+                    } catch (Throwable t) {
+                        Toast.makeText(this, "Патч «Per-app keyboard language» не применён", Toast.LENGTH_SHORT).show();
+                    }
+                });
+        root.addView(extrasCard);
 
-        // 5. Backup card
-        LinearLayout backupCard = makeCard();
-        backupCard.addView(makeSectionTitle("Резервная копия (JSON)"));
-        LinearLayout bRow = new LinearLayout(this);
-        bRow.setOrientation(LinearLayout.HORIZONTAL);
-        Button expBtn = makeButton("Экспорт JSON", "#3C4043");
-        expBtn.setOnClickListener(v -> {
-            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-            i.addCategory(Intent.CATEGORY_OPENABLE);
-            i.setType("application/json");
-            i.putExtra(Intent.EXTRA_TITLE, "gboard-voice-backup.json");
-            startActivityForResult(i, REQ_EXPORT_JSON);
-        });
-        Button impBtn = makeButton("Импорт JSON", "#3C4043");
-        impBtn.setOnClickListener(v -> {
-            Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-            i.addCategory(Intent.CATEGORY_OPENABLE);
-            i.setType("*/*");
-            startActivityForResult(i, REQ_IMPORT_JSON);
-        });
-        bRow.addView(expBtn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        bRow.addView(new View(this), new LinearLayout.LayoutParams(dp(8), 1));
-        bRow.addView(impBtn, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        backupCard.addView(bRow);
+        // === SECTION 5: РЕЗЕРВНАЯ КОПИЯ ===
+        root.addView(makeGroupLabel("Резервная копия"));
+        LinearLayout backupCard = makeGroupCard();
+        addMenuRow(
+                backupCard,
+                "Экспорт настроек (JSON)",
+                "Сохранить конфигурацию голоса и ключей в файл",
+                () -> {
+                    Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("application/json");
+                    i.putExtra(Intent.EXTRA_TITLE, "gboard-voice-backup.json");
+                    startActivityForResult(i, REQ_EXPORT_JSON);
+                });
+        addDivider(backupCard);
+        addMenuRow(
+                backupCard,
+                "Импорт настроек (JSON)",
+                "Восстановить сохранённую конфигурацию",
+                () -> {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    startActivityForResult(i, REQ_IMPORT_JSON);
+                });
         root.addView(backupCard);
 
-        setContentView(scroll);
+        setContentView(outer);
+        refreshProviderLabel();
+        refreshVariantLabel();
+        refreshCloudSummary();
         refreshModelStatus();
         refreshDictStatus();
+    }
+
+    private void showProviderDialog() {
+        String current = VoiceSettings.getProvider(this);
+        String[] labels = new String[PROVIDERS.length];
+        int checked = 0;
+        for (int i = 0; i < PROVIDERS.length; i++) {
+            labels[i] = PROVIDERS[i][1];
+            if (PROVIDERS[i][0].equals(current)) checked = i;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("Активный движок")
+                .setSingleChoiceItems(labels, checked, (d, which) -> {
+                    VoiceSettings.setProvider(this, PROVIDERS[which][0]);
+                    refreshProviderLabel();
+                    d.dismiss();
+                })
+                .setNegativeButton("Отмена", null)
+                .show();
+    }
+
+    private void showVariantDialog() {
+        String[] labels = {
+                "GigaAM-Dev Q8_0 (рекомендуемая, 255 МБ)",
+                "GigaAM-Dev 10K Q8_0 (больше IT-терминов)"
+        };
+        int checked = VoiceSettings.VARIANT_10K.equals(VoiceSettings.getModelVariant(this)) ? 1 : 0;
+        new AlertDialog.Builder(this)
+                .setTitle("Вариант модели GigaAM-Dev")
+                .setSingleChoiceItems(labels, checked, (d, which) -> {
+                    VoiceSettings.setModelVariant(this, which == 1 ? VoiceSettings.VARIANT_10K : VoiceSettings.VARIANT_DEFAULT);
+                    TranscribeNative.unload();
+                    refreshVariantLabel();
+                    refreshModelStatus();
+                    d.dismiss();
+                })
+                .setNegativeButton("Отмена", null)
+                .show();
+    }
+
+    private void showCloudKeysDialog() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20), dp(12), dp(20), dp(4));
+
+        EditText elKey = makeDialogSecretInput("ElevenLabs API Key", VoiceSettings.getElevenLabsKey(this));
+        EditText dgKey = makeDialogSecretInput("Deepgram API Key", VoiceSettings.getDeepgramKey(this));
+        EditText gqKey = makeDialogSecretInput("Groq API Key", VoiceSettings.getGroqKey(this));
+
+        box.addView(makeDialogLabel("ElevenLabs (Scribe v2)"));
+        box.addView(elKey);
+        box.addView(makeDialogLabel("Deepgram (Nova-3)"));
+        box.addView(dgKey);
+        box.addView(makeDialogLabel("Groq (Whisper Large v3 Turbo)"));
+        box.addView(gqKey);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Облачные API-ключи")
+                .setView(box)
+                .setPositiveButton("Сохранить", (d, w) -> {
+                    VoiceSettings.setElevenLabsKey(this, elKey.getText().toString().trim());
+                    VoiceSettings.setDeepgramKey(this, dgKey.getText().toString().trim());
+                    VoiceSettings.setGroqKey(this, gqKey.getText().toString().trim());
+                    refreshCloudSummary();
+                    Toast.makeText(this, "Ключи сохранены", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("Отмена", null)
+                .show();
+    }
+
+    private void refreshProviderLabel() {
+        if (providerValueView == null) return;
+        String current = VoiceSettings.getProvider(this);
+        for (String[] p : PROVIDERS) {
+            if (p[0].equals(current)) {
+                providerValueView.setText(p[1]);
+                return;
+            }
+        }
+        providerValueView.setText(current);
+    }
+
+    private void refreshVariantLabel() {
+        if (variantValueView == null) return;
+        boolean is10k = VoiceSettings.VARIANT_10K.equals(VoiceSettings.getModelVariant(this));
+        variantValueView.setText(is10k ? "GigaAM-Dev 10K Q8_0" : "GigaAM-Dev Q8_0 (рекомендуемая)");
+    }
+
+    private void refreshCloudSummary() {
+        if (cloudSummaryView == null) return;
+        int count = 0;
+        if (!VoiceSettings.getElevenLabsKey(this).isEmpty()) count++;
+        if (!VoiceSettings.getDeepgramKey(this).isEmpty()) count++;
+        if (!VoiceSettings.getGroqKey(this).isEmpty()) count++;
+        cloudSummaryView.setText(count == 0 ? "Ключи не заданы" : ("Настроено ключей: " + count + " из 3"));
     }
 
     private void onDownloadClicked() {
@@ -356,10 +523,10 @@ public final class VoiceSettingsActivity extends Activity {
             float mb = active.length() / (1024f * 1024f);
             modelStatusView.setText(String.format("Установлена: %s (%.0f МБ)\n%s",
                     active.getName(), mb, active.getParent()));
-            modelStatusView.setTextColor(Color.parseColor("#81C995"));
+            modelStatusView.setTextColor(colorOk);
             if (downloadBtn != null) {
                 downloadBtn.setEnabled(false);
-                downloadBtn.setAlpha(0.55f);
+                downloadBtn.setAlpha(0.5f);
                 downloadBtn.setText("Модель скачана");
             }
             if (delBtn != null) {
@@ -368,8 +535,8 @@ public final class VoiceSettingsActivity extends Activity {
             }
         } else {
             String dir = VoiceModelManager.resolveTargetDir(this).getAbsolutePath();
-            modelStatusView.setText("Не скачана. Папка назначения: " + dir);
-            modelStatusView.setTextColor(Color.parseColor("#F28B82"));
+            modelStatusView.setText("Не скачана • папка: " + dir);
+            modelStatusView.setTextColor(colorWarn);
             if (downloadBtn != null) {
                 downloadBtn.setEnabled(true);
                 downloadBtn.setAlpha(1.0f);
@@ -441,88 +608,203 @@ public final class VoiceSettingsActivity extends Activity {
         if (active != null && active.isFile()) {
             dictStatusView.setText(String.format("Файл: %s (%.1f МБ)",
                     active.getName(), active.length() / (1024f * 1024f)));
-            dictStatusView.setTextColor(Color.parseColor("#81C995"));
+            dictStatusView.setTextColor(colorOk);
         } else {
-            dictStatusView.setText("Файл .ydic не найден (выберите файл или положите yandex_max_ru.ydic в /sdcard/Download/)");
-            dictStatusView.setTextColor(Color.parseColor("#F28B82"));
+            dictStatusView.setText("Файл .ydic не найден (выберите файл или положите в /sdcard/Download/)");
+            dictStatusView.setTextColor(colorWarn);
         }
     }
 
-    private LinearLayout makeCard() {
+    // === Samsung Patches / One UI styled UI builders ===
+
+    private TextView makeGroupLabel(String text) {
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextColor(colorAccent);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setPadding(dp(12), dp(16), dp(12), dp(6));
+        return tv;
+    }
+
+    private LinearLayout makeGroupCard() {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor("#1E2025"));
-        bg.setCornerRadius(dp(14));
+        bg.setColor(colorCard);
+        bg.setCornerRadius(dp(20));
         card.setBackground(bg);
-        int p = dp(14);
-        card.setPadding(p, p, p, p);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(12);
-        card.setLayoutParams(lp);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            card.setClipToOutline(true);
+        }
         return card;
     }
 
-    private TextView makeHeading(String text) {
-        TextView tv = new TextView(this);
-        tv.setText(text);
-        tv.setTextColor(Color.WHITE);
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        return tv;
+    private void addDivider(LinearLayout card) {
+        View div = new View(this);
+        div.setBackgroundColor(colorDivider);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 1);
+        lp.leftMargin = dp(16);
+        lp.rightMargin = dp(16);
+        card.addView(div, lp);
     }
 
-    private TextView makeSectionTitle(String text) {
-        TextView tv = new TextView(this);
-        tv.setText(text);
-        tv.setTextColor(Color.parseColor("#8AB4F8"));
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
-        tv.setPadding(0, 0, 0, dp(8));
-        return tv;
+    private TextView addMenuRow(LinearLayout card, String title, String subtitle, Runnable onClick) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(16), dp(14), dp(16), dp(14));
+        row.setBackground(makeRippleBg(Color.TRANSPARENT, 0));
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setOnClickListener(v -> onClick.run());
+
+        LinearLayout textCol = new LinearLayout(this);
+        textCol.setOrientation(LinearLayout.VERTICAL);
+
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextColor(colorTextPrimary);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        textCol.addView(t);
+
+        TextView sub = new TextView(this);
+        sub.setText(subtitle);
+        sub.setTextColor(colorTextSecondary);
+        sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        sub.setPadding(0, dp(2), 0, 0);
+        textCol.addView(sub);
+
+        row.addView(textCol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView chevron = new TextView(this);
+        chevron.setText("\u203A");
+        chevron.setTextColor(colorTextSecondary);
+        chevron.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        chevron.setPadding(dp(10), 0, 0, 0);
+        row.addView(chevron);
+
+        card.addView(row);
+        return sub;
     }
 
-    private TextView makeCaption(String text) {
-        TextView tv = new TextView(this);
-        tv.setText(text);
-        tv.setTextColor(Color.parseColor("#9AA0A6"));
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        return tv;
+    private interface BoolCallback {
+        void onChanged(boolean checked);
     }
 
-    private Switch makeSwitch(String text, boolean checked) {
+    private void addSwitchRow(LinearLayout card, String title, String subtitle, boolean checked, BoolCallback cb) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(16), dp(13), dp(16), dp(13));
+        row.setBackground(makeRippleBg(Color.TRANSPARENT, 0));
+
+        LinearLayout textCol = new LinearLayout(this);
+        textCol.setOrientation(LinearLayout.VERTICAL);
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextColor(colorTextPrimary);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        textCol.addView(t);
+
+        if (subtitle != null && !subtitle.isEmpty()) {
+            TextView sub = new TextView(this);
+            sub.setText(subtitle);
+            sub.setTextColor(colorTextSecondary);
+            sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+            sub.setPadding(0, dp(2), 0, 0);
+            textCol.addView(sub);
+        }
+
         Switch sw = new Switch(this);
-        sw.setText(text);
-        sw.setTextColor(Color.WHITE);
         sw.setChecked(checked);
-        sw.setPadding(0, dp(8), 0, dp(8));
-        return sw;
+        styleSwitch(sw);
+        sw.setOnCheckedChangeListener((b, isChecked) -> cb.onChanged(isChecked));
+
+        row.setOnClickListener(v -> sw.toggle());
+
+        row.addView(textCol, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout.LayoutParams swLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        swLp.leftMargin = dp(12);
+        row.addView(sw, swLp);
+
+        card.addView(row);
     }
 
-    private EditText makeSecretInput(String hint, String value) {
+    private void styleSwitch(Switch sw) {
+        GradientDrawable trackOn = new GradientDrawable();
+        trackOn.setShape(GradientDrawable.RECTANGLE);
+        trackOn.setCornerRadius(dp(14));
+        trackOn.setColor(colorAccent);
+        trackOn.setSize(dp(46), dp(26));
+
+        GradientDrawable trackOff = new GradientDrawable();
+        trackOff.setShape(GradientDrawable.RECTANGLE);
+        trackOff.setCornerRadius(dp(14));
+        trackOff.setColor(isDark ? Color.parseColor("#3B404C") : Color.parseColor("#CBD2DC"));
+        trackOff.setSize(dp(46), dp(26));
+
+        StateListDrawable track = new StateListDrawable();
+        track.addState(new int[]{android.R.attr.state_checked}, trackOn);
+        track.addState(new int[]{}, trackOff);
+
+        GradientDrawable thumb = new GradientDrawable();
+        thumb.setShape(GradientDrawable.OVAL);
+        thumb.setColor(Color.WHITE);
+        thumb.setSize(dp(22), dp(22));
+        thumb.setStroke(dp(2), Color.TRANSPARENT);
+
+        sw.setTrackDrawable(track);
+        sw.setThumbDrawable(thumb);
+        sw.setShowText(false);
+    }
+
+    private Button makePillButton(String text, boolean primary) {
+        Button b = new Button(this);
+        b.setText(text);
+        b.setTextColor(primary ? Color.WHITE : colorTextPrimary);
+        b.setAllCaps(false);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setBackground(makeRippleBg(primary ? colorAccent : colorBtnSecondary, dp(20)));
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(dp(16), dp(8), dp(16), dp(8));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            b.setStateListAnimator(null);
+        }
+        return b;
+    }
+
+    private android.graphics.drawable.Drawable makeRippleBg(int fillColor, int radiusPx) {
+        GradientDrawable content = new GradientDrawable();
+        content.setColor(fillColor);
+        content.setCornerRadius(radiusPx);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            GradientDrawable mask = new GradientDrawable();
+            mask.setColor(Color.WHITE);
+            mask.setCornerRadius(radiusPx);
+            return new RippleDrawable(ColorStateList.valueOf(colorRipple),
+                    fillColor == Color.TRANSPARENT ? null : content, mask);
+        }
+        return content;
+    }
+
+    private TextView makeDialogLabel(String text) {
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        tv.setPadding(0, dp(10), 0, dp(2));
+        return tv;
+    }
+
+    private EditText makeDialogSecretInput(String hint, String value) {
         EditText et = new EditText(this);
         et.setHint(hint);
-        et.setHintTextColor(Color.parseColor("#6E737D"));
-        et.setTextColor(Color.WHITE);
         et.setText(value);
         et.setSingleLine(true);
         et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         return et;
-    }
-
-    private Button makeButton(String text, String hexColor) {
-        Button b = new Button(this);
-        b.setText(text);
-        b.setTextColor(Color.WHITE);
-        b.setAllCaps(false);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(Color.parseColor(hexColor));
-        bg.setCornerRadius(dp(10));
-        b.setBackground(bg);
-        b.setGravity(Gravity.CENTER);
-        b.setPadding(dp(14), dp(10), dp(14), dp(10));
-        return b;
     }
 
     private int dp(int v) {
