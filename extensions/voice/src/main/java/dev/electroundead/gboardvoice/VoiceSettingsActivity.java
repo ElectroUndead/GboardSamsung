@@ -243,6 +243,23 @@ public final class VoiceSettingsActivity extends Activity {
         dictCard.addView(dRow);
         root.addView(dictCard);
 
+        // 4c. Per-app keyboard language card
+        LinearLayout appLangCard = makeCard();
+        appLangCard.addView(makeSectionTitle("Язык клавиатуры по приложениям"));
+        appLangCard.addView(makeCaption("Автоматически переключает раскладку Gboard при открытии выбранного приложения (например, русский в мессенджерах, английский в терминале)."));
+        Button openAppLangBtn = makeButton("Настроить языки приложений", "#1A73E8");
+        openAppLangBtn.setOnClickListener(v -> {
+            try {
+                Intent i = new Intent();
+                i.setClassName(getPackageName(), "dev.electroundead.gboardvoice.applanguage.AppLanguageActivity");
+                startActivity(i);
+            } catch (Throwable t) {
+                Toast.makeText(this, "Патч «Per-app keyboard language» не применён", Toast.LENGTH_SHORT).show();
+            }
+        });
+        appLangCard.addView(openAppLangBtn);
+        root.addView(appLangCard);
+
         // 5. Backup card
         LinearLayout backupCard = makeCard();
         backupCard.addView(makeSectionTitle("Резервная копия (JSON)"));
