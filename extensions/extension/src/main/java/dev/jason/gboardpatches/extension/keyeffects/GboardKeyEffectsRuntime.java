@@ -3,7 +3,11 @@ package dev.jason.gboardpatches.extension.keyeffects;
 import android.app.Dialog;
 import android.graphics.drawable.Drawable;
 import android.inputmethodservice.InputMethodService;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.view.ActionMode;
+import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -15,6 +19,7 @@ import android.view.ViewParent;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.inputmethod.InputConnection;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -37,6 +42,17 @@ public final class GboardKeyEffectsRuntime {
     private static volatile WeakReference<InputMethodService> serviceRef = new WeakReference<>(null);
     private static volatile WeakReference<ViewGroup> hostRef = new WeakReference<>(null);
     private static int keyColorStep = 0;
+
+    // Issue #81: repeated sound + haptic while holding Delete, synced with actual text deletion
+    private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+    private static final long DELETE_REPEAT_INITIAL_DELAY_MS = 320L;
+    private static final long DELETE_REPEAT_POLL_MS = 35L;
+    private static final long DELETE_REPEAT_MIN_PULSE_MS = 45L;
+    private static volatile boolean deleteHoldActive = false;
+    private static volatile WeakReference<View> deleteHoldKeyRef = new WeakReference<>(null);
+    private static volatile String deleteLastBeforeText = null;
+    private static volatile long deleteLastPulseMs = 0L;
+    private static final Runnable DELETE_REPEAT_POLL_RUNNABLE = GboardKeyEffectsRuntime::pollDeleteRepeat;
 
     private GboardKeyEffectsRuntime() {
     }
@@ -90,11 +106,19 @@ public final class GboardKeyEffectsRuntime {
             }
 
             View hitKey = findKeyViewAt(host, rawX, rawY);
+            boolean actionableKey = isActionableKey(hitKey);
+            int role = actionableKey ? classifySoundRole(hitKey, host) : GboardKeySoundsEngine.ROLE_KEY;
 
-            // 1. Standalone Custom Key Sound (key / backspace / function)
-            if (soundOn) {
-                int role = classifySoundRole(hitKey, host);
+            // 1. Standalone Custom Key Sound (key / backspace / function) — only on real keys (issue #80)
+            if (soundOn && actionableKey) {
                 GboardKeySoundsEngine.play(ims, role);
+            }
+
+            // Issue #81: start delete-hold feedback watcher if user pressed Delete/Backspace
+            if (actionableKey && role == GboardKeySoundsEngine.ROLE_BACK) {
+                startDeleteHold(ims, hitKey);
+            } else {
+                stopDeleteHold();
             }
 
             if (!effectsOn) {
@@ -246,6 +270,94 @@ public final class GboardKeyEffectsRuntime {
         return wrapped;
     }
 
+    private static boolean isActionableKey(View hitKey) {
+        if (hitKey == null || hitKey.getVisibility() != View.VISIBLE) {
+            return false;
+        }
+        CharSequence desc = hitKey.getContentDescription();
+        if (desc != null && desc.length() > 0) {
+            return true;
+        }
+        if (hitKey instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() != View.VISIBLE) continue;
+                if (child instanceof TextView tv && tv.getText() != null && tv.getText().length() > 0) {
+                    return true;
+                }
+                if (child instanceof ImageView iv && iv.getDrawable() != null) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static void startDeleteHold(InputMethodService ims, View deleteKey) {
+        stopDeleteHold();
+        if (ims == null || deleteKey == null) return;
+        deleteHoldActive = true;
+        deleteHoldKeyRef = new WeakReference<>(deleteKey);
+        deleteLastBeforeText = readBeforeCursor(ims);
+        deleteLastPulseMs = SystemClock.uptimeMillis();
+        MAIN_HANDLER.postDelayed(DELETE_REPEAT_POLL_RUNNABLE, DELETE_REPEAT_INITIAL_DELAY_MS);
+    }
+
+    private static void stopDeleteHold() {
+        deleteHoldActive = false;
+        deleteHoldKeyRef = new WeakReference<>(null);
+        deleteLastBeforeText = null;
+        MAIN_HANDLER.removeCallbacks(DELETE_REPEAT_POLL_RUNNABLE);
+    }
+
+    private static void pollDeleteRepeat() {
+        if (!deleteHoldActive) return;
+        InputMethodService ims = serviceRef.get();
+        View deleteKey = deleteHoldKeyRef.get();
+        if (ims == null || deleteKey == null || !deleteKey.isAttachedToWindow()) {
+            stopDeleteHold();
+            return;
+        }
+        String currentBefore = readBeforeCursor(ims);
+        if (currentBefore == null || currentBefore.isEmpty()) {
+            // Text field is now empty — stop pulsing
+            stopDeleteHold();
+            return;
+        }
+        String prevBefore = deleteLastBeforeText;
+        long now = SystemClock.uptimeMillis();
+        if (prevBefore != null && !currentBefore.equals(prevBefore)
+                && (now - deleteLastPulseMs) >= DELETE_REPEAT_MIN_PULSE_MS) {
+            deleteLastBeforeText = currentBefore;
+            deleteLastPulseMs = now;
+            if (GboardKeyEffectsSettings.isCustomSoundEnabled(ims)) {
+                GboardKeySoundsEngine.play(ims, GboardKeySoundsEngine.ROLE_BACK);
+            }
+            try {
+                deleteKey.performHapticFeedback(
+                        HapticFeedbackConstants.KEYBOARD_TAP,
+                        HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            } catch (Throwable ignored) {
+            }
+        } else if (prevBefore == null) {
+            deleteLastBeforeText = currentBefore;
+        }
+        if (deleteHoldActive) {
+            MAIN_HANDLER.postDelayed(DELETE_REPEAT_POLL_RUNNABLE, DELETE_REPEAT_POLL_MS);
+        }
+    }
+
+    private static String readBeforeCursor(InputMethodService ims) {
+        try {
+            InputConnection ic = ims.getCurrentInputConnection();
+            if (ic == null) return null;
+            CharSequence seq = ic.getTextBeforeCursor(48, 0);
+            return seq == null ? "" : seq.toString();
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     private static int classifySoundRole(View hitKey, ViewGroup host) {
         if (hitKey != null) {
             CharSequence desc = hitKey.getContentDescription();
@@ -356,9 +468,13 @@ public final class GboardKeyEffectsRuntime {
 
         @Override
         public boolean dispatchTouchEvent(MotionEvent event) {
-            boolean isDown = event != null && (event.getActionMasked() == MotionEvent.ACTION_DOWN
-                    || event.getActionMasked() == MotionEvent.ACTION_POINTER_DOWN);
-            if (event != null && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            int action = event != null ? event.getActionMasked() : -1;
+            boolean isDown = action == MotionEvent.ACTION_DOWN
+                    || action == MotionEvent.ACTION_POINTER_DOWN;
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                stopDeleteHold();
+            }
+            if (action == MotionEvent.ACTION_DOWN) {
                 InputMethodService ims = imsRef.get();
                 if (ims != null) {
                     try {
