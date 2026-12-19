@@ -113,56 +113,11 @@ private fun BytecodePatchContext.hookEmojiViewBitmapRenderer() {
         ?: (insns[paintSetIdx] as? RegisterRangeInstruction)?.startRegister
         ?: error("iOS Emoji: unable to determine TextPaint register")
 
-    val spannedCheckIdx = (paintSetIdx + 1 until minOf(paintSetIdx + 50, insns.size)).firstOrNull { idx ->
-        insns[idx].opcode == Opcode.INSTANCE_OF &&
-            ((insns[idx] as? ReferenceInstruction)?.reference as? TypeReference)?.type == "Landroid/text/Spanned;"
-    } ?: error("iOS Emoji: Spanned check not found in EmojiView Callable.call()")
-
-    val ifEqzIdx = (paintSetIdx + 1 until spannedCheckIdx).firstOrNull { idx ->
-        insns[idx].opcode == Opcode.IF_EQZ
-    } ?: error("iOS Emoji: EmojiCompat null check IF_EQZ not found")
-
-    val ifEqzReg = (insns[ifEqzIdx] as? OneRegisterInstruction)?.registerA
-    val spannedInsn = insns[spannedCheckIdx] as? TwoRegisterInstruction
-    val spannedObjReg = spannedInsn?.registerB
-    val spannedResReg = spannedInsn?.registerA
-    val forbiddenRegs = setOfNotNull(paintReg, ifEqzReg, spannedObjReg)
-
-    val byrCallIdx = (ifEqzIdx + 1 until spannedCheckIdx).firstOrNull { idx ->
-        val ref = (insns[idx] as? ReferenceInstruction)?.reference as? MethodReference
-        ref?.returnType == ref?.definingClass &&
-            ref?.parameterTypes?.isEmpty() == true &&
-            idx + 1 < spannedCheckIdx &&
-            insns[idx + 1].opcode == Opcode.MOVE_RESULT_OBJECT
-    }
-
-    val scratchReg = byrCallIdx
-        ?.let { (insns[it + 1] as OneRegisterInstruction).registerA }
-        ?.takeIf { it !in forbiddenRegs }
-        ?: spannedResReg?.takeIf { it !in forbiddenRegs }
-        ?: (ifEqzIdx + 1 until spannedCheckIdx).firstNotNullOfOrNull { idx ->
-            when (insns[idx].opcode) {
-                Opcode.MOVE_RESULT_OBJECT,
-                Opcode.SGET_OBJECT,
-                Opcode.IGET_OBJECT,
-                Opcode.CONST_4,
-                Opcode.CONST_16 -> (insns[idx] as? OneRegisterInstruction)?.registerA?.takeIf { it !in forbiddenRegs }
-                else -> null
-            }
-        }
-        ?: error("iOS Emoji: unable to find safe scratch register (forbidden=$forbiddenRegs)")
-
     callMethod.addInstructionsWithLabels(
-        ifEqzIdx,
+        paintSetIdx + 1,
         """
             invoke-static {v$paintReg}, $IOS_EMOJI_RUNTIME->applyEmojiTypeface(Landroid/graphics/Paint;)Z
-            move-result v$scratchReg
-            if-eqz v$scratchReg, :ios_emoji_stock_grf
-            goto :ios_emoji_direct_draw
-            :ios_emoji_stock_grf
-            nop
         """.trimIndent(),
-        ExternalLabel("ios_emoji_direct_draw", callMethod.getInstruction(spannedCheckIdx)),
     )
 }
 
