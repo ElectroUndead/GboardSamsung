@@ -129,9 +129,20 @@ private fun BytecodePatchContext.hookEmojiViewBitmapRenderer() {
             ref?.parameterTypes?.isEmpty() == true &&
             idx + 1 < spannedCheckIdx &&
             insns[idx + 1].opcode == Opcode.MOVE_RESULT_OBJECT
-    } ?: error("iOS Emoji: EmojiCompat.get() call not found between if-eqz and Spanned check")
+    }
 
-    val scratchReg = (insns[byrCallIdx + 1] as OneRegisterInstruction).registerA
+    val scratchReg = byrCallIdx?.let { (insns[it + 1] as OneRegisterInstruction).registerA }
+        ?: (ifEqzIdx + 1 until spannedCheckIdx).firstNotNullOfOrNull { idx ->
+            when (insns[idx].opcode) {
+                Opcode.MOVE_RESULT_OBJECT,
+                Opcode.SGET_OBJECT,
+                Opcode.IGET_OBJECT,
+                Opcode.CONST_4,
+                Opcode.CONST_16 -> (insns[idx] as? OneRegisterInstruction)?.registerA?.takeIf { it != paintReg }
+                else -> null
+            }
+        }
+        ?: error("iOS Emoji: unable to find scratch register between if-eqz and Spanned check")
     check(scratchReg != paintReg) { "iOS Emoji: scratch register collides with TextPaint register" }
 
     callMethod.addInstructionsWithLabels(
