@@ -13,6 +13,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -121,6 +122,12 @@ private fun BytecodePatchContext.hookEmojiViewBitmapRenderer() {
         insns[idx].opcode == Opcode.IF_EQZ
     } ?: error("iOS Emoji: EmojiCompat null check IF_EQZ not found")
 
+    val ifEqzReg = (insns[ifEqzIdx] as? OneRegisterInstruction)?.registerA
+    val spannedInsn = insns[spannedCheckIdx] as? TwoRegisterInstruction
+    val spannedObjReg = spannedInsn?.registerB
+    val spannedResReg = spannedInsn?.registerA
+    val forbiddenRegs = setOfNotNull(paintReg, ifEqzReg, spannedObjReg)
+
     val byrCallIdx = (ifEqzIdx + 1 until spannedCheckIdx).firstOrNull { idx ->
         val ref = (insns[idx] as? ReferenceInstruction)?.reference as? MethodReference
         ref?.returnType == ref?.definingClass &&
@@ -129,19 +136,21 @@ private fun BytecodePatchContext.hookEmojiViewBitmapRenderer() {
             insns[idx + 1].opcode == Opcode.MOVE_RESULT_OBJECT
     }
 
-    val scratchReg = byrCallIdx?.let { (insns[it + 1] as OneRegisterInstruction).registerA }
+    val scratchReg = byrCallIdx
+        ?.let { (insns[it + 1] as OneRegisterInstruction).registerA }
+        ?.takeIf { it !in forbiddenRegs }
+        ?: spannedResReg?.takeIf { it !in forbiddenRegs }
         ?: (ifEqzIdx + 1 until spannedCheckIdx).firstNotNullOfOrNull { idx ->
             when (insns[idx].opcode) {
                 Opcode.MOVE_RESULT_OBJECT,
                 Opcode.SGET_OBJECT,
                 Opcode.IGET_OBJECT,
                 Opcode.CONST_4,
-                Opcode.CONST_16 -> (insns[idx] as? OneRegisterInstruction)?.registerA?.takeIf { it != paintReg }
+                Opcode.CONST_16 -> (insns[idx] as? OneRegisterInstruction)?.registerA?.takeIf { it !in forbiddenRegs }
                 else -> null
             }
         }
-        ?: error("iOS Emoji: unable to find scratch register between if-eqz and Spanned check")
-    check(scratchReg != paintReg) { "iOS Emoji: scratch register collides with TextPaint register" }
+        ?: error("iOS Emoji: unable to find safe scratch register (forbidden=$forbiddenRegs)")
 
     callMethod.addInstructionsWithLabels(
         ifEqzIdx,
