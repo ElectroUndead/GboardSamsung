@@ -196,10 +196,10 @@ patches {
     about {
         name = "GboardSamsung + GigaAM Voice"
         description = "Samsung-style Morphe patches for Gboard with offline GigaAM-Dev voice, cloud ASR, and external YDIC dictionary."
-        source = "https://github.com/ElectroUndead/GboardSamsung"
+        source = "https://github.com/ElectroUndead/GboardSamsung-GigaAM-Patches"
         author = "Jason Wu, Vortex Node, ElectroUndead"
-        contact = "https://github.com/ElectroUndead/GboardSamsung/issues"
-        website = "https://github.com/ElectroUndead/GboardSamsung"
+        contact = "https://github.com/ElectroUndead/GboardSamsung-GigaAM-Patches/issues"
+        website = "https://github.com/ElectroUndead/GboardSamsung-GigaAM-Patches"
         license = "GPLv3"
     }
 }

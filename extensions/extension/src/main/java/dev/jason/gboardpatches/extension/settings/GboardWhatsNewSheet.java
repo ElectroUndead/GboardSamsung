@@ -509,14 +509,14 @@ final class GboardWhatsNewSheet {
 
             communityCard.addView(buildWhatsNewCommunityBadge(
                     activity,
-                    "GitHub (ElectroUndead/GboardSamsung)",
+                    "GitHub (ElectroUndead/GboardSamsung-GigaAM-Patches)",
                     GboardSettingsText.get(activity, R.string.gboard_patches_badge_github_subtitle),
                     nightMode ? 0xFF291F3D : 0xFFF3ECFF,
                     nightMode ? 0xFF7E57C2 : 0xFFC9A7F5,
                     nightMode ? 0xFFC084FC : 0xFF6B21A8,
                     nightMode ? 0xFF94A3B8 : 0xFF475569,
                     nightMode ? 0xFFA78BFA : 0xFF7C3AED,
-                    "https://github.com/ElectroUndead/GboardSamsung"));
+                    "https://github.com/ElectroUndead/GboardSamsung-GigaAM-Patches"));
 
             View badgeSpacer = new View(activity);
             badgeSpacer.setLayoutParams(new LinearLayout.LayoutParams(

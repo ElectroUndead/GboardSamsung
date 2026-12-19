@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-19T06:20:00",
   "description": "## v4.25.1-voice.2 (2026-12-19)\n\nUnified fork of `vortexnode/GboardSamsung` (`v4.25.1`) with ElectroUndead's additions in a single Morphe `.mpp`:\n\n- **iOS Keyboard Sounds (separate patch):** Bundles the iOS keyboard sound pack (`key`, `back`, `function`) directly into Custom Key Sounds without manual zip import.\n- **iOS Emoji (separate patch):** Replaces Gboard's emoji rendering (emoji picker, popups, keys, and suggestions) with Apple Color Emoji (`AppleColorEmoji.ttf`).\n- **GigaAM-Dev Offline Voice (`transcribe.cpp`):** Lightweight arm64-v8a offline ASR with in-settings HuggingFace model download and shared `/sdcard/GigaAM/` storage.\n- **Cloud ASR Providers:** ElevenLabs (`scribe_v2`), Deepgram (`nova-3`), Groq (`whisper-large-v3-turbo`) + JSON settings backup.\n- **Right-Side Spacebar Voice Trigger:** Hold or toggle mode + option to hide the header mic.\n- **External Offline Dictionary (YDIC):** Offline dictionary & next-word (bigram/trigram) suggestion overlay over Gboard's candidate strip, with toggle and `.ydic` file picker.\n- **Liquid Glass + Keys Cafe Compatibility & Dense Key Grid:** Both effects work simultaneously, plus optional tighter key spacing (`0.75dp × 1.0dp`).",
-  "download_url": "https://github.com/ElectroUndead/GboardSamsung/releases/download/v4.25.1-voice.2/patches-4.25.1-voice.2.mpp",
+  "download_url": "https://github.com/ElectroUndead/GboardSamsung-GigaAM-Patches/releases/download/v4.25.1-voice.2/patches-4.25.1-voice.2.mpp",
   "signature_download_url": "",
   "version": "4.25.1-voice.2"
 }
