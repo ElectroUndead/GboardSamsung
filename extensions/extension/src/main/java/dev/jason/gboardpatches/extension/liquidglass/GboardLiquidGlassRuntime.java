@@ -345,6 +345,7 @@ public final class GboardLiquidGlassRuntime {
                     cfg.jellyEnabled && !clipboardItem && !accessPointItem);
             existing.updateFineTune(cfg.thicknessPct, cfg.depthPct);
             existing.setHintsOn(hintsOn);
+            existing.setDenseGrid(cfg.denseGrid);
             if (clipboardItem) {
                 existing.setPanelMode(14f * dp);
             } else if (accessPointItem) {
@@ -389,6 +390,7 @@ public final class GboardLiquidGlassRuntime {
         }
         drawable.updateFineTune(cfg.thicknessPct, cfg.depthPct);
         drawable.setHintsOn(hintsOn);
+        drawable.setDenseGrid(cfg.denseGrid);
         if (clipboardItem) {
             drawable.setPanelMode(14f * dp);
         } else if (accessPointItem) {
@@ -1371,7 +1373,8 @@ public final class GboardLiquidGlassRuntime {
                         GboardLiquidGlassSettings.readThickness(prefs),
                         GboardLiquidGlassSettings.readDepth(prefs),
                         GboardLiquidGlassSettings.readRefraction(prefs),
-                        GboardLiquidGlassSettings.readPressSquish(prefs)),
+                        GboardLiquidGlassSettings.readPressSquish(prefs),
+                        GboardLiquidGlassSettings.readDenseGrid(prefs)),
                 ConfigSnapshot.DISABLED);
     }
 
@@ -2058,7 +2061,8 @@ public final class GboardLiquidGlassRuntime {
                 GboardLiquidGlassSettings.DEFAULT_THICKNESS,
                 GboardLiquidGlassSettings.DEFAULT_DEPTH,
                 GboardLiquidGlassSettings.DEFAULT_REFRACTION,
-                GboardLiquidGlassSettings.DEFAULT_PRESS_SQUISH);
+                GboardLiquidGlassSettings.DEFAULT_PRESS_SQUISH,
+                GboardLiquidGlassSettings.DEFAULT_DENSE_GRID);
 
         final boolean enabled;
         final int edgePct;
@@ -2076,6 +2080,7 @@ public final class GboardLiquidGlassRuntime {
         final int depthPct;
         final int refractionPct;
         final int squishPct;
+        final boolean denseGrid;
 
         ConfigSnapshot(
                 boolean enabled,
@@ -2093,7 +2098,8 @@ public final class GboardLiquidGlassRuntime {
                 int thicknessPct,
                 int depthPct,
                 int refractionPct,
-                int squishPct) {
+                int squishPct,
+                boolean denseGrid) {
             this.enabled = enabled;
             this.edgePct = edgePct;
             this.tintPct = tintPct;
@@ -2110,6 +2116,7 @@ public final class GboardLiquidGlassRuntime {
             this.depthPct = depthPct;
             this.refractionPct = refractionPct;
             this.squishPct = squishPct;
+            this.denseGrid = denseGrid;
         }
     }
 

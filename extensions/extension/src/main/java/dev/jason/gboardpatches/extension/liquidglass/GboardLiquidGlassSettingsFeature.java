@@ -38,6 +38,8 @@ public final class GboardLiquidGlassSettingsFeature
     private final String jellySummary;
     private final String tiltTitle;
     private final String tiltSummary;
+    private final String denseGridTitle;
+    private final String denseGridSummary;
     private final String releaseClickTitle;
     private final String releaseClickSummary;
     private final String releaseClickStrengthTitle;
@@ -81,6 +83,8 @@ public final class GboardLiquidGlassSettingsFeature
         jellySummary = text(context, R.string.gboard_patches_liquid_glass_jelly_summary);
         tiltTitle = text(context, R.string.gboard_patches_liquid_glass_tilt_title);
         tiltSummary = text(context, R.string.gboard_patches_liquid_glass_tilt_summary);
+        denseGridTitle = text(context, R.string.gboard_patches_liquid_glass_dense_grid_title);
+        denseGridSummary = text(context, R.string.gboard_patches_liquid_glass_dense_grid_summary);
         releaseClickTitle = text(context, R.string.gboard_patches_liquid_glass_release_click_title);
         releaseClickSummary = text(context, R.string.gboard_patches_liquid_glass_release_click_summary);
         releaseClickStrengthTitle = text(context, R.string.gboard_patches_liquid_glass_release_click_strength_title);
@@ -150,6 +154,7 @@ public final class GboardLiquidGlassSettingsFeature
             boolean lensEnabled = GboardLiquidGlassSettings.readLensEnabled(preferences);
             boolean jellyEnabled = GboardLiquidGlassSettings.readJellyEnabled(preferences);
             boolean tiltEnabled = GboardLiquidGlassSettings.readTiltLightEnabled(preferences);
+            boolean denseGridEnabled = GboardLiquidGlassSettings.readDenseGrid(preferences);
             int frostPct = GboardLiquidGlassSettings.readFrost(preferences);
             int backdropOpacityPct = GboardLiquidGlassSettings.readBackdropOpacity(preferences);
             int thicknessPct = GboardLiquidGlassSettings.readThickness(preferences);
@@ -192,6 +197,11 @@ public final class GboardLiquidGlassSettingsFeature
             rows.add(new GboardPatchesSettingsContract.ToggleRow(
                     tiltTitle, tiltSummary, enabled && Build.VERSION.SDK_INT >= 33, tiltEnabled, value -> {
                         GboardLiquidGlassSettings.writeTiltLightEnabled(context, value);
+                        GboardPatchesSettingsContract.refresh(host);
+                    }));
+            rows.add(new GboardPatchesSettingsContract.ToggleRow(
+                    denseGridTitle, denseGridSummary, enabled, denseGridEnabled, value -> {
+                        GboardLiquidGlassSettings.writeDenseGrid(context, value);
                         GboardPatchesSettingsContract.refresh(host);
                     }));
             rows.add(new GboardPatchesSettingsContract.SliderRow(

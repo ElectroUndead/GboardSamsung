@@ -28,6 +28,7 @@ public final class GboardLiquidGlassSettings {
     public static final String PREF_KEY_DEPTH = "pref_liquid_glass_depth";
     public static final String PREF_KEY_REFRACTION = "pref_liquid_glass_refraction";
     public static final String PREF_KEY_PRESS_SQUISH = "pref_liquid_glass_press_squish";
+    public static final String PREF_KEY_DENSE_GRID = "pref_liquid_glass_dense_grid";
 
     public static final boolean DEFAULT_ENABLED = false;
     public static final int DEFAULT_EDGE_INTENSITY = 92;
@@ -47,6 +48,7 @@ public final class GboardLiquidGlassSettings {
     public static final int DEFAULT_DEPTH = 52;
     public static final int DEFAULT_REFRACTION = 48;
     public static final int DEFAULT_PRESS_SQUISH = 60;
+    public static final boolean DEFAULT_DENSE_GRID = false;
 
     public static final int MIN_EDGE_INTENSITY = 20;
     public static final int MAX_EDGE_INTENSITY = 100;
@@ -248,6 +250,14 @@ public final class GboardLiquidGlassSettings {
         return writeInt(context, PREF_KEY_PRESS_SQUISH, clamp(value, MIN_PERCENT, MAX_PERCENT));
     }
 
+    public static boolean readDenseGrid(SharedPreferences preferences) {
+        return readBoolean(preferences, PREF_KEY_DENSE_GRID, DEFAULT_DENSE_GRID);
+    }
+
+    public static boolean writeDenseGrid(Context context, boolean enabled) {
+        return writeBoolean(context, PREF_KEY_DENSE_GRID, enabled);
+    }
+
     public static boolean resetToDefaults(Context context) {
         if (context == null) return false;
         SharedPreferences prefs = GboardPatchesSettings.preferences(context);
@@ -269,6 +279,7 @@ public final class GboardLiquidGlassSettings {
                 .putInt(PREF_KEY_DEPTH, DEFAULT_DEPTH)
                 .putInt(PREF_KEY_REFRACTION, DEFAULT_REFRACTION)
                 .putInt(PREF_KEY_PRESS_SQUISH, DEFAULT_PRESS_SQUISH)
+                .putBoolean(PREF_KEY_DENSE_GRID, DEFAULT_DENSE_GRID)
                 .commit();
         if (ok) {
             CONFIG_VERSION.incrementAndGet();
@@ -310,6 +321,7 @@ public final class GboardLiquidGlassSettings {
         if (!preferences.contains(PREF_KEY_DEPTH)) { editor.putInt(PREF_KEY_DEPTH, DEFAULT_DEPTH); changed = true; }
         if (!preferences.contains(PREF_KEY_REFRACTION)) { editor.putInt(PREF_KEY_REFRACTION, DEFAULT_REFRACTION); changed = true; }
         if (!preferences.contains(PREF_KEY_PRESS_SQUISH)) { editor.putInt(PREF_KEY_PRESS_SQUISH, DEFAULT_PRESS_SQUISH); changed = true; }
+        if (!preferences.contains(PREF_KEY_DENSE_GRID)) { editor.putBoolean(PREF_KEY_DENSE_GRID, DEFAULT_DENSE_GRID); changed = true; }
         if (changed) {
             editor.apply();
         }
