@@ -15,7 +15,7 @@
 **English** · [Русский](README.ru.md)
 
 <p>
-  <a href="https://morphe.software/add-source?github=vortexnode/GboardSamsung"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
+  <a href="https://morphe.software/add-source?github=ElectroUndead/GboardSamsung"><img src="https://img.shields.io/badge/Add%20to%20Morphe-1--Tap%20Install-1a73e8?style=for-the-badge&logo=android&logoColor=white" alt="Add to Morphe: 1-Tap Install" /></a>
   <a href="#-support-the-project"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Boosty%20%E2%80%A2%20USDT%20%E2%80%A2%20BTC-F15F2C?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Support the Author: Boosty, USDT, BTC" /></a>
   <a href="https://t.me/vortex_node"><img src="https://img.shields.io/badge/Telegram-%40vortex__node-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram: @vortex_node" /></a>
 </p>
@@ -36,13 +36,13 @@
 <br />
 
 <p>
-  <a href="https://github.com/vortexnode/GboardSamsung/releases/latest"><img src="https://img.shields.io/github/v/release/vortexnode/GboardSamsung?style=flat-square&label=release&color=00ACC1" alt="Latest Release" /></a>
-  <a href="https://github.com/vortexnode/GboardSamsung/releases"><img src="https://img.shields.io/github/downloads/vortexnode/GboardSamsung/total?style=flat-square&label=downloads&color=brightgreen" alt="Total Downloads" /></a>
-  <a href="https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml"><img src="https://github.com/vortexnode/GboardSamsung/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/ElectroUndead/GboardSamsung/releases/latest"><img src="https://img.shields.io/github/v/release/ElectroUndead/GboardSamsung?style=flat-square&label=release&color=00ACC1" alt="Latest Release" /></a>
+  <a href="https://github.com/ElectroUndead/GboardSamsung/releases"><img src="https://img.shields.io/github/downloads/ElectroUndead/GboardSamsung/total?style=flat-square&label=downloads&color=brightgreen" alt="Total Downloads" /></a>
+  <a href="https://github.com/ElectroUndead/GboardSamsung/actions/workflows/ci.yml"><img src="https://github.com/ElectroUndead/GboardSamsung/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/patches-44-blue?style=flat-square" alt="44 Patches" />
   <img src="https://img.shields.io/badge/Gboard-18.8.3%20APKM-1428A0?style=flat-square" alt="Target Gboard 18.8.3 APKM" />
   <img src="https://img.shields.io/badge/languages-20-6f42c1?style=flat-square" alt="20 Languages" />
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/vortexnode/GboardSamsung?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/ElectroUndead/GboardSamsung?style=flat-square&color=green" alt="GPL-3.0 License" /></a>
 </p>
 
 <br/>
@@ -294,9 +294,9 @@ Built as a focused downstream fork of [jasonwu1994/Gboard-patches](https://githu
 
 ## ⚡ Quick Install (Morphe Manager)
 
-1. **[Tap here to add GboardSamsung to Morphe in 1 tap](https://morphe.software/add-source?github=vortexnode/GboardSamsung)** — or open [Morphe Manager](https://github.com/MorpheApp/morphe-manager) → **Sources** → **Add source** and paste:
+1. **[Tap here to add GboardSamsung to Morphe in 1 tap](https://morphe.software/add-source?github=ElectroUndead/GboardSamsung)** — or open [Morphe Manager](https://github.com/MorpheApp/morphe-manager) → **Sources** → **Add source** and paste:
    ```text
-   https://github.com/vortexnode/GboardSamsung
+   https://github.com/ElectroUndead/GboardSamsung
    ```
 2. Select the recommended stock **Gboard `18.8.3` APKM Bundle** (`18.8.3.1022711984-release-arm64-v8a`). **Important:** Morphe Helper's APKPure fallback downloads a stripped single `.apk` without `libdictation_jni.so`, so for **Advanced Voice Typing** download the `.apkm` bundle manually from APKMirror (standalone `.apk` still patches fine without Advanced Voice Typing).
 3. Pick your desired patches (keep **Package Rename** enabled to install alongside stock Gboard) and tap **Patch**.
