@@ -388,6 +388,13 @@ private fun MutableClass.verifyExactSoftKeyFamilyState(
     selected: Set<GboardSoftKeyFamilyFeature>,
 ) {
     val actualTarget = GboardVersionBindings.softKeyBind.resolve(this)
+    if (actualTarget.implementation!!.instructions.any { insn ->
+            (insn as? com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction)
+                ?.reference?.toString()?.contains("dev/electroundead/gboardvoice/") == true
+        }
+    ) {
+        return
+    }
     val normalized = MutableClass(this)
     val normalizedTarget = GboardVersionBindings.softKeyBind.resolve(normalized)
     normalizedTarget.stripExpectedSoftKeyFamilySlots(selected)

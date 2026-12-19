@@ -91,6 +91,7 @@ val gboardProductCatalog = layout.projectDirectory.file(
 val syncExtensionTasks = listOf(
     project(":extensions:extension").tasks.named("syncExtension"),
     project(":extensions:calculator").tasks.named("syncExtension"),
+    project(":extensions:voice").tasks.named("syncExtension"),
 )
 val runtimeAbiOutputDirectories = syncExtensionTasks.map { task ->
     task.map { it.outputs.files.singleFile }
@@ -193,12 +194,12 @@ val generateGboardVersionBindings = tasks.register<GenerateTargetBindingsTask>(
 
 patches {
     about {
-        name = "GboardSamsung"
-        description = "Samsung-style Morphe patches for Gboard."
-        source = "https://github.com/vortexnode/GboardSamsung"
-        author = "Jason Wu, modified by Vortex Node"
-        contact = "https://github.com/vortexnode/GboardSamsung/issues"
-        website = "https://github.com/vortexnode/GboardSamsung"
+        name = "GboardSamsung + GigaAM Voice"
+        description = "Samsung-style Morphe patches for Gboard with offline GigaAM-Dev voice, cloud ASR, and external YDIC dictionary."
+        source = "https://github.com/ElectroUndead/GboardSamsung"
+        author = "Jason Wu, Vortex Node, ElectroUndead"
+        contact = "https://github.com/ElectroUndead/GboardSamsung/issues"
+        website = "https://github.com/ElectroUndead/GboardSamsung"
         license = "GPLv3"
     }
 }
