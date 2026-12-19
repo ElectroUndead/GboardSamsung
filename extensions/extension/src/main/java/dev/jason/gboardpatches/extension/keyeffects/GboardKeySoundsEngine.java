@@ -47,10 +47,59 @@ public final class GboardKeySoundsEngine {
         return dir;
     }
 
+    private static volatile boolean bundledPacksChecked = false;
+
+    private static void ensureBundledPacksInstalled(Context context) {
+        if (bundledPacksChecked || context == null) {
+            return;
+        }
+        synchronized (LOCK) {
+            if (bundledPacksChecked) {
+                return;
+            }
+            bundledPacksChecked = true;
+            try {
+                android.content.res.AssetManager assets = context.getAssets();
+                String[] packs = assets.list(SOUNDS_DIR_NAME);
+                if (packs == null || packs.length == 0) {
+                    return;
+                }
+                File root = getSoundsRootDir(context);
+                byte[] buf = new byte[8192];
+                for (String pack : packs) {
+                    String[] files = assets.list(SOUNDS_DIR_NAME + "/" + pack);
+                    if (files == null || files.length == 0) {
+                        continue;
+                    }
+                    File packDir = new File(root, pack);
+                    if (packDir.isDirectory() && hasAudioFiles(packDir)) {
+                        continue;
+                    }
+                    packDir.mkdirs();
+                    for (String name : files) {
+                        if (!isSupportedAudioName(name)) {
+                            continue;
+                        }
+                        File outFile = new File(packDir, name);
+                        try (java.io.InputStream in = assets.open(SOUNDS_DIR_NAME + "/" + pack + "/" + name);
+                             FileOutputStream out = new FileOutputStream(outFile)) {
+                            int r;
+                            while ((r = in.read(buf)) > 0) {
+                                out.write(buf, 0, r);
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
     public static List<String> listInstalledPacks(Context context) {
         if (context == null) {
             return Collections.emptyList();
         }
+        ensureBundledPacksInstalled(context);
         File root = new File(context.getFilesDir(), SOUNDS_DIR_NAME);
         if (!root.isDirectory()) {
             return Collections.emptyList();
